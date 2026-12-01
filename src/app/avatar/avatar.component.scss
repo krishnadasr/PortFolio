@@ -1,0 +1,134 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: contents;
+}
+
+.av {
+  display: block;
+  width: 84%;
+  height: auto;
+  animation: float 6s ease-in-out infinite;
+
+  @include bp.up(bp.$lg) {
+    width: 86%;
+  }
+}
+
+// Theme: CSS picks the variant so the prerendered page is right before hydration.
+.av--light,
+:host-context([data-theme='light']) .av--dark {
+  display: none;
+}
+
+:host-context([data-theme='light']) .av--light {
+  display: block;
+}
+
+:host([data-theme='dark']) {
+  .av--dark {
+    display: block;
+  }
+
+  .av--light {
+    display: none;
+  }
+}
+
+.halo {
+  fill: var(--av-halo);
+}
+
+.shirt {
+  fill: var(--av-shirt);
+}
+
+.shirt--light {
+  fill: var(--av-shirt-light);
+}
+
+.collar {
+  stroke: var(--av-collar);
+}
+
+.collar--light {
+  stroke: var(--av-collar-light);
+}
+
+.neck {
+  fill: var(--av-neck);
+}
+
+.skin {
+  fill: var(--av-skin);
+}
+
+.hair {
+  fill: var(--av-hair);
+}
+
+.frames {
+  stroke: var(--av-hair);
+}
+
+.mouth {
+  stroke: var(--av-mouth);
+}
+
+.glint {
+  stroke: var(--av-glint);
+}
+
+.arm {
+  stroke: var(--av-shirt);
+}
+
+.blink {
+  animation: blink 4.5s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.wave {
+  display: none;
+  animation: wave 4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 20% 90%;
+
+  // The mobile board draws no arm; the desktop dark board waves.
+  @include bp.up(bp.$lg) {
+    display: inline;
+  }
+}
+
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes wave {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0);
+  }
+
+  65% {
+    transform: rotate(16deg);
+  }
+
+  75% {
+    transform: rotate(-6deg);
+  }
+
+  85% {
+    transform: rotate(12deg);
+  }
+}

@@ -1,0 +1,40 @@
+<dialog #dialog id="mobile-menu" class="mm" aria-label="Menu" (cancel)="onCancel($event)">
+  <div class="mm__head">
+    <strong class="mm__name">{{ site.name }}</strong>
+    <button type="button" class="mm__close" aria-label="Close menu" (click)="close()">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path [attr.d]="icon.close" />
+      </svg>
+    </button>
+  </div>
+  <nav class="mm__nav" aria-label="Menu">
+    @for (item of profile.nav; track item.id; let i = $index) {
+      <a
+        class="mm__link"
+        [href]="'/#' + item.id"
+        [style.animation-delay.ms]="i * 40"
+        (click)="close()"
+        >{{ item.label }}</a
+      >
+    }
+  </nav>
+  <div class="mm__foot">
+    <a class="mm__hire btn-p" href="/#contact" (click)="close()">Hire me</a>
+    <div class="mm__row">
+      <span class="mm__links">
+        <a [href]="site.githubUrl" rel="me noopener">GitHub</a> ·
+        <a [href]="site.linkedinUrl" rel="me noopener">LinkedIn</a> ·
+        <a [href]="'mailto:' + site.email">Email</a>
+      </span>
+      <button type="button" class="mm__theme" (click)="toggleTheme.emit($event)">
+        <span aria-hidden="true">☾</span> {{ profile.mobileMenu.themeLabel }}
+      </button>
+    </div>
+  </div>
+</dialog>

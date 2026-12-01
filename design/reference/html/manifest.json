@@ -1,0 +1,86 @@
+[
+  {
+    "board": "CommandMenu",
+    "theme": null,
+    "file": "CommandMenu.html",
+    "width": 1440,
+    "height": 900
+  },
+  {
+    "board": "Home",
+    "theme": "dark",
+    "file": "Home.dark.html",
+    "width": 1440,
+    "height": 7850
+  },
+  {
+    "board": "Home",
+    "theme": "light",
+    "file": "Home.light.html",
+    "width": 1440,
+    "height": 7850
+  },
+  {
+    "board": "HomeLight",
+    "theme": null,
+    "file": "HomeLight.html",
+    "width": 1440,
+    "height": 7850
+  },
+  {
+    "board": "HomeMobile",
+    "theme": "dark",
+    "file": "HomeMobile.dark.html",
+    "width": 390,
+    "height": 6650
+  },
+  {
+    "board": "HomeMobile",
+    "theme": "light",
+    "file": "HomeMobile.light.html",
+    "width": 390,
+    "height": 6650
+  },
+  {
+    "board": "MobileMenu",
+    "theme": null,
+    "file": "MobileMenu.html",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "board": "ProjectPage",
+    "theme": "dark",
+    "file": "ProjectPage.dark.html",
+    "width": 1440,
+    "height": 4220
+  },
+  {
+    "board": "ProjectPage",
+    "theme": "light",
+    "file": "ProjectPage.light.html",
+    "width": 1440,
+    "height": 4220
+  },
+  {
+    "board": "ShareImage",
+    "theme": null,
+    "file": "ShareImage.html",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "board": "StyleGuide",
+    "theme": null,
+    "file": "StyleGuide.html",
+    "width": 1440,
+    "height": 4150
+  },
+  {
+    "board": "Utility",
+    "theme": null,
+    "file": "Utility.html",
+    "width": 900,
+    "height": 1360
+  }
+]

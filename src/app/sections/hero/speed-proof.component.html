@@ -1,0 +1,13 @@
+<p class="proof" [class.is-ready]="value() !== null" [attr.aria-hidden]="value() === null">
+  <svg class="proof__bolt" viewBox="0 0 24 24" aria-hidden="true">
+    <path [attr.d]="icon.bolt" />
+  </svg>
+  <span
+    ><span class="d">{{ copy.lead.text }}</span
+    ><span class="m">{{ copy.lead.short }}</span></span
+  >
+  <strong class="proof__value">{{ value() ?? '0.0 s' }}</strong>
+  <span
+    >· <span class="d">{{ copy.tail.text }}</span><span class="m">{{ copy.tail.short }}</span></span
+  >
+</p>

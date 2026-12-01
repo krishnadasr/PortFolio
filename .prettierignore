@@ -1,0 +1,13 @@
+dist
+coverage
+node_modules
+.angular
+src/generated
+design
+test-results
+playwright-report
+.lighthouseci
+tests/**/__screenshots__
+package-lock.json
+*.md
+.claude

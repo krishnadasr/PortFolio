@@ -1,0 +1,184 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as *;
+
+:host {
+  display: contents;
+}
+
+// Mobile header (HomeMobile board): glass pill, 12 px from the edges.
+.hdr {
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+  margin: 12px 12px 0;
+}
+
+.hdr__pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: var(--r-pill);
+  padding: 6px 6px 6px 10px;
+}
+
+.hdr__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hdr__mono {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--amber);
+  color: var(--on-amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @include mono(13, 600);
+}
+
+.hdr__name {
+  font-size: rem(15);
+}
+
+.hdr__nav,
+.hdr__hire,
+.hdr__search-text,
+.hdr__kbd {
+  display: none;
+}
+
+.hdr__actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.hdr__search,
+.hdr__theme,
+.hdr__burger {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 22px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hdr__search svg,
+.hdr__theme svg {
+  width: 17px;
+  height: 17px;
+}
+
+.hdr__burger {
+  border: 0;
+  background: var(--chip-bg);
+  color: var(--chip-text);
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+// Desktop header (Home board).
+@include bp.up(bp.$lg) {
+  .hdr {
+    top: 16px;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    padding: 16px 24px 0;
+  }
+
+  .hdr__pill {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1160px;
+    padding: 8px 8px 8px 12px;
+    gap: 16px;
+  }
+
+  .hdr__mono {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+  }
+
+  .hdr__nav {
+    display: flex;
+    gap: 6px;
+    font-size: rem(14);
+    color: var(--muted);
+  }
+
+  .hdr__link {
+    padding: 10px 14px;
+    border-radius: var(--r-pill);
+
+    &.is-active {
+      background: var(--g-bg);
+      color: var(--text);
+    }
+  }
+
+  .hdr__actions {
+    gap: 8px;
+  }
+
+  // The board draws Search as a link (content-box): 40 px + hairline = 42 px.
+  .hdr__search {
+    box-sizing: content-box;
+    width: auto;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: var(--r-pill);
+    gap: 10px;
+    font-size: rem(13);
+    color: var(--muted);
+
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  .hdr__search-text {
+    display: inline;
+  }
+
+  .hdr__kbd {
+    display: inline;
+    padding: 3px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+
+    @include mono(11);
+  }
+
+  .hdr__theme {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+
+  .hdr__hire {
+    height: 40px;
+    padding: 0 18px;
+    border-radius: var(--r-pill);
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: rem(14);
+  }
+
+  .hdr__burger {
+    display: none;
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "name": "portfolio",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "content": "tsx scripts/build-content.ts",
+    "build": "npm run content && ng build && tsx scripts/postbuild.ts",
+    "serve:dist": "node scripts/serve-dist.mjs",
+    "lint": "eslint . && stylelint \"src/**/*.scss\" && prettier --check .",
+    "format": "prettier --write . && stylelint \"src/**/*.scss\" --fix",
+    "test": "ng test --no-watch --coverage && vitest run --config vitest.scripts.config.ts --coverage",
+    "e2e": "playwright test tests/e2e tests/ui tests/a11y tests/motion",
+    "test:visual": "playwright test tests/visual",
+    "design:refs": "node design/tools/render-boards.mjs && tsx design/tools/shoot-references.ts",
+    "test:design": "playwright test tests/design --project=design-390 --project=design-1440",
+    "lhci": "node scripts/lhci.mjs",
+    "check:bundle": "tsx scripts/check-bundle.ts",
+    "check:seo": "tsx scripts/check-seo.ts",
+    "check:all": "npm run lint && npm test && npm run build && npm run e2e && npm run test:visual && npm run test:design && npm run lhci && npm run check:bundle && npm run check:seo",
+    "prepare": "husky"
+  },
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.4.2",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/platform-server": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@angular/ssr": "^22.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.12.0",
+    "@types/pngjs": "^6.0.5",
+    "@vitest/coverage-v8": "^5.1.2",
+    "angular-eslint": "^22.8.0",
+    "eslint": "^10.16.0",
+    "husky": "^9.1.7",
+    "jsdom": "^31.0.0",
+    "lint-staged": "^17.6.3",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.8.1",
+    "stylelint": "^18.1.0",
+    "stylelint-config-standard-scss": "^18.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "lint-staged": {
+    "*.{ts,mjs,js}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.scss": [
+      "stylelint --fix",
+      "prettier --write"
+    ],
+    "*.{html,json,yml}": [
+      "prettier --write"
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+// Shared keyframes (board values) and the global reduced-motion rule.
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Transform-only rise for the LCP element (h1): it paints at full opacity on the first frame,
+// so LCP is not held back by the fade (WEEK-1-PLAN Task 5.8 fallback).
+@keyframes rise-y {
+  from {
+    transform: translateY(28px);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--pulse);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px var(--pulse-0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(var(--float-y, -10px));
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

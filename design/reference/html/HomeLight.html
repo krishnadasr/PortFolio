@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeLight</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F6F3}
+</style>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:#F5B544}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,181,68,.5)}50%{box-shadow:0 0 0 8px rgba(245,181,68,0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes wave{0%,55%,100%{transform:rotate(0)}65%{transform:rotate(16deg)}75%{transform:rotate(-6deg)}85%{transform:rotate(12deg)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+.r1,.r2,.r3,.r4,.r5{animation:rise .9s cubic-bezier(.22,1,.36,1) both}.r2{animation-delay:.08s}.r3{animation-delay:.16s}.r4{animation-delay:.24s}.r5{animation-delay:.36s}
+.dot{animation:pulse 2.4s ease-in-out infinite}.float{animation:float 6s ease-in-out infinite}.float2{animation:float 7s ease-in-out -2s infinite}
+.blink{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}.wave{animation:wave 4s ease-in-out infinite;transform-box:fill-box;transform-origin:20% 90%}
+.marq{animation:marq 45s linear infinite}.marq:hover{animation-play-state:paused}.marq span:hover{color:#F5B544}
+.glass{background:var(--g-bg);border:1px solid var(--g-line);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 var(--g-hi),0 12px 32px -16px rgba(0,0,0,.45)}
+.btn-p{background:#F5B544;color:#1A1204;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 8px rgba(150,85,0,.28),0 12px 32px -12px rgba(245,181,68,.6);transition:background .25s,transform .25s}.btn-p:hover{background:#FFC867;color:#1A1204;transform:translateY(-1px)}
+.card{transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s}.card:hover{transform:translateY(-4px);border-color:#F5B544}
+.row{transition:background .25s}.row:hover{background:var(--s2)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-transparency: reduce){.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--s2)}}
+</style>
+
+</head>
+<body>
+
+
+<div style="background: #F7F6F3;">
+
+
+<div style="--bg: #F7F6F3; --s1: #FFFFFF; --s2: #EFEDE8; --line: #E0DDD6; --text: #141416; --muted: #5E5C63; --soft: #3A383F; --acc: #9A5B00; --g-bg: rgba(255,255,255,.55); --g-line: rgba(20,20,22,.10); --g-hi: rgba(255,255,255,.95); background: var(--bg); color: var(--text); font-family: Geist, Inter, sans-serif; overflow: hidden; position: relative;">
+
+<div aria-hidden="true" style="position: absolute; top: -220px; right: -160px; width: 720px; height: 720px; border-radius: 50%; background: radial-gradient(closest-side, rgba(245,181,68,.22), rgba(245,181,68,0)); pointer-events: none;"></div>
+
+<header style="position: sticky; top: 16px; z-index: 10; display: flex; justify-content: center; padding: 16px 24px 0;">
+<div class="glass" style="width: 100%; max-width: 1160px; box-sizing: border-box; border-radius: 999px; padding: 8px 8px 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+<a href="#" style="display: flex; align-items: center; gap: 10px;"><span style="width: 36px; height: 36px; border-radius: 50%; background: #F5B544; color: #1A1204; display: flex; align-items: center; justify-content: center; font: 600 13px 'Geist Mono', monospace;">YN</span><strong style="font-size: 15px;">[Your Name]</strong></a>
+<nav style="display: flex; gap: 6px; font-size: 14px; color: var(--muted);"><a href="#about" style="padding: 10px 14px; border-radius: 999px;">About</a><a href="#work" style="padding: 10px 14px; border-radius: 999px; background: var(--g-bg); color: var(--text);">Work</a><a href="#services" style="padding: 10px 14px; border-radius: 999px;">Services</a><a href="#notes" style="padding: 10px 14px; border-radius: 999px;">Notes</a><a href="#contact" style="padding: 10px 14px; border-radius: 999px;">Contact</a></nav>
+<div style="display: flex; gap: 8px; align-items: center;">
+<a href="CommandMenu.dc.html" class="glass" style="height: 40px; padding: 0 12px; border-radius: 999px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search<span style="font: 500 11px 'Geist Mono', monospace; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--line);">⌘K</span></a>
+<button class="glass" aria-label="Switch colour theme" style="width: 40px; height: 40px; border-radius: 50%; color: var(--text); display: flex; align-items: center; justify-content: center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<a class="btn-p" href="#contact" style="height: 40px; padding: 0 18px; border-radius: 999px; display: flex; align-items: center; font-weight: 600; font-size: 14px;">Hire me</a>
+</div>
+</div>
+</header>
+
+<section style="position: relative; max-width: 1240px; margin: 0 auto; padding: 96px 40px 64px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; align-items: center;">
+<div style="grid-column: span 7; display: flex; flex-direction: column; gap: 28px;">
+<span class="r1 glass" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px; border-radius: 999px; font-size: 13px;"><span class="dot" style="width: 8px; height: 8px; border-radius: 4px; background: #F5B544;"></span>Open to freelance projects &amp; full-time roles</span>
+<h1 class="r2" style="margin: 0; font-size: 112px; line-height: .92; font-weight: 600; letter-spacing: -0.05em;">[Your<br>Name]</h1>
+<p class="r3" style="margin: 0; font-size: 30px; line-height: 1.25; letter-spacing: -0.02em; color: var(--muted); max-width: 620px;">Web developer building <span style="color: var(--text);">fast, revenue-ready websites</span> and web apps that <span style="color: var(--acc);">earn.</span></p>
+<div class="r4" style="display: flex; gap: 12px; flex-wrap: wrap;">
+<a class="btn-p" href="#contact" style="height: 56px; padding: 0 28px; border-radius: 999px; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px;">Hire me for a project <span aria-hidden="true">→</span></a>
+<a class="glass" href="#recruiters" style="height: 56px; padding: 0 26px; border-radius: 999px; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px;">I’m hiring <span aria-hidden="true" style="color: var(--muted);">↓</span></a>
+</div>
+<div class="r5" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+<span style="display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px dashed var(--line); font: 500 12px 'Geist Mono', monospace; color: var(--muted);"><svg width="12" height="12" viewBox="0 0 24 24" fill="#F5B544" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>THIS PAGE LOADED IN <strong style="color: var(--text); font-weight: 500;">0.6 s</strong> · MEASURED IN YOUR BROWSER</span>
+<span style="font: 500 12px 'Geist Mono', monospace; color: var(--muted); letter-spacing: .06em;">GITHUB ↗ · LINKEDIN ↗</span>
+</div>
+</div>
+<div class="r3" style="grid-column: span 5; position: relative;">
+<div style="aspect-ratio: 1 / 1.05; border-radius: 36px; background-color: var(--s1); background-image: radial-gradient(rgba(0,0,0,.07) 1px, transparent 1px); background-size: 22px 22px; border: 1px solid var(--line); display: flex; align-items: flex-end; justify-content: center; overflow: hidden;">
+
+
+<svg class="float" width="86%" viewBox="0 0 320 340" role="img" aria-label="Animated illustration of [Your Name] in sunglasses">
+<circle cx="160" cy="170" r="132" fill="#F5B544" opacity=".22"/>
+<path d="M58 340c8-74 52-112 102-112s94 38 102 112z" fill="#F5B544"/>
+<path d="M128 232c10 14 54 14 64 0" stroke="#1A1204" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="146" y="200" width="28" height="32" rx="10" fill="#D9B38C"/>
+<ellipse cx="160" cy="148" rx="66" ry="74" fill="#E7C4A0"/>
+<path d="M94 146c-4-60 34-84 70-84 40 0 70 26 64 84-10-30-36-44-66-42-32 2-56 14-68 42z" fill="#17171C"/>
+<g fill="#17171C"><rect x="110" y="134" width="46" height="30" rx="12"/><rect x="164" y="134" width="46" height="30" rx="12"/><rect x="152" y="142" width="16" height="5" rx="2"/></g>
+<path d="M120 140h14" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<path d="M140 186q20 18 40 0" stroke="#8A5A3C" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>
+
+</div>
+<span class="float2 glass" style="position: absolute; top: 40px; left: -30px; padding: 10px 14px; border-radius: 16px; font: 500 13px 'Geist Mono', monospace;">&lt;angular /&gt;</span>
+<span class="float glass" style="position: absolute; top: 46%; right: -24px; padding: 10px 14px; border-radius: 16px; font: 500 13px 'Geist Mono', monospace;">Lighthouse <span style="color: var(--acc);">100</span></span>
+<span class="float2 glass" style="position: absolute; bottom: 36px; left: -20px; padding: 10px 14px; border-radius: 16px; font: 500 13px 'Geist Mono', monospace;">LCP 0.9s ✓</span>
+</div>
+</section>
+
+<div style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; overflow: hidden;">
+<div class="marq" style="display: flex; gap: 48px; width: max-content; font: 500 14px 'Geist Mono', monospace; letter-spacing: .14em; color: var(--muted);">
+<span>ANGULAR</span><span style="color: var(--acc);">✦</span><span>TYPESCRIPT</span><span style="color: var(--acc);">✦</span><span>SCSS</span><span style="color: var(--acc);">✦</span><span>NODE.JS</span><span style="color: var(--acc);">✦</span><span>SEO</span><span style="color: var(--acc);">✦</span><span>CORE WEB VITALS</span><span style="color: var(--acc);">✦</span><span>ACCESSIBILITY</span><span style="color: var(--acc);">✦</span><span>PERFORMANCE</span><span style="color: var(--acc);">✦</span><span>ANGULAR</span><span style="color: var(--acc);">✦</span><span>TYPESCRIPT</span><span style="color: var(--acc);">✦</span><span>SCSS</span><span style="color: var(--acc);">✦</span><span>NODE.JS</span><span style="color: var(--acc);">✦</span><span>SEO</span><span style="color: var(--acc);">✦</span><span>CORE WEB VITALS</span><span style="color: var(--acc);">✦</span><span>ACCESSIBILITY</span><span style="color: var(--acc);">✦</span><span>PERFORMANCE</span><span style="color: var(--acc);">✦</span>
+</div>
+</div>
+
+<section id="about" style="max-width: 1240px; margin: 0 auto; padding: 128px 40px 96px; display: flex; flex-direction: column; gap: 64px;">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px;">
+<span style="grid-column: span 3; font: 500 12px 'Geist Mono', monospace; letter-spacing: .14em; color: var(--acc);">01 — ABOUT</span>
+<div style="grid-column: span 9; display: flex; flex-direction: column; gap: 32px;">
+<h2 style="margin: 0; font-size: 52px; line-height: 1.08; font-weight: 600; letter-spacing: -0.035em;">I design and build websites that <span style="color: var(--muted);">load fast, rank well and</span> turn visitors into customers.</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; font-size: 17px; line-height: 1.7; color: var(--soft);"><p style="margin: 0;">[Bio paragraph 1 — your background and what you love about building for the web.]</p><p style="margin: 0;">[Bio paragraph 2 — how you work: clear plans, design first, honest timelines.]</p></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+<div style="border: 1px solid var(--line); border-radius: 24px; padding: 32px; background: var(--s1);"><div style="font-size: 64px; font-weight: 600; letter-spacing: -0.05em; line-height: 1;">[X]<span style="color: var(--acc);">+</span></div><div style="margin-top: 10px; color: var(--muted);">Years building for the web</div></div>
+<div style="border: 1px solid var(--line); border-radius: 24px; padding: 32px; background: var(--s1);"><div style="font-size: 64px; font-weight: 600; letter-spacing: -0.05em; line-height: 1;">[X]</div><div style="margin-top: 10px; color: var(--muted);">Websites and web apps shipped</div></div>
+<div style="border: 1px solid var(--line); border-radius: 24px; padding: 32px; background: var(--s1);"><div style="font-size: 64px; font-weight: 600; letter-spacing: -0.05em; line-height: 1;">[9X]</div><div style="margin-top: 10px; color: var(--muted);">Average Lighthouse score</div></div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 40px 128px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px;">
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 18px; align-self: start; position: sticky; top: 120px;">
+<span style="font: 500 12px 'Geist Mono', monospace; letter-spacing: .14em; color: var(--acc);">HOW I WORK</span>
+<h3 style="margin: 0; font-size: 40px; line-height: 1.05; font-weight: 600; letter-spacing: -0.035em;">Five steps. No surprises.</h3>
+<div style="height: 4px; border-radius: 2px; background: var(--line);"><div style="width: 40%; height: 4px; border-radius: 2px; background: #F5B544;"></div></div>
+<span style="font: 500 12px 'Geist Mono', monospace; color: var(--muted);">STEP 2 OF 5 · LIGHTS UP AS YOU SCROLL</span>
+</div>
+<div style="grid-column: 6 / span 7; display: flex; flex-direction: column;">
+
+<div style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--line); opacity: .75;"><span style="font: 500 14px 'Geist Mono', monospace; color: #5E5C63;">01</span><div style="display: flex; flex-direction: column; gap: 8px;"><strong style="font-size: 26px; font-weight: 600; letter-spacing: -0.02em;">Plan</strong><span style="font-size: 16px; line-height: 1.6; color: var(--muted);">Goals, audience and how the site will earn.</span></div></div>
+
+<div style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--line); opacity: 1;"><span style="font: 500 14px 'Geist Mono', monospace; color: #F5B544;">02</span><div style="display: flex; flex-direction: column; gap: 8px;"><strong style="font-size: 26px; font-weight: 600; letter-spacing: -0.02em;">Design</strong><span style="font-size: 16px; line-height: 1.6; color: var(--muted);">Wireframes, then a visual design you approve.</span></div></div>
+
+<div style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--line); opacity: .4;"><span style="font: 500 14px 'Geist Mono', monospace; color: #5E5C63;">03</span><div style="display: flex; flex-direction: column; gap: 8px;"><strong style="font-size: 26px; font-weight: 600; letter-spacing: -0.02em;">Build</strong><span style="font-size: 16px; line-height: 1.6; color: var(--muted);">Clean Angular code, fast by default.</span></div></div>
+
+<div style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--line); opacity: .4;"><span style="font: 500 14px 'Geist Mono', monospace; color: #5E5C63;">04</span><div style="display: flex; flex-direction: column; gap: 8px;"><strong style="font-size: 26px; font-weight: 600; letter-spacing: -0.02em;">Test</strong><span style="font-size: 16px; line-height: 1.6; color: var(--muted);">Speed, accessibility and every screen size.</span></div></div>
+
+<div style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--line); opacity: .4;"><span style="font: 500 14px 'Geist Mono', monospace; color: #5E5C63;">05</span><div style="display: flex; flex-direction: column; gap: 8px;"><strong style="font-size: 26px; font-weight: 600; letter-spacing: -0.02em;">Launch</strong><span style="font-size: 16px; line-height: 1.6; color: var(--muted);">Domain, analytics, search and handover.</span></div></div>
+
+</div>
+</section>
+
+<section id="work" style="background: var(--s1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+<div style="max-width: 1240px; margin: 0 auto; padding: 128px 40px; display: flex; flex-direction: column; gap: 44px;">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;">
+<div style="display: flex; flex-direction: column; gap: 18px;"><span style="font: 500 12px 'Geist Mono', monospace; letter-spacing: .14em; color: var(--acc);">02 — SELECTED WORK</span><h2 style="margin: 0; font-size: 64px; line-height: 1; font-weight: 600; letter-spacing: -0.045em;">Projects I’ve shipped</h2></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+<div style="display: flex; gap: 6px; flex-wrap: wrap;"><button style="height: 40px; padding: 0 16px; border: none; border-radius: 999px; background: #141416; color: #F7F6F3; font: 600 14px Geist;">All</button><button class="glass" style="height: 40px; padding: 0 16px; border-radius: 999px; color: var(--muted); font: 500 14px Geist;">Websites</button><button class="glass" style="height: 40px; padding: 0 16px; border-radius: 999px; color: var(--muted); font: 500 14px Geist;">Web apps</button><button class="glass" style="height: 40px; padding: 0 16px; border-radius: 999px; color: var(--muted); font: 500 14px Geist;">Landing pages</button><button class="glass" style="height: 40px; padding: 0 16px; border-radius: 999px; color: var(--muted); font: 500 14px Geist;">E-commerce</button></div>
+<div class="glass" role="group" aria-label="Project view" style="display: flex; padding: 4px; border-radius: 999px;"><button style="height: 34px; padding: 0 14px; border: none; border-radius: 999px; background: transparent; color: var(--muted); font: 500 13px Geist;">Grid</button><button aria-pressed="true" style="height: 34px; padding: 0 14px; border: none; border-radius: 999px; background: var(--text); color: var(--bg); font: 600 13px Geist;">List</button></div>
+</div>
+</div>
+
+<a class="card" href="ProjectPage.dc.html" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; align-items: center; padding: 20px; border-radius: 32px; background: var(--bg); border: 1px solid var(--line);">
+<div style="grid-column: span 7; position: relative; aspect-ratio: 16 / 10; border-radius: 20px; background: var(--s2); border: 1px solid var(--line); padding: 14px; display: flex; flex-direction: column; gap: 14px; overflow: hidden;">
+<div style="display: flex; gap: 6px; align-items: center;"><span style="width: 9px; height: 9px; border-radius: 5px; background: var(--line);"></span><span style="width: 9px; height: 9px; border-radius: 5px; background: var(--line);"></span><span style="width: 9px; height: 9px; border-radius: 5px; background: var(--line);"></span><span style="margin-left: 12px; height: 20px; width: 40%; border-radius: 10px; background: var(--bg);"></span></div>
+<div style="flex: 1; border-radius: 12px; background: var(--bg); padding: 28px; display: flex; flex-direction: column; gap: 12px; justify-content: center;"><span style="height: 18px; width: 58%; border-radius: 6px; background: var(--text); opacity: .85;"></span><span style="height: 18px; width: 42%; border-radius: 6px; background: var(--text); opacity: .85;"></span><span style="height: 10px; width: 50%; border-radius: 5px; background: var(--line);"></span><span style="margin-top: 8px; height: 30px; width: 120px; border-radius: 15px; background: #F5B544;"></span></div>
+<span class="glass" style="position: absolute; left: 28px; bottom: 28px; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; font: 500 12px 'Geist Mono', monospace;"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="#F5B544"/></svg>SNEAK PEEK · 0:08</span>
+</div>
+<div style="grid-column: span 5; display: flex; flex-direction: column; gap: 18px; padding-right: 20px;">
+<span style="font: 500 12px 'Geist Mono', monospace; letter-spacing: .1em; color: var(--muted);">FEATURED · WEB APP · [YEAR]</span>
+<h3 style="margin: 0; font-size: 40px; line-height: 1.05; font-weight: 600; letter-spacing: -0.035em;">[Project name]</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--muted);">[One line: the problem you solved and the result for the client.]</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; font: 500 12px 'Geist Mono', monospace;"><span style="padding: 7px 11px; border-radius: 999px; border: 1px solid rgba(245,181,68,.35); color: var(--acc);">LIGHTHOUSE [100]</span><span style="padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line);">LCP [0.9s]</span><span style="padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line);">[+X%] LEADS</span></div>
+<div style="display: flex; gap: 6px; font: 500 12px 'Geist Mono', monospace; color: var(--muted);">Angular · SCSS · Node.js</div>
+<span style="display: inline-flex; gap: 10px; align-items: center; font-weight: 600;">Read case study <span style="color: var(--acc);">→</span></span>
+</div>
+</a>
+
+<div style="position: relative; border-top: 1px solid var(--line);">
+
+<a class="row" href="ProjectPage.dc.html" style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 180px 140px 120px 40px; gap: 20px; align-items: center; padding: 26px 16px; border-bottom: 1px solid var(--line); background: #EFEDE8;"><span style="font: 500 13px 'Geist Mono', monospace; color: var(--muted);">01</span><strong style="font-size: 30px; font-weight: 600; letter-spacing: -0.03em; color: #141416;">[Project 2]</strong><span style="font: 500 12px 'Geist Mono', monospace; letter-spacing: .08em; color: var(--muted);">WEBSITE</span><span style="font: 500 12px 'Geist Mono', monospace; color: var(--acc);">LH [100]</span><span style="font: 500 12px 'Geist Mono', monospace; color: var(--muted);">[YEAR]</span><span style="color: var(--acc);">↗</span></a>
+
+<a class="row" href="ProjectPage.dc.html" style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 180px 140px 120px 40px; gap: 20px; align-items: center; padding: 26px 16px; border-bottom: 1px solid var(--line); background: transparent;"><span style="font: 500 13px 'Geist Mono', monospace; color: var(--muted);">02</span><strong style="font-size: 30px; font-weight: 600; letter-spacing: -0.03em; color: #141416;">[Project 3]</strong><span style="font: 500 12px 'Geist Mono', monospace; letter-spacing: .08em; color: var(--muted);">WEB APP</span><span style="font: 500 12px 'Geist Mono', monospace; color: var(--acc);">LH [98]</span><span style="font: 500 12px 'Geist Mono', monospace; color: var(--muted);">[YEAR]</span><span style="color: var(--acc);">↗</span></a>
+
+<a class="row" href="ProjectPage.dc.html" style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 180px 140px 120px 40px; gap: 20px; align-items: center; padding: 26px 16px; border-bottom: 1px solid var(--line); background: transparent;"><span style="font: 500 13px 'Geist Mono', monospace; color: var(--muted);">03</span><strong style="font-size: 30px; font-weight: 600; letter-spacing: -0.03em; color: #141416;">[Project 4]</strong><span style="font: 500 12px 'Geist Mono', monospace; letter-spacing: .08em; color: var(--muted);">LANDING PAGE</span><span style="font: 500 12px 'Geist Mono', monospace; color: var(--acc);">LH [100]</span><span style="font: 500 12px 'Geist Mono', monospace; color: var(--muted);">[YEAR]</span><span style="color: var(--acc);">↗</span></a>
+
+<a class="row" href="ProjectPage.dc.html" style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 180px 140px 120px 40px; gap: 20px; align-items: center; padding: 26px 16px; border-bottom: 1px solid var(--line); background: transparent;"><span style="font: 500 13px 'Geist Mono', monospace; color: var(--muted);">04</span><strong style="font-size: 30px; font-weight: 600; letter-spacing: -0.03em; color: #141416;">[Project 5]</strong><span style="font: 500 12px 'Geist Mono', monospace; letter-spacing: .08em; color: var(--muted);">E-COMMERCE</span><span style="font: 500 12px 'Geist Mono', monospace; color: var(--acc);">LH [96]</span><span style="font: 500 12px 'Geist Mono', monospace; color: var(--muted);">[YEAR]</span><span style="color: var(--acc);">↗</span></a>
+
+<a class="row" href="ProjectPage.dc.html" style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 180px 140px 120px 40px; gap: 20px; align-items: center; padding: 26px 16px; border-bottom: 1px solid var(--line); background: transparent;"><span style="font: 500 13px 'Geist Mono', monospace; color: var(--muted);">05</span><strong style="font-size: 30px; font-weight: 600; letter-spacing: -0.03em; color: #141416;">[Project 6]</strong><span style="font: 500 12px 'Geist Mono', monospace; letter-spacing: .08em; color: var(--muted);">WEBSITE</span><span style="font: 500 12px 'Geist Mono', monospace; color: var(--acc);">LH [99]</span><span style="font: 500 12px 'Geist Mono', monospace; color: var(--muted);">[YEAR]</span><span style="color: var(--acc);">↗</span></a>
+
+<div class="glass" aria-hidden="true" style="position: absolute; top: 40px; left: 44%; width: 340px; padding: 10px; border-radius: 20px; transform: rotate(-3deg);">
+<div style="aspect-ratio: 16 / 10; border-radius: 12px; background: var(--s2); padding: 14px; display: flex; flex-direction: column; gap: 8px; justify-content: center;"><span style="height: 12px; width: 60%; border-radius: 4px; background: var(--text); opacity: .8;"></span><span style="height: 8px; width: 44%; border-radius: 4px; background: var(--line);"></span><span style="height: 20px; width: 70px; border-radius: 10px; background: #F5B544;"></span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 6px 2px; font: 500 11px 'Geist Mono', monospace; color: var(--muted);"><span>▶ PLAYING · 0:08</span><span>FOLLOWS CURSOR</span></div>
+</div>
+</div>
+<a class="glass" href="#" style="align-self: center; height: 52px; padding: 0 28px; border-radius: 999px; display: flex; align-items: center; font-weight: 600;">View all projects →</a>
+</div>
+</section>
+
+<section id="recruiters" style="max-width: 1240px; margin: 0 auto; padding: 112px 40px 0;">
+<div class="glass" style="border-radius: 32px; padding: 40px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center;">
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 12px;"><span style="font: 500 12px 'Geist Mono', monospace; letter-spacing: .14em; color: var(--acc);">FOR RECRUITERS</span><h2 style="margin: 0; font-size: 36px; line-height: 1.05; font-weight: 600; letter-spacing: -0.03em;">Everything you need in 10 seconds.</h2></div>
+<div style="grid-column: span 5; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px;">
+<div style="display: flex; flex-direction: column; gap: 4px;"><span style="font: 500 11px 'Geist Mono', monospace; letter-spacing: .12em; color: var(--muted);">LOOKING FOR</span><strong style="font-weight: 500;">[Frontend / Angular role]</strong></div><div style="display: flex; flex-direction: column; gap: 4px;"><span style="font: 500 11px 'Geist Mono', monospace; letter-spacing: .12em; color: var(--muted);">AVAILABLE</span><strong style="font-weight: 500;">[Immediately / 30 days]</strong></div><div style="display: flex; flex-direction: column; gap: 4px;"><span style="font: 500 11px 'Geist Mono', monospace; letter-spacing: .12em; color: var(--muted);">LOCATION</span><strong style="font-weight: 500;">[City] · Remote OK</strong></div><div style="display: flex; flex-direction: column; gap: 4px;"><span style="font: 500 11px 'Geist Mono', monospace; letter-spacing: .12em; color: var(--muted);">CORE STACK</span><strong style="font-weight: 500;">Angular · TypeScript · SCSS</strong></div>
+</div>
+<div style="grid-column: span 3; display: flex; flex-direction: column; gap: 10px;">
+<a class="btn-p" href="#" style="height: 52px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 600;">Download resume ↓</a>
+<button class="glass" style="height: 52px; border-radius: 999px; color: var(--text); font: 600 15px Geist;">Copy email</button>
+</div>
+</div>
+</section>
+
+<section id="services" style="max-width: 1240px; margin: 0 auto; padding: 128px 40px; display: flex; flex-direction: column; gap: 48px;">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; align-items: end;">
+<span style="grid-column: span 3; font: 500 12px 'Geist Mono', monospace; letter-spacing: .14em; color: var(--acc);">03 — SERVICES</span>
+<h2 style="grid-column: span 9; margin: 0; font-size: 64px; line-height: 1; font-weight: 600; letter-spacing: -0.045em;">What I can build for you</h2>
+</div>
+<div style="border-top: 1px solid var(--line);">
+<div style="padding: 36px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px;">
+<span style="grid-column: span 3; font-size: 72px; line-height: .9; font-weight: 600; letter-spacing: -0.05em; color: var(--acc);">01</span>
+<div style="grid-column: span 9; display: flex; flex-direction: column; gap: 22px;">
+<div style="display: flex; justify-content: space-between; align-items: center;"><strong style="font-size: 40px; font-weight: 600; letter-spacing: -0.03em;">[Business websites]</strong><span class="glass" aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px;">−</span></div>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 640px;">[One-line outcome: a fast site that brings you enquiries.]</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+<div style="border: 1px solid var(--line); border-radius: 20px; padding: 22px; background: var(--s1);"><span style="font: 500 11px 'Geist Mono', monospace; letter-spacing: .12em; color: var(--muted);">WHAT YOU GET</span><div style="margin-top: 10px; font-size: 15px; line-height: 1.8; color: var(--soft);">[5–8 pages] · SEO setup · Analytics · Contact form · 30 days support</div></div>
+<div style="border: 1px solid var(--line); border-radius: 20px; padding: 22px; background: var(--s1);"><span style="font: 500 11px 'Geist Mono', monospace; letter-spacing: .12em; color: var(--muted);">TYPICAL TIMELINE</span><div style="margin-top: 10px; font-size: 34px; font-weight: 600; letter-spacing: -0.03em;">[2–4 weeks]</div></div>
+<div style="border: 1px solid var(--line); border-radius: 20px; padding: 22px; background: var(--s1); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;"><span style="font: 500 11px 'Geist Mono', monospace; letter-spacing: .12em; color: var(--muted);">STARTING FROM</span><div style="font-size: 34px; font-weight: 600; letter-spacing: -0.03em;">[₹ XX,XXX]</div><a class="btn-p" href="#contact" style="height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px;">Start this project</a></div>
+</div>
+</div>
+</div>
+
+<div class="row" style="padding: 32px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; align-items: center;"><span style="grid-column: span 3; font-size: 72px; line-height: .9; font-weight: 600; letter-spacing: -0.05em; color: var(--line);">02</span><div style="grid-column: span 9; display: flex; justify-content: space-between; align-items: center; gap: 24px;"><span style="display: flex; flex-direction: column; gap: 6px;"><strong style="font-size: 40px; font-weight: 600; letter-spacing: -0.03em;">[Web apps]</strong><span style="color: var(--muted);">[Dashboards, portals and tools]</span></span><span class="glass" aria-hidden="true" style="flex: 0 0 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px;">+</span></div></div>
+
+<div class="row" style="padding: 32px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; align-items: center;"><span style="grid-column: span 3; font-size: 72px; line-height: .9; font-weight: 600; letter-spacing: -0.05em; color: var(--line);">03</span><div style="grid-column: span 9; display: flex; justify-content: space-between; align-items: center; gap: 24px;"><span style="display: flex; flex-direction: column; gap: 6px;"><strong style="font-size: 40px; font-weight: 600; letter-spacing: -0.03em;">[SEO-ready content sites]</strong><span style="color: var(--muted);">[Built to rank and earn]</span></span><span class="glass" aria-hidden="true" style="flex: 0 0 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px;">+</span></div></div>
+
+<div class="row" style="padding: 32px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; align-items: center;"><span style="grid-column: span 3; font-size: 72px; line-height: .9; font-weight: 600; letter-spacing: -0.05em; color: var(--line);">04</span><div style="grid-column: span 9; display: flex; justify-content: space-between; align-items: center; gap: 24px;"><span style="display: flex; flex-direction: column; gap: 6px;"><strong style="font-size: 40px; font-weight: 600; letter-spacing: -0.03em;">[Landing pages]</strong><span style="color: var(--muted);">[One page, one goal, fast]</span></span><span class="glass" aria-hidden="true" style="flex: 0 0 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px;">+</span></div></div>
+
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding-top: 8px;">
+<div style="display: flex; flex-direction: column; gap: 12px;"><strong style="font-size: 15px; font-weight: 600;">Frontend</strong><span style="font: 400 14px/1.9 'Geist Mono', monospace; color: var(--muted);">Angular · TypeScript · Signals/RxJS · SCSS · HTML/CSS</span></div><div style="display: flex; flex-direction: column; gap: 12px;"><strong style="font-size: 15px; font-weight: 600;">Backend</strong><span style="font: 400 14px/1.9 'Geist Mono', monospace; color: var(--muted);">Node.js · REST APIs · Firebase</span></div><div style="display: flex; flex-direction: column; gap: 12px;"><strong style="font-size: 15px; font-weight: 600;">SEO & Performance</strong><span style="font: 400 14px/1.9 'Geist Mono', monospace; color: var(--muted);">Core Web Vitals · Schema · Lighthouse · Analytics</span></div><div style="display: flex; flex-direction: column; gap: 12px;"><strong style="font-size: 15px; font-weight: 600;">Tools & DevOps</strong><span style="font: 400 14px/1.9 'Geist Mono', monospace; color: var(--muted);">Git · Docker · Cloudflare · Vercel · Figma</span></div>
+</div>
+</section>
+
+<section style="background: var(--s1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 40px; display: flex; flex-direction: column; gap: 40px;">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;"><div style="display: flex; flex-direction: column; gap: 16px;"><span style="font: 500 12px 'Geist Mono', monospace; letter-spacing: .14em; color: var(--acc);">04 — KIND WORDS</span><h2 style="margin: 0; font-size: 52px; line-height: 1; font-weight: 600; letter-spacing: -0.04em;">What clients say</h2></div><div style="display: flex; gap: 28px; align-items: center; color: var(--muted); font: 600 15px 'Geist Mono', monospace; letter-spacing: .1em;"><span>[LOGO]</span><span>[LOGO]</span><span>[LOGO]</span><span>[LOGO]</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;">
+<figure style="margin: 0; border: 1px solid var(--line); border-radius: 28px; padding: 36px; background: var(--bg); display: flex; flex-direction: column; gap: 28px;"><blockquote style="margin: 0; font-size: 24px; line-height: 1.4; letter-spacing: -0.015em;"><span style="color: var(--acc);">“</span>[A real quote from a client about the result you delivered.]<span style="color: var(--acc);">”</span></blockquote><figcaption style="display: flex; align-items: center; gap: 14px;"><span style="width: 44px; height: 44px; border-radius: 50%; background: var(--s2);"></span><span><strong style="display: block; font-weight: 600;">[Client name]</strong><span style="font-size: 14px; color: var(--muted);">[Role, Company]</span></span></figcaption></figure><figure style="margin: 0; border: 1px solid var(--line); border-radius: 28px; padding: 36px; background: var(--bg); display: flex; flex-direction: column; gap: 28px;"><blockquote style="margin: 0; font-size: 24px; line-height: 1.4; letter-spacing: -0.015em;"><span style="color: var(--acc);">“</span>[A real quote from a client about the result you delivered.]<span style="color: var(--acc);">”</span></blockquote><figcaption style="display: flex; align-items: center; gap: 14px;"><span style="width: 44px; height: 44px; border-radius: 50%; background: var(--s2);"></span><span><strong style="display: block; font-weight: 600;">[Client name]</strong><span style="font-size: 14px; color: var(--muted);">[Role, Company]</span></span></figcaption></figure>
+</div>
+</div>
+</section>
+
+<section id="notes" style="max-width: 1240px; margin: 0 auto; padding: 128px 40px; display: flex; flex-direction: column; gap: 40px;">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;"><div style="display: flex; flex-direction: column; gap: 16px;"><span style="font: 500 12px 'Geist Mono', monospace; letter-spacing: .14em; color: var(--acc);">05 — NOTES</span><h2 style="margin: 0; font-size: 52px; line-height: 1; font-weight: 600; letter-spacing: -0.04em;">Writing on speed, SEO and sites that sell</h2></div><a href="#" style="font-weight: 600; white-space: nowrap;">All notes <span style="color: var(--acc);">→</span></a></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;">
+<a class="card" href="#" style="border: 1px solid var(--line); border-radius: 24px; padding: 28px; background: var(--s1); display: flex; flex-direction: column; gap: 40px; min-height: 220px; justify-content: space-between;"><span style="font: 500 12px 'Geist Mono', monospace; letter-spacing: .08em; color: var(--muted);">[DATE] · 5 MIN</span><span style="display: flex; flex-direction: column; gap: 12px;"><strong style="font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em;">[How I got a client site to load in under 1 second]</strong><span style="color: var(--acc); font-weight: 600;">Read →</span></span></a><a class="card" href="#" style="border: 1px solid var(--line); border-radius: 24px; padding: 28px; background: var(--s1); display: flex; flex-direction: column; gap: 40px; min-height: 220px; justify-content: space-between;"><span style="font: 500 12px 'Geist Mono', monospace; letter-spacing: .08em; color: var(--muted);">[DATE] · 7 MIN</span><span style="display: flex; flex-direction: column; gap: 12px;"><strong style="font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em;">[Angular SSG: a fast portfolio step by step]</strong><span style="color: var(--acc); font-weight: 600;">Read →</span></span></a><a class="card" href="#" style="border: 1px solid var(--line); border-radius: 24px; padding: 28px; background: var(--s1); display: flex; flex-direction: column; gap: 40px; min-height: 220px; justify-content: space-between;"><span style="font: 500 12px 'Geist Mono', monospace; letter-spacing: .08em; color: var(--muted);">[DATE] · 4 MIN</span><span style="display: flex; flex-direction: column; gap: 12px;"><strong style="font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em;">[5 SEO basics every small business site needs]</strong><span style="color: var(--acc); font-weight: 600;">Read →</span></span></a>
+</div>
+</section>
+
+<section id="contact" style="background: var(--s1); border-top: 1px solid var(--line);">
+<div style="max-width: 1240px; margin: 0 auto; padding: 128px 40px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px;">
+<div style="grid-column: span 6; display: flex; flex-direction: column; gap: 26px;">
+<span style="font: 500 12px 'Geist Mono', monospace; letter-spacing: .14em; color: var(--acc);">06 — CONTACT</span>
+<h2 style="margin: 0; font-size: 72px; line-height: .98; font-weight: 600; letter-spacing: -0.05em;">Let’s build something that <span style="color: var(--acc);">earns.</span></h2>
+<div class="glass" style="align-self: flex-start; display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 999px; font-size: 14px;"><span class="dot" style="width: 8px; height: 8px; border-radius: 4px; background: #F5B544;"></span>It’s <strong style="font-weight: 600;">11:28 PM</strong> in [City, Kerala] · I reply within [24] hours</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap;"><a class="btn-p" href="#" style="height: 56px; padding: 0 26px; border-radius: 999px; display: flex; align-items: center; gap: 10px; font-weight: 600;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a 15-min call</a><button class="glass" style="height: 56px; padding: 0 24px; border-radius: 999px; color: var(--text); font: 600 15px Geist;">Copy email</button></div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid var(--line);">
+<a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 18px;"><span>LinkedIn</span><span style="color: var(--acc);">↗</span></a><a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 18px;"><span>GitHub</span><span style="color: var(--acc);">↗</span></a><a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 18px;"><span>WhatsApp</span><span style="color: var(--acc);">↗</span></a>
+</div>
+</div>
+<form class="glass" style="grid-column: span 6; border-radius: 32px; padding: 36px; display: flex; flex-direction: column; gap: 18px;">
+<span style="font-size: 15px; color: var(--muted);">Prefer writing? Send a message.</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted);">Name<input placeholder="Your name" style="height: 52px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--text); padding: 0 16px; font: 15px Geist;"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted);">Email<input placeholder="you@company.com" style="height: 52px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--text); padding: 0 16px; font: 15px Geist;"></label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted);">I’m looking for
+<div style="display: flex; gap: 8px; flex-wrap: wrap;"><button type="button" style="height: 42px; padding: 0 16px; border-radius: 999px; border: none; background: #141416; color: #F7F6F3; font: 600 14px Geist;">A website</button><button type="button" class="glass" style="height: 42px; padding: 0 16px; border-radius: 999px; color: var(--text); font: 500 14px Geist;">A web app</button><button type="button" class="glass" style="height: 42px; padding: 0 16px; border-radius: 999px; color: var(--text); font: 500 14px Geist;">A landing page</button><button type="button" class="glass" style="height: 42px; padding: 0 16px; border-radius: 999px; color: var(--text); font: 500 14px Geist;">A full-time hire</button></div></div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted);">Budget (optional)<select style="height: 52px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--text); padding: 0 14px; font: 15px Geist;"><option>[Budget range]</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted);">Message<textarea rows="4" placeholder="Tell me about your project or role" style="border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--text); padding: 14px 16px; font: 15px Geist;"></textarea></label>
+<button class="btn-p" type="button" style="height: 56px; border: none; border-radius: 999px; font: 600 16px Geist;">Send message →</button>
+</form>
+</div>
+</section>
+
+<footer style="border-top: 1px solid var(--line);">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 40px 40px; display: flex; flex-direction: column; gap: 36px;">
+<div class="glass" style="align-self: flex-start; display: flex; gap: 20px; flex-wrap: wrap; padding: 12px 18px; border-radius: 999px; font: 500 13px 'Geist Mono', monospace; color: var(--muted);"><span><span style="color: var(--acc);">NOW</span> · Building [X]</span><span>Learning [Y]</span><span>Reading [Z]</span></div>
+<div style="font-size: 160px; line-height: .85; font-weight: 600; letter-spacing: -0.06em; color: var(--s2);">[Your Name]</div>
+<div style="display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--muted);"><span>© 2026 [Your Name] · Built with Angular · Press <span style="font-family: 'Geist Mono', monospace; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line);">⌘K</span> anywhere</span><span style="display: flex; gap: 24px;"><a href="#">Privacy</a><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Back to top ↑</a></span></div>
+</div>
+</footer>
+</div>
+
+</div>
+
+</body>
+</html>

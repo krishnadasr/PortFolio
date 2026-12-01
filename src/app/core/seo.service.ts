@@ -1,0 +1,64 @@
+import { DOCUMENT, Injectable, inject } from '@angular/core';
+import { Meta, Title } from '@angular/platform-browser';
+import { SITE } from '@content/site.config';
+
+export interface PageSeo {
+  title: string;
+  description: string;
+  path: string;
+  jsonLd?: object[];
+  noindex?: boolean;
+}
+
+export function absoluteUrl(path: string): string {
+  return `https://${SITE.domain}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
+/** Title, description, canonical, Open Graph, Twitter and JSON-LD for prerendered pages. */
+@Injectable({ providedIn: 'root' })
+export class SeoService {
+  private readonly doc = inject(DOCUMENT);
+  private readonly title = inject(Title);
+  private readonly meta = inject(Meta);
+
+  set(page: PageSeo): void {
+    const url = absoluteUrl(page.path);
+    this.title.setTitle(page.title);
+    const tags: Record<string, string> = {
+      description: page.description,
+      'og:title': page.title,
+      'og:description': page.description,
+      'og:type': 'website',
+      'og:url': url,
+      'og:site_name': SITE.name,
+      'twitter:card': 'summary_large_image',
+      'twitter:title': page.title,
+      'twitter:description': page.description,
+    };
+    for (const [key, content] of Object.entries(tags)) {
+      const attr = key.startsWith('og:') ? 'property' : 'name';
+      this.meta.updateTag({ [attr]: key, content }, `${attr}="${key}"`);
+    }
+    if (page.noindex) this.meta.updateTag({ name: 'robots', content: 'noindex' });
+    else this.meta.removeTag('name="robots"');
+    this.link('canonical', url);
+    this.doc.head.querySelectorAll('script[data-seo]').forEach((s) => s.remove());
+    for (const data of page.jsonLd ?? []) {
+      const s = this.doc.createElement('script');
+      s.type = 'application/ld+json';
+      s.setAttribute('data-seo', '');
+      s.textContent = JSON.stringify(data);
+      this.doc.head.appendChild(s);
+    }
+  }
+
+  private link(rel: string, href: string): void {
+    let el = this.doc.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
+    if (!el) {
+      el = this.doc.createElement('link');
+      el.rel = rel;
+      this.doc.head.appendChild(el);
+    }
+    el.href = href;
+  }
+}

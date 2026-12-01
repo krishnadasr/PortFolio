@@ -1,0 +1,30 @@
+# Build output
+/dist
+/tmp
+/out-tsc
+/src/generated/
+/.angular/cache
+
+# Dependencies
+/node_modules
+
+# Test output
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/.lighthouseci/
+/tests/.tmp/
+
+# Env (secrets live in Cloudflare Pages env vars only)
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+npm-debug.log
