@@ -58,13 +58,6 @@
   display: none;
 }
 
-// Inline text links: ≥ 24 px target (WCAG 2.5.8) without changing the line box.
-.ftr__link {
-  display: inline-block;
-  padding-block: 6px;
-  margin-block: -6px;
-}
-
 .ftr__kbd {
   font-family: var(--font-mono);
   padding: 2px 6px;
@@ -75,7 +68,7 @@
 // Desktop footer (Home board).
 @include bp.up(bp.$lg) {
   .ftr__inner {
-    max-width: var(--container);
+    max-width: var(--content-max);
     margin: 0 auto;
     padding: 56px 40px 40px;
     gap: 36px;

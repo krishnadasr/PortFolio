@@ -41,6 +41,21 @@ test('clipping: fails', async ({ page: p }) => {
   ).toBe(true);
 });
 
+test('WCAG 2.5.8: crowded small links fail, well-spaced small links pass', async ({ page: p }) => {
+  await p.setContent(
+    page('<p style="font-size:12px"><a href="#a">One</a><a href="#b">Two</a></p>'),
+  );
+  expect((await layoutViolations(p, { touch: false })).some((x) => x.includes('WCAG 2.5.8'))).toBe(
+    true,
+  );
+  await p.setContent(
+    page(
+      '<p style="font-size:14px"><a href="#a">Privacy</a><span style="margin-left:24px"></span><a href="#b">GitHub</a></p>',
+    ),
+  );
+  expect(await layoutViolations(p, { touch: false })).toEqual([]);
+});
+
 test('overflow: fails at 360 px', async ({ page: p }) => {
   await p.setContent(page('<div style="width:500px;height:20px"></div>'));
   expect(

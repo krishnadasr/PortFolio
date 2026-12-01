@@ -37,6 +37,10 @@
   font-size: rem(12);
 }
 
+.hero__badge--d {
+  display: none;
+}
+
 .hero__dot {
   width: 7px;
   height: 7px;
@@ -90,8 +94,9 @@
   font-size: rem(16);
 }
 
-.hero__arrow {
-  color: var(--muted);
+// Mobile board: label and arrow are one run of text. Desktop: separate flex items, 10 px apart.
+.hero__label {
+  display: inline;
 }
 
 .hero__proof {
@@ -107,12 +112,6 @@
   letter-spacing: 0.06em;
 
   @include mono(12);
-
-  a {
-    display: inline-block;
-    padding-block: 6px;
-    margin-block: -6px;
-  }
 }
 
 .hero__visual {
@@ -174,7 +173,7 @@
 // Desktop (Home board): 12 columns, text 7 / avatar 5.
 @include bp.up(bp.$lg) {
   .hero {
-    max-width: var(--container);
+    max-width: var(--content-max);
     margin: 0 auto;
     padding: 96px 40px 64px;
     display: grid;
@@ -188,6 +187,14 @@
   .hero__text {
     grid-column: span 7;
     gap: 28px;
+  }
+
+  .hero__badge--d {
+    display: inline-flex;
+  }
+
+  .hero__badge--m {
+    display: none;
   }
 
   .hero__badge {
@@ -219,6 +226,14 @@
   .hero__ctas {
     flex-flow: row wrap;
     gap: 12px;
+  }
+
+  .hero__label {
+    display: contents;
+  }
+
+  .hero__arrow {
+    color: var(--muted);
   }
 
   .hero__cta {

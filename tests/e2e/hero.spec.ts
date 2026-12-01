@@ -20,7 +20,7 @@ for (const theme of THEMES) {
       await page.goto('/');
       const items = [
         page.locator('.hdr__pill'),
-        page.locator('.hero__badge'),
+        page.locator('.hero__badge').filter({ visible: true }),
         page.locator('h1'),
         page.locator('.hero__role'),
         page.locator('.hero__cta').first(),

@@ -98,6 +98,7 @@
   }
 
   .hdr__pill {
+    box-sizing: border-box;
     width: 100%;
     max-width: 1160px;
     padding: 8px 8px 8px 12px;
@@ -131,7 +132,9 @@
     gap: 8px;
   }
 
+  // The board draws Search as a link (content-box): 40 px + hairline = 42 px.
   .hdr__search {
+    box-sizing: content-box;
     width: auto;
     height: 40px;
     padding: 0 12px;

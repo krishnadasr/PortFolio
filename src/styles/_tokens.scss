@@ -88,13 +88,11 @@
   --dur-hover: 350ms;
 
   // Type families
-  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  // Exact board stacks: glyphs outside the Geist subset (→ ↗ ✓ ⌘) fall back like the boards.
+  --font-sans: geist, inter, sans-serif;
+  --font-mono: 'Geist Mono', monospace;
 
   // Layout
   --content-max: 1240px;
-
-  // Boards use content-box: 1240 px of content plus the 40 px gutters.
-  --container: calc(var(--content-max) + 2 * var(--gutter));
   --gutter: 40px;
 }

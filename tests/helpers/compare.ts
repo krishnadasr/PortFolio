@@ -85,7 +85,10 @@ export async function sampleStyles(
         (e): e is HTMLElement => e instanceof HTMLElement && e.checkVisibility(),
       );
       return texts.map((text) => {
-        const hits = all.filter((e) => norm(e.innerText) === norm(text));
+        // "@selector" targets an element without text (e.g. the decorative footer wordmark).
+        const hits = text.startsWith('@')
+          ? all.filter((e) => e.matches(text.slice(1)))
+          : all.filter((e) => norm(e.innerText) === norm(text));
         const el = hits.find((h) => !hits.some((o) => o !== h && h.contains(o)));
         if (!el) return { text, found: false, props: {} };
         const cs = getComputedStyle(el);

@@ -4,11 +4,8 @@
 @use 'motion';
 @use 'glass' as *;
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+// No global border-box: the boards are drawn content-box (a 56 px glass button renders 58 px with
+// its hairline), so components keep the browser default and opt in where the board does.
 
 html {
   background: var(--bg);

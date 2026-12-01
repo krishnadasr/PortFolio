@@ -1,0 +1,45 @@
+import { THEMES, expect, freeze, settle, test } from '../helpers/fixtures';
+
+const SECTION_PROJECTS = ['mobile-390', 'desktop-1440'];
+const FULL_PAGE_PROJECTS = [
+  'mobile-360',
+  'mobile-390',
+  'tablet-768',
+  'desktop-1280',
+  'desktop-1440',
+  'desktop-1920',
+];
+
+for (const theme of THEMES) {
+  test.describe(`visual · ${theme}`, () => {
+    test.use({ theme });
+
+    test.beforeEach(async ({ page }) => {
+      await freeze(page);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto('/');
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator('.proof')).toHaveClass(/is-ready/);
+      await settle(page);
+    });
+
+    test('header, hero and footer', async ({ page }, info) => {
+      test.skip(!SECTION_PROJECTS.includes(info.project.name), 'sections at 390 and 1440');
+      await expect(page.locator('header.hdr')).toHaveScreenshot(`header-${theme}.png`);
+      await expect(page.locator('section.hero')).toHaveScreenshot(`hero-${theme}.png`);
+      await expect(page.locator('footer.ftr')).toHaveScreenshot(`footer-${theme}.png`);
+    });
+
+    test('mobile menu open', async ({ page }, info) => {
+      test.skip(info.project.name !== 'mobile-390', 'menu at 390');
+      await page.getByRole('button', { name: 'Open menu' }).click();
+      await settle(page);
+      await expect(page).toHaveScreenshot(`menu-${theme}.png`);
+    });
+
+    test('full page', async ({ page }, info) => {
+      test.skip(!FULL_PAGE_PROJECTS.includes(info.project.name), 'full page at the test widths');
+      await expect(page).toHaveScreenshot(`page-${theme}.png`, { fullPage: true });
+    });
+  });
+}

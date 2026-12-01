@@ -1,11 +1,11 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__text">
-    <p class="hero__badge glass rise" style="--i: 0">
-      <span class="hero__dot" aria-hidden="true"></span>
-      <span
-        ><span class="d">{{ profile.availability.text }}</span
-        ><span class="m">{{ profile.availability.short }}</span></span
-      >
+    <!-- Two badges (board copy differs by size); CSS shows one, so the text sits in the pill as drawn. -->
+    <p class="hero__badge hero__badge--d glass rise" style="--i: 0">
+      <span class="hero__dot" aria-hidden="true"></span>{{ profile.availability.text }}
+    </p>
+    <p class="hero__badge hero__badge--m glass rise" style="--i: 0">
+      <span class="hero__dot" aria-hidden="true"></span>{{ profile.availability.short }}
     </p>
     <h1 id="hero-title" class="hero__title rise" style="--i: 1">
       @for (line of profile.nameLines; track $index; let last = $last) {
@@ -24,10 +24,14 @@
     </p>
     <div class="hero__ctas rise" style="--i: 3">
       <a class="hero__cta btn-p" pfMagnetic href="#contact"
-        >{{ profile.ctaPrimary }} <span aria-hidden="true">→</span></a
+        ><span class="hero__label"
+          >{{ profile.ctaPrimary }} <span aria-hidden="true">→</span></span
+        ></a
       >
       <a class="hero__cta hero__cta--2 glass" href="#recruiters"
-        >{{ profile.ctaSecondary }} <span class="hero__arrow" aria-hidden="true">↓</span></a
+        ><span class="hero__label"
+          >{{ profile.ctaSecondary }} <span class="hero__arrow" aria-hidden="true">↓</span></span
+        ></a
       >
     </div>
     <div class="hero__proof rise" style="--i: 4">

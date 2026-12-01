@@ -112,16 +112,37 @@ function guardsInPage(opts: GuardOptions): string[] {
     }
   }
 
-  // 5. Target sizes: buttons and nav links ≥ 44×44 on touch; inline links ≥ 24×24 (WCAG 2.5.8).
-  for (const el of scope.querySelectorAll<HTMLElement>('a[href], button, [role="button"]')) {
-    if (!visible(el)) continue;
-    const r = el.getBoundingClientRect();
-    if (r.width === 0 || r.height === 0) continue;
-    const big = el.matches('button, [role="button"], nav a, a.btn-p, a.glass');
-    const min = opts.touch && big ? 44 : 24;
-    if (r.width < min - 0.5 || r.height < min - 0.5)
+  // 5. Target sizes. Touch: buttons and nav links ≥ 44×44. Everything else: WCAG 2.5.8 — ≥ 24×24,
+  // or its spacing exception: a 24 px circle centred on an undersized target touches no other
+  // target and no other undersized target's circle.
+  const targets = [...scope.querySelectorAll<HTMLElement>('a[href], button, [role="button"]')]
+    .filter((el) => visible(el))
+    .map((el) => ({ el, r: el.getBoundingClientRect() }))
+    .filter(({ r }) => r.width > 0 && r.height > 0);
+  const small = (r: DOMRect) => r.width < 23.5 || r.height < 23.5;
+  const centre = (r: DOMRect) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+  const distToRect = (p: { x: number; y: number }, r: DOMRect) =>
+    Math.hypot(Math.max(r.left - p.x, 0, p.x - r.right), Math.max(r.top - p.y, 0, p.y - r.bottom));
+  for (const t of targets) {
+    const size = `${t.r.width.toFixed(0)}×${t.r.height.toFixed(0)}`;
+    if (opts.touch && t.el.matches('button, [role="button"], nav a, a.btn-p, a.glass')) {
+      if (t.r.width < 43.5 || t.r.height < 43.5)
+        out.push(`small target: ${describe(t.el)} is ${size}, needs 44×44`);
+      continue;
+    }
+    if (!small(t.r)) continue;
+    const c = centre(t.r);
+    const crowded = targets.some(
+      (o) =>
+        o !== t &&
+        !o.el.contains(t.el) &&
+        !t.el.contains(o.el) &&
+        (distToRect(c, o.r) < 12 ||
+          (small(o.r) && Math.hypot(c.x - centre(o.r).x, c.y - centre(o.r).y) < 24)),
+    );
+    if (crowded)
       out.push(
-        `small target: ${describe(el)} is ${r.width.toFixed(0)}×${r.height.toFixed(0)}, needs ${min}×${min}`,
+        `small target: ${describe(t.el)} is ${size} and too close to another target (WCAG 2.5.8)`,
       );
   }
 
