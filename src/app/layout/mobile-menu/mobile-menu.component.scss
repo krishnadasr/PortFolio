@@ -1,0 +1,108 @@
+@use 'mixins' as *;
+
+// MobileMenu board (wireframe) styled with Ink & Amber tokens.
+.mm {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+  flex-direction: column;
+
+  &[open] {
+    display: flex;
+  }
+
+  &::backdrop {
+    background: var(--bg);
+  }
+}
+
+.mm__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+}
+
+.mm__name {
+  font-size: rem(15);
+}
+
+.mm__close {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.mm__nav {
+  flex: 1;
+  padding: 40px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.mm__link {
+  align-self: flex-start;
+  font-size: rem(40);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  animation: rise 500ms var(--ease) both;
+}
+
+.mm__foot {
+  padding: 24px 28px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.mm__hire {
+  height: 56px;
+  border-radius: var(--r-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.mm__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: rem(14);
+  color: var(--muted);
+}
+
+.mm__links a {
+  display: inline-block;
+  padding-block: 12px;
+}
+
+.mm__theme {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: rem(14);
+}

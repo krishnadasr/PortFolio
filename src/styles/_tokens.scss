@@ -1,0 +1,97 @@
+// Design tokens — exact values from CLAUDE.md §6 and the approved boards.
+// Colour literals are allowed only in src/styles/ (Stylelint enforces this elsewhere).
+
+:root,
+[data-theme='dark'] {
+  --bg: #0b0b0d;
+  --s1: #141417;
+  --s2: #1c1c21;
+  --line: #2a2a31;
+  --text: #f2f0eb;
+  --muted: #a3a1a8;
+  --soft: #c9c7cc;
+  --faint: #6b6970;
+  --acc: #f5b544;
+  --amber: #f5b544;
+  --amber-hover: #ffc867;
+  --on-amber: #1a1204;
+  --chip-bg: #f2f0eb;
+  --chip-text: #0b0b0d;
+  --grid-dot: rgb(255 255 255 / 7%);
+  --g-bg: rgb(255 255 255 / 6%);
+  --g-line: rgb(255 255 255 / 14%);
+  --g-hi: rgb(255 255 255 / 22%);
+  --btn-line: #3a3a42;
+  --disabled-bg: #2a2a31;
+  --disabled-text: #6b6970;
+  --error: #f87171;
+  --error-text: #fca5a5;
+  --ok-bg: rgb(74 222 128 / 10%);
+  --ok-line: rgb(74 222 128 / 30%);
+  --ok-text: #bbf7d0;
+  --shadow-hover: 0 24px 48px -24px rgb(0 0 0 / 60%);
+
+  // Board-only values promoted to tokens (same in both themes).
+  --glass-shadow: 0 12px 32px -16px rgb(0 0 0 / 45%);
+  --btn-gloss:
+    inset 0 1px 0 rgb(255 255 255 / 60%), inset 0 -3px 8px rgb(150 85 0 / 28%),
+    0 12px 32px -12px rgb(245 181 68 / 60%);
+  --glow: rgb(245 181 68 / 22%);
+  --glow-0: rgb(245 181 68 / 0%);
+  --pulse: rgb(245 181 68 / 50%);
+  --pulse-0: rgb(245 181 68 / 0%);
+
+  // Avatar palette (from the board SVG).
+  --av-halo: #f5b544;
+  --av-shirt: #26262d;
+  --av-shirt-light: #f5b544;
+  --av-collar: #f5b544;
+  --av-collar-light: #1a1204;
+  --av-neck: #d9b38c;
+  --av-skin: #e7c4a0;
+  --av-hair: #17171c;
+  --av-mouth: #8a5a3c;
+  --av-glint: #fff;
+
+  color-scheme: dark;
+}
+
+:root {
+  // Spacing (4 px base)
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 128px;
+
+  // Radius
+  --r-input-sm: 8px;
+  --r-sm: 12px;
+  --r-input: 14px;
+  --r-card: 20px;
+  --r-stat: 24px;
+  --r-panel: 28px;
+  --r-feature: 32px;
+  --r-avatar: 36px;
+  --r-pill: 999px;
+
+  // Motion
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-rise: 800ms;
+  --stagger: 80ms;
+  --dur-reveal: 700ms;
+  --dur-hover: 350ms;
+
+  // Type families
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  // Layout
+  --content-max: 1240px;
+  --gutter: 40px;
+}

@@ -1,0 +1,79 @@
+<header class="hdr" [class.is-scrolled]="scroll.scrolled()">
+  <div class="hdr__pill glass">
+    <a class="hdr__brand" href="/">
+      <span class="hdr__mono" aria-hidden="true">{{ profile.monogram }}</span>
+      <strong class="hdr__name">{{ site.name }}</strong>
+    </a>
+    <nav class="hdr__nav" aria-label="Primary">
+      @for (item of profile.nav; track item.id) {
+        <a
+          class="hdr__link"
+          [href]="'/#' + item.id"
+          [class.is-active]="scroll.active() === item.id"
+          [attr.aria-current]="scroll.active() === item.id ? 'true' : null"
+          >{{ item.label }}</a
+        >
+      }
+    </nav>
+    <div class="hdr__actions">
+      <button
+        type="button"
+        class="hdr__search glass"
+        aria-label="Search — open command menu"
+        aria-keyshortcuts="Meta+K Control+K"
+        (click)="openCommandMenu.emit()"
+      >
+        <svg
+          class="hdr__search-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path [attr.d]="icon.search" />
+        </svg>
+        <span class="hdr__search-text">Search</span><kbd class="hdr__kbd">⌘K</kbd>
+      </button>
+      <button
+        type="button"
+        class="hdr__theme glass"
+        aria-label="Switch colour theme"
+        [attr.aria-pressed]="theme.theme() === 'light'"
+        (click)="toggleTheme($event)"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path [attr.d]="icon.moon" />
+        </svg>
+      </button>
+      <a class="hdr__hire btn-p" href="/#contact">Hire me</a>
+      <button
+        #burger
+        type="button"
+        class="hdr__burger"
+        aria-label="Open menu"
+        aria-controls="mobile-menu"
+        [attr.aria-expanded]="menuOpen()"
+        (click)="menuOpen.set(true)"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path [attr.d]="icon.menu" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+<pf-mobile-menu [open]="menuOpen()" (closed)="closeMenu()" (toggleTheme)="toggleTheme($event)" />

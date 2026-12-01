@@ -1,0 +1,40 @@
+@use 'mixins' as *;
+
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 96px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 50vh;
+
+  h1 {
+    margin: 0;
+    font-size: rem(56);
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+  }
+
+  p {
+    margin: 0;
+    font-size: rem(18);
+    line-height: 1.65;
+    color: var(--soft);
+  }
+}
+
+.page--center {
+  align-items: center;
+  text-align: center;
+}
+
+.page__cta {
+  height: 52px;
+  padding: 0 28px;
+  border-radius: var(--r-pill);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}

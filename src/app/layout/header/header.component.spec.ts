@@ -1,0 +1,52 @@
+import { TestBed } from '@angular/core/testing';
+import { HeaderComponent } from './header.component';
+import { ThemeService } from '@core/theme.service';
+
+describe('HeaderComponent', () => {
+  beforeAll(() => {
+    HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
+      this.setAttribute('open', '');
+    };
+    HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
+      this.removeAttribute('open');
+    };
+  });
+
+  it('renders nav from content and emits openCommandMenu', async () => {
+    const f = TestBed.createComponent(HeaderComponent);
+    const open = vi.fn();
+    f.componentInstance.openCommandMenu.subscribe(open);
+    await f.whenStable();
+    const el = f.nativeElement as HTMLElement;
+    expect([...el.querySelectorAll('.hdr__link')].map((a) => a.textContent?.trim())).toEqual([
+      'About',
+      'Work',
+      'Services',
+      'Notes',
+      'Contact',
+    ]);
+    (el.querySelector('.hdr__search') as HTMLButtonElement).click();
+    expect(open).toHaveBeenCalled();
+  });
+
+  it('toggles the theme from the toggle centre and opens/closes the menu', async () => {
+    const f = TestBed.createComponent(HeaderComponent);
+    const theme = TestBed.inject(ThemeService);
+    const toggle = vi.spyOn(theme, 'toggle').mockImplementation(() => undefined);
+    await f.whenStable();
+    const el = f.nativeElement as HTMLElement;
+    (el.querySelector('.hdr__theme') as HTMLButtonElement).click();
+    expect(toggle).toHaveBeenCalledWith(expect.any(Number), expect.any(Number));
+    const burger = el.querySelector('.hdr__burger') as HTMLButtonElement;
+    burger.click();
+    await f.whenStable();
+    expect(burger.getAttribute('aria-expanded')).toBe('true');
+    // jsdom applies the desktop `display: none` (it ignores @media), so it refuses real focus on the
+    // hamburger; assert the focus request here, and real focus in tests/e2e/shell.spec.ts.
+    const focus = vi.spyOn(burger, 'focus');
+    (el.querySelector('.mm__close') as HTMLButtonElement).click();
+    await f.whenStable();
+    expect(burger.getAttribute('aria-expanded')).toBe('false');
+    expect(focus).toHaveBeenCalledTimes(1);
+  });
+});

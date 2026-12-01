@@ -1,0 +1,21 @@
+// Light theme overrides. Values not listed (amber fill, on-amber, error/ok) equal dark.
+
+[data-theme='light'] {
+  --bg: #f7f6f3;
+  --s1: #fff;
+  --s2: #efede8;
+  --line: #e0ddd6;
+  --text: #141416;
+  --muted: #5e5c63;
+  --soft: #3a383f;
+  --acc: #9a5b00;
+  --chip-bg: #141416;
+  --chip-text: #f7f6f3;
+  --grid-dot: rgb(0 0 0 / 7%);
+  --g-bg: rgb(255 255 255 / 55%);
+  --g-line: rgb(20 20 22 / 10%);
+  --g-hi: rgb(255 255 255 / 95%);
+  --shadow-hover: 0 24px 48px -24px rgb(20 20 22 / 18%);
+
+  color-scheme: light;
+}

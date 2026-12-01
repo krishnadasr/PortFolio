@@ -1,0 +1,30 @@
+@use 'sass:math';
+
+// Fluid value between the mobile board (at 768 px) and the desktop board (at 1280 px).
+@function fluid($min-px, $max-px, $from: 768, $to: 1280) {
+  $slope: math.div($max-px - $min-px, $to - $from);
+  $base: $min-px - $slope * $from;
+
+  @return clamp(
+    #{math.div($min-px, 16)}rem,
+    #{math.div($base, 16)}rem + #{$slope * 100}vw,
+    #{math.div($max-px, 16)}rem
+  );
+}
+
+@function rem($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+@mixin container {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  box-sizing: border-box;
+}
+
+@mixin mono($size, $weight: 500) {
+  font-family: var(--font-mono);
+  font-size: rem($size);
+  font-weight: $weight;
+}

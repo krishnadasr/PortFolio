@@ -1,0 +1,60 @@
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { PROFILE } from '@content/profile';
+import { SITE } from '@content/site.config';
+import { SeoService, absoluteUrl } from '@core/seo.service';
+import { HeroComponent } from '../../sections/hero/hero.component';
+
+/** Section ids that later weeks fill in; empty anchors keep nav, scroll-spy and CTAs working now. */
+export const PENDING_SECTIONS = [
+  'about',
+  'work',
+  'recruiters',
+  'services',
+  'notes',
+  'contact',
+] as const;
+
+@Component({
+  selector: 'pf-home',
+  imports: [HeroComponent],
+  template: `
+    <pf-hero />
+    @for (id of pending; track id) {
+      <div class="pending" [id]="id" tabindex="-1"></div>
+    }
+  `,
+  styles: `
+    .pending {
+      min-height: 60vh;
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class HomeComponent {
+  protected readonly pending = PENDING_SECTIONS;
+
+  constructor() {
+    inject(SeoService).set({
+      title: `${SITE.name} — Web developer`,
+      description: 'Web developer building fast, revenue-ready websites and web apps that earn.',
+      path: '/',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Person',
+          name: SITE.name,
+          jobTitle: 'Web developer',
+          url: absoluteUrl('/'),
+          sameAs: [SITE.githubUrl, SITE.linkedinUrl],
+          knowsAbout: PROFILE.skills.flatMap((s) => s.items),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: SITE.name,
+          url: absoluteUrl('/'),
+        },
+      ],
+    });
+  }
+}

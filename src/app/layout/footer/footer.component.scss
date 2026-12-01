@@ -1,0 +1,121 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as *;
+
+// Mobile footer (HomeMobile board).
+.ftr {
+  border-top: 1px solid var(--line);
+}
+
+.ftr__inner {
+  padding: 36px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ftr__now {
+  margin: 0;
+  align-self: flex-start;
+  padding: 10px 14px;
+  border-radius: 16px;
+  color: var(--muted);
+
+  @include mono(12);
+
+  line-height: 1.6;
+}
+
+.ftr__acc {
+  color: var(--acc);
+}
+
+.ftr__reading {
+  display: none;
+}
+
+.ftr__name {
+  font-size: fluid(64, 160);
+  line-height: 0.85;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  color: var(--s2);
+}
+
+.ftr__copy {
+  margin: 0;
+  font-size: rem(13);
+  color: var(--muted);
+}
+
+.ftr__wide,
+.ftr__links {
+  display: none;
+}
+
+// Inline text links: ≥ 24 px target (WCAG 2.5.8) without changing the line box.
+.ftr__link {
+  display: inline-block;
+  padding-block: 4px;
+  margin-block: -4px;
+}
+
+.ftr__kbd {
+  font-family: var(--font-mono);
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+// Desktop footer (Home board).
+@include bp.up(bp.$lg) {
+  .ftr__inner {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 56px 40px 40px;
+    gap: 36px;
+  }
+
+  .ftr__now {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 12px 18px;
+    border-radius: var(--r-pill);
+    font-size: rem(13);
+    line-height: normal;
+  }
+
+  .ftr__sep {
+    display: none;
+  }
+
+  .ftr__reading {
+    display: inline;
+  }
+
+  .ftr__bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: rem(14);
+    color: var(--muted);
+  }
+
+  .ftr__copy {
+    font-size: inherit;
+  }
+
+  .ftr__wide {
+    display: inline;
+  }
+
+  .ftr__narrow {
+    display: none;
+  }
+
+  .ftr__links {
+    display: flex;
+    gap: 24px;
+  }
+}

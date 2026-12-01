@@ -1,0 +1,64 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as *;
+
+:host {
+  display: contents;
+}
+
+// Mobile (HomeMobile board).
+.proof {
+  margin: 0;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  visibility: hidden;
+
+  @include mono(11);
+
+  &.is-ready {
+    visibility: visible;
+  }
+}
+
+.proof__bolt {
+  width: 11px;
+  height: 11px;
+  fill: var(--amber);
+}
+
+.proof__value {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.d {
+  display: none;
+}
+
+@include bp.up(bp.$lg) {
+  .proof {
+    gap: 10px;
+    height: 34px;
+    padding: 0 14px;
+    font-size: rem(12);
+  }
+
+  .proof__bolt {
+    width: 12px;
+    height: 12px;
+  }
+
+  .d {
+    display: inline;
+  }
+
+  .m {
+    display: none;
+  }
+}

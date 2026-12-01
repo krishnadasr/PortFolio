@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # Windows: the committed screenshot baselines and design references are rendered on Windows.
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~\AppData\Local\ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - run: npx playwright install chromium firefox webkit
+
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm run e2e
+      - run: npm run test:visual
+      - run: npm run test:design
+      - run: npm run lhci
+      - run: npm run check:bundle
+      - run: npm run check:seo
+
+      - name: Upload Playwright report and diffs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright
+          path: |
+            playwright-report/
+            test-results/
+            .lighthouseci/
+          retention-days: 14
