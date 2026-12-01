@@ -42,7 +42,9 @@ function guardsInPage(opts: GuardOptions): string[] {
     rects: DOMRect[];
   }
   const runs: Run[] = [];
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  // An open modal dialog covers the page and makes it inert: only its own text is on screen.
+  const scope = document.querySelector('dialog:modal') ?? document.body;
+  const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     const el = n.parentElement;
     if (!el || !n.textContent?.trim() || !visible(el)) continue;
@@ -111,7 +113,7 @@ function guardsInPage(opts: GuardOptions): string[] {
   }
 
   // 5. Target sizes: buttons and nav links ≥ 44×44 on touch; inline links ≥ 24×24 (WCAG 2.5.8).
-  for (const el of document.querySelectorAll<HTMLElement>('a[href], button, [role="button"]')) {
+  for (const el of scope.querySelectorAll<HTMLElement>('a[href], button, [role="button"]')) {
     if (!visible(el)) continue;
     const r = el.getBoundingClientRect();
     if (r.width === 0 || r.height === 0) continue;

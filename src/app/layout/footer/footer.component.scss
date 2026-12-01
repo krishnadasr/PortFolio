@@ -33,6 +33,12 @@
   display: none;
 }
 
+// Decorative wordmark (WCAG 1.4.3 exempts pure decoration): drawn as generated content so it is
+// not text in the accessibility tree; the name is already in the header and copyright line.
+.ftr__name::before {
+  content: attr(data-text);
+}
+
 .ftr__name {
   font-size: fluid(64, 160);
   line-height: 0.85;

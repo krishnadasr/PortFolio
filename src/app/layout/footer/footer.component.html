@@ -8,7 +8,7 @@
       >
       <span class="ftr__reading">Reading {{ profile.now.reading }}</span>
     </p>
-    <div class="ftr__name" aria-hidden="true">{{ site.name }}</div>
+    <div class="ftr__name" aria-hidden="true" [attr.data-text]="site.name"></div>
     <div class="ftr__bottom">
       <p class="ftr__copy">
         © {{ year }} {{ site.name

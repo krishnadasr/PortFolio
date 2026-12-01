@@ -72,3 +72,19 @@ test('clean page passes', async ({ page: p }) => {
   );
   expect(await layoutViolations(p, { touch: true })).toEqual([]);
 });
+
+test('open modal: page behind is ignored, text inside is still checked', async ({ page: p }) => {
+  const overlapping = (id: string) =>
+    `<p id="${id}1" style="position:absolute;top:0;left:0;margin:0">First paragraph</p><p id="${id}2" style="position:absolute;top:10px;left:10px;margin:0">Second paragraph</p>`;
+  await p.setContent(
+    page(`${overlapping('bg')}<dialog id="d" style="position:fixed">${'<p>Menu</p>'}</dialog>`),
+  );
+  await p.evaluate(() => (document.getElementById('d') as HTMLDialogElement).showModal());
+  expect(await layoutViolations(p, { touch: true })).toEqual([]);
+  await p.evaluate(() => {
+    const d = document.getElementById('d') as HTMLDialogElement;
+    d.innerHTML = `<div style="position:relative;height:60px"><p id="m1" style="position:absolute;top:0;margin:0">Menu item one</p><p id="m2" style="position:absolute;top:8px;left:8px;margin:0">Menu item two</p></div>`;
+  });
+  const v = await layoutViolations(p, { touch: true });
+  expect(v.some((x) => x.includes('#m1') && x.includes('#m2'))).toBe(true);
+});

@@ -65,7 +65,7 @@
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.1;
-  animation: rise 500ms var(--ease) both;
+  animation: rise 500ms var(--ease) backwards;
 }
 
 .mm__foot {
