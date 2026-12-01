@@ -178,7 +178,7 @@
 // Desktop (Home board): 12 columns, text 7 / avatar 5.
 @include bp.up(bp.$lg) {
   .hero {
-    max-width: var(--content-max);
+    max-width: var(--container);
     margin: 0 auto;
     padding: 96px 40px 64px;
     display: grid;

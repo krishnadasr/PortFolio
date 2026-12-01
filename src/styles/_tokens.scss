@@ -93,5 +93,8 @@
 
   // Layout
   --content-max: 1240px;
+
+  // Boards use content-box: 1240 px of content plus the 40 px gutters.
+  --container: calc(var(--content-max) + 2 * var(--gutter));
   --gutter: 40px;
 }

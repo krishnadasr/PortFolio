@@ -11,9 +11,9 @@
     "format": "prettier --write . && stylelint \"src/**/*.scss\" --fix",
     "test": "ng test --no-watch --coverage && vitest run --config vitest.scripts.config.ts --coverage",
     "e2e": "playwright test tests/e2e tests/ui tests/a11y tests/motion",
-    "test:visual": "playwright test tests/visual --project=mobile-390 --project=desktop-1440 --project=mobile-360 --project=tablet-768 --project=desktop-1280 --project=desktop-1920",
+    "test:visual": "playwright test tests/visual",
     "design:refs": "node design/tools/render-boards.mjs && tsx design/tools/shoot-references.ts",
-    "test:design": "playwright test tests/design --project=mobile-390 --project=desktop-1440",
+    "test:design": "playwright test tests/design --project=design-390 --project=design-1440",
     "lhci": "node scripts/lhci.mjs",
     "check:bundle": "tsx scripts/check-bundle.ts",
     "check:seo": "tsx scripts/check-seo.ts",
@@ -21,6 +21,7 @@
     "prepare": "husky"
   },
   "private": true,
+  "type": "module",
   "packageManager": "npm@11.4.2",
   "dependencies": {
     "@angular/common": "^22.3.0",

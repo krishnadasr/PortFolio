@@ -8,9 +8,9 @@
 // Mobile header (HomeMobile board): glass pill, 12 px from the edges.
 .hdr {
   position: sticky;
-  top: 0;
+  top: 12px;
   z-index: 10;
-  padding: 12px 12px 0;
+  margin: 12px 12px 0;
 }
 
 .hdr__pill {
@@ -91,6 +91,7 @@
 @include bp.up(bp.$lg) {
   .hdr {
     top: 16px;
+    margin: 0;
     display: flex;
     justify-content: center;
     padding: 16px 24px 0;

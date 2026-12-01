@@ -1,0 +1,74 @@
+import { expect, test } from '@playwright/test';
+import { layoutViolations } from '../helpers/layout-guards';
+
+// Self-tests: every guard must fail on a broken page and pass a clean one. Run once, in Chromium at 360 px.
+test.beforeEach(({}, info) => {
+  test.skip(info.project.name !== 'mobile-360', 'self-test runs once (Chromium, 360 px, touch)');
+});
+
+const page = (body: string, css = '') =>
+  `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0;font:16px/1.4 sans-serif}${css}</style></head><body><main>${body}</main></body></html>`;
+
+test('overlap: fails and names both elements', async ({ page: p }) => {
+  await p.setContent(
+    page(
+      '<p id="a" style="position:absolute;top:0;left:0;margin:0">First paragraph</p><p id="b" style="position:absolute;top:10px;left:10px;margin:0">Second paragraph</p>',
+    ),
+  );
+  const v = await layoutViolations(p, { touch: true });
+  const hit = v.find((x) => x.startsWith('overlapping text'));
+  expect(hit).toContain('#a');
+  expect(hit).toContain('#b');
+});
+
+test('overlap allowed under data-overlap-ok', async ({ page: p }) => {
+  await p.setContent(
+    page(
+      '<div data-overlap-ok><p style="position:absolute;top:0;left:0;margin:0">First paragraph</p><p style="position:absolute;top:10px;left:10px;margin:0">Second paragraph</p></div>',
+    ),
+  );
+  expect(await layoutViolations(p, { touch: true })).toEqual([]);
+});
+
+test('clipping: fails', async ({ page: p }) => {
+  await p.setContent(
+    page(
+      `<div style="overflow:hidden;width:100px;white-space:nowrap">${'clipped words '.repeat(6)}</div>`,
+    ),
+  );
+  expect(
+    (await layoutViolations(p, { touch: true })).some((x) => x.startsWith('clipped text')),
+  ).toBe(true);
+});
+
+test('overflow: fails at 360 px', async ({ page: p }) => {
+  await p.setContent(page('<div style="width:500px;height:20px"></div>'));
+  expect(
+    (await layoutViolations(p, { touch: true })).some((x) => x.startsWith('horizontal overflow')),
+  ).toBe(true);
+});
+
+test('touch target: 30×30 button fails on touch', async ({ page: p }) => {
+  await p.setContent(
+    page('<button style="width:30px;height:30px;padding:0" aria-label="x"></button>'),
+  );
+  expect(
+    (await layoutViolations(p, { touch: true })).some((x) => x.startsWith('small target')),
+  ).toBe(true);
+});
+
+test('image without dimensions fails', async ({ page: p }) => {
+  await p.setContent(page('<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">'));
+  expect(
+    (await layoutViolations(p, { touch: true })).some((x) => x.startsWith('media without')),
+  ).toBe(true);
+});
+
+test('clean page passes', async ({ page: p }) => {
+  await p.setContent(
+    page(
+      '<section><h1>Title</h1><p>Body copy that wraps nicely inside the viewport.</p><button style="min-width:44px;height:44px">Go</button> <a href="#x" style="display:inline-block;padding:6px 0">Link</a><img alt="" width="10" height="10" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></section>',
+    ),
+  );
+  expect(await layoutViolations(p, { touch: true })).toEqual([]);
+});

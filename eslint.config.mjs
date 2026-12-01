@@ -43,7 +43,8 @@ export default tseslint.config(
   },
   {
     files: ['scripts/**/*.ts', 'tests/**/*.ts', 'design/tools/**/*.ts', '*.config.ts'],
-    rules: { 'no-console': 'off' },
+    // Playwright fixtures require `{}` destructuring.
+    rules: { 'no-console': 'off', 'no-empty-pattern': 'off' },
   },
   {
     files: ['**/*.html'],
