@@ -48,6 +48,11 @@ button {
   outline-offset: 3px;
 }
 
+// Ambient loops pause while their section is off-screen (set by the section component).
+.is-offscreen * {
+  animation-play-state: paused !important;
+}
+
 html.is-locked {
   overflow: hidden;
 }

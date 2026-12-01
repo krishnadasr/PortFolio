@@ -39,6 +39,12 @@ export const test = base.extend<Fixtures>({
 
 export { expect };
 
+/** Drop expected console lines (only for tests that provoke them on purpose). */
+export function allowConsole(problems: string[], pattern: RegExp): void {
+  for (let i = problems.length - 1; i >= 0; i--)
+    if (pattern.test(problems[i] ?? '')) problems.splice(i, 1);
+}
+
 /** Freeze the clock (Date only, timers keep running) and stub the speed proof to 600 ms. */
 export async function freeze(page: Page): Promise<void> {
   await page.clock.setFixedTime(new Date(FROZEN_TIME));
