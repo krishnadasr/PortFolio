@@ -12,6 +12,18 @@
   }
 }
 
+// Transform-only rise for the LCP element (h1): it paints at full opacity on the first frame,
+// so LCP is not held back by the fade (WEEK-1-PLAN Task 5.8 fallback).
+@keyframes rise-y {
+  from {
+    transform: translateY(28px);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
 @keyframes pulse {
   0%,
   100% {

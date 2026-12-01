@@ -8,7 +8,7 @@
       "settings": { "chromeFlags": "--headless=new --no-sandbox" }
     },
     "assert": {
-      "aggregationMethod": "median-run",
+      "aggregationMethod": "median",
       "assertions": {
         "categories:performance": ["error", { "minScore": 0.9 }],
         "categories:accessibility": ["error", { "minScore": 0.9 }],

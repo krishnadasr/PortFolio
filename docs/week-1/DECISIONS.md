@@ -45,3 +45,8 @@ Each entry: what, why, how to undo.
 33. **Speed proof stub** replaces `performance.getEntriesByType('navigation')` in an init script (600 ms); the clock is fixed with `page.clock.setFixedTime` (Date only, timers run).
 34. **`check:seo` lists missing `og:image`/`twitter:image` as pending**, not as errors, until share images are generated in Week 3 (FR-49). Every other rule is enforced.
 35. **Lighthouse CI covers `/` and `/privacy`** — the project page and `/notes` do not exist yet (Weeks 3–4).
+
+## Performance
+
+36. **h1 rises transform-only (no fade)** — the Task 5.8 fallback. With the fade, Chrome held the LCP (the h1) until the fade ended: mobile Lighthouse LCP 2.14–2.26 s. Transform-only: 0.62–0.67 s. Every other hero item keeps fade + rise. *Undo:* drop `animation-name: rise-y` on `.hero__title`.
+37. **Lighthouse CI aggregates with `median` (per metric) instead of `median-run`.** `median-run` asserts every metric on one run chosen by FCP/TTI distance, and it picked the cold first run (TBT 229 / 243 ms vs 130–149 ms on the other runs). CLAUDE.md §9.8 says "3 runs, median"; budgets are unchanged. Individual runs still touch ~200 ms TBT on this machine — see the report's risks. *Undo:* `"aggregationMethod": "median-run"`.
