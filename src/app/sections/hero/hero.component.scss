@@ -20,7 +20,8 @@
 }
 
 .rise {
-  animation: rise var(--dur-rise) var(--ease) both;
+  // backwards, not both: once done the element returns to its own `transform: none`.
+  animation: rise var(--dur-rise) var(--ease) backwards;
   animation-delay: calc(var(--i, 0) * var(--stagger));
 }
 
@@ -162,11 +163,6 @@
 .hero__chip--bottom-left {
   bottom: 36px;
   left: -20px;
-}
-
-// Pause ambient loops while off-screen.
-:host(.is-offscreen) .hero * {
-  animation-play-state: paused;
 }
 
 @include bp.up(bp.$md) {
