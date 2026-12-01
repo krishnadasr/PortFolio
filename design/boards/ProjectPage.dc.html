@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project detail — visual design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:#F5B544}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.r1,.r2,.r3{animation:rise .9s cubic-bezier(.22,1,.36,1) both}.r2{animation-delay:.1s}.r3{animation-delay:.2s}
+.card{transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s}.card:hover{transform:translateY(-4px);border-color:#F5B544}
+.btn-p{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 8px rgba(150,85,0,.28),0 12px 32px -12px rgba(245,181,68,.6);transition:background .25s}.btn-p:hover{background:#FFC867;color:#1A1204}
+.glass{background:var(--g-bg);border:1px solid var(--g-line);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 var(--g-hi),0 12px 32px -16px rgba(0,0,0,.45)}
+@media (prefers-reduced-transparency: reduce){.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--s2)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="--s2: {{t.s2}}; --g-bg: {{t.glassBg}}; --g-line: {{t.glassLine}}; --g-hi: {{t.glassHi}}; background: {{t.bg}}; color: {{t.text}}; font-family: Geist, Inter, sans-serif;">
+<header style="border-bottom: 1px solid {{t.line}};">
+<div style="max-width: 1240px; margin: 0 auto; padding: 16px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
+<a href="Home.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none;"><span style="width: 38px; height: 38px; border-radius: 10px; background: #F5B544; color: #1A1204; display: flex; align-items: center; justify-content: center; font: 600 14px 'Geist Mono', monospace;">YN</span><strong>[Your Name]</strong></a>
+<nav style="display: flex; gap: 32px; font-size: 15px; color: {{t.muted}};"><a href="Home.dc.html" style="text-decoration: none;">About</a><a href="Home.dc.html" style="text-decoration: none; color: {{t.text}};">Work</a><a href="Home.dc.html" style="text-decoration: none;">Services</a><a href="Home.dc.html" style="text-decoration: none;">Contact</a></nav>
+<a class="btn-p" href="Home.dc.html" style="height: 44px; padding: 0 20px; border-radius: 999px; background: #F5B544; color: #1A1204; display: flex; align-items: center; text-decoration: none; font-weight: 600;">Hire me</a>
+</div>
+</header>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 64px 40px 48px; display: flex; flex-direction: column; gap: 28px;">
+<a class="r1" href="Home.dc.html" style="align-self: flex-start; font: 500 13px 'Geist Mono', monospace; letter-spacing: .08em; color: {{t.muted}}; text-decoration: none;">← ALL WORK</a>
+<span class="r1" style="font: 500 12px 'Geist Mono', monospace; letter-spacing: .12em; color: {{t.accentText}};">WEB APP · [YEAR] · [CLIENT]</span>
+<h1 class="r2" style="margin: 0; font-size: 96px; line-height: .92; font-weight: 600; letter-spacing: -0.05em;">[Project name]</h1>
+<p class="r3" style="margin: 0; font-size: 24px; line-height: 1.4; letter-spacing: -0.01em; color: {{t.muted}}; max-width: 780px;">[One sentence: what it is, who it’s for, and the result it delivered.]</p>
+<div class="r3" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: end; border-top: 1px solid {{t.line}}; padding-top: 28px;">
+<sc-for list="{{meta}}" as="m" hint-placeholder-count="4"><div style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px;"><span style="font: 500 11px 'Geist Mono', monospace; letter-spacing: .12em; color: {{t.muted}};">{{m.k}}</span><strong style="font-weight: 500;">{{m.v}}</strong></div></sc-for>
+<div style="grid-column: span 4; display: flex; gap: 10px; justify-content: flex-end;"><a class="btn-p" href="#" style="height: 52px; padding: 0 22px; border-radius: 999px; background: #F5B544; color: #1A1204; display: flex; align-items: center; text-decoration: none; font-weight: 600;">Visit live site ↗</a><a class="glass" href="#" style="height: 52px; padding: 0 22px; border-radius: 999px; display: flex; align-items: center; text-decoration: none; font-weight: 600;">Code ↗</a></div>
+<div style="grid-column: span 12; display: flex; gap: 8px; flex-wrap: wrap; font: 500 12px 'Geist Mono', monospace;"><span class="glass" style="padding: 8px 12px; border-radius: 999px; color: {{t.accentText}};">LIGHTHOUSE [100]</span><span class="glass" style="padding: 8px 12px; border-radius: 999px;">LCP [0.9s]</span><span class="glass" style="padding: 8px 12px; border-radius: 999px;">CLS [0.01]</span><span class="glass" style="padding: 8px 12px; border-radius: 999px;">A11Y [100]</span></div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 40px 112px;">
+<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 32px; background: {{t.s1}}; border: 1px solid {{t.line}}; padding: 22px; display: flex; flex-direction: column; gap: 18px; overflow: hidden;">
+<div style="display: flex; gap: 8px; align-items: center;"><span style="width: 11px; height: 11px; border-radius: 6px; background: {{t.line}};"></span><span style="width: 11px; height: 11px; border-radius: 6px; background: {{t.line}};"></span><span style="width: 11px; height: 11px; border-radius: 6px; background: {{t.line}};"></span><span style="margin-left: 16px; height: 26px; width: 34%; border-radius: 13px; background: {{t.bg}}; font: 12px/26px 'Geist Mono', monospace; color: {{t.muted}}; padding-left: 14px;">[project-url.com]</span></div>
+<div style="flex: 1; border-radius: 18px; background: {{t.bg}}; display: flex; align-items: center; justify-content: center;">
+<button aria-label="Play walkthrough video" style="width: 96px; height: 96px; border-radius: 48px; border: none; background: #F5B544; display: flex; align-items: center; justify-content: center;"><svg width="30" height="30" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5l6 3.5-6 3.5z" fill="#1A1204"/></svg></button>
+</div>
+<span class="glass" style="position: absolute; left: 44px; bottom: 44px; height: 34px; padding: 0 14px; border-radius: 999px; font: 500 12px/34px 'Geist Mono', monospace;">WALKTHROUGH · 0:45 · CC</span>
+</div>
+</section>
+
+<section style="background: {{t.s1}}; border-top: 1px solid {{t.line}}; border-bottom: 1px solid {{t.line}};">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;">
+<sc-for list="{{results}}" as="r" hint-placeholder-count="3"><div style="padding: 0 32px; border-left: 1px solid {{t.line}}; display: flex; flex-direction: column; gap: 10px;"><span style="font-size: 80px; line-height: 1; font-weight: 600; letter-spacing: -0.05em; color: {{r.c}};">{{r.v}}</span><span style="font-size: 16px; color: {{t.muted}};">{{r.k}}</span></div></sc-for>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 112px 40px; display: flex; flex-direction: column; gap: 96px;">
+<sc-for list="{{story}}" as="s" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px;">
+<span style="grid-column: span 3; font: 500 12px 'Geist Mono', monospace; letter-spacing: .14em; color: {{t.accentText}};">{{s.n}}</span>
+<div style="grid-column: span 9; display: flex; flex-direction: column; gap: 18px;"><h2 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 600; letter-spacing: -0.035em;">{{s.h}}</h2><p style="margin: 0; font-size: 18px; line-height: 1.7; color: {{t.soft}}; max-width: 720px;">[2–3 sentences in your own words.]</p></div>
+</div>
+</sc-for>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px;">
+<div class="card" style="grid-column: span 8; aspect-ratio: 16 / 10; border-radius: 24px; background: {{t.s1}}; border: 1px solid {{t.line}}; display: flex; align-items: center; justify-content: center; color: {{t.muted}}; font: 13px 'Geist Mono', monospace;">DESKTOP SCREENSHOT · CLICK TO ENLARGE</div>
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 20px;"><div class="card" style="flex: 1; border-radius: 24px; background: {{t.s1}}; border: 1px solid {{t.line}}; display: flex; align-items: center; justify-content: center; color: {{t.muted}}; font: 13px 'Geist Mono', monospace;">MOBILE VIEW</div><div class="card" style="flex: 1; border-radius: 24px; background: {{t.s1}}; border: 1px solid {{t.line}}; display: flex; align-items: center; justify-content: center; color: {{t.muted}}; font: 13px 'Geist Mono', monospace;">DETAIL</div></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; border-top: 1px solid {{t.line}}; padding-top: 40px;">
+<div style="grid-column: span 7; display: flex; flex-direction: column; gap: 14px;"><strong style="font-size: 20px; font-weight: 600;">Key features</strong><sc-for list="{{features}}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 14px; font-size: 17px; color: {{t.soft}};"><span style="color: {{t.accentText}};">✦</span>{{f}}</div></sc-for></div>
+<div style="grid-column: span 5; display: flex; flex-direction: column; gap: 14px;"><strong style="font-size: 20px; font-weight: 600;">Tech stack</strong><div style="display: flex; flex-wrap: wrap; gap: 8px; font: 500 13px 'Geist Mono', monospace;"><span style="padding: 8px 12px; border-radius: 8px; background: {{t.s2}};">Angular 22</span><span style="padding: 8px 12px; border-radius: 8px; background: {{t.s2}};">SCSS</span><span style="padding: 8px 12px; border-radius: 8px; background: {{t.s2}};">Node.js</span><span style="padding: 8px 12px; border-radius: 8px; background: {{t.s2}};">Firebase</span><span style="padding: 8px 12px; border-radius: 8px; background: {{t.s2}};">Cloudflare</span></div></div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 40px 112px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;">
+<a class="card" href="ProjectPage.dc.html" style="padding: 28px; border-radius: 24px; border: 1px solid {{t.line}}; text-decoration: none; display: flex; flex-direction: column; gap: 10px;"><span style="font: 500 12px 'Geist Mono', monospace; color: {{t.muted}};">← PREVIOUS</span><strong style="font-size: 28px; font-weight: 600; letter-spacing: -0.02em;">[Project]</strong></a>
+<a class="card" href="ProjectPage.dc.html" style="padding: 28px; border-radius: 24px; border: 1px solid {{t.line}}; text-decoration: none; display: flex; flex-direction: column; gap: 10px; text-align: right;"><span style="font: 500 12px 'Geist Mono', monospace; color: {{t.muted}};">NEXT →</span><strong style="font-size: 28px; font-weight: 600; letter-spacing: -0.02em;">[Project]</strong></a>
+</section>
+
+<section style="background: #F5B544; color: #1A1204;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 40px; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap;">
+<h2 style="margin: 0; font-size: 64px; line-height: .98; font-weight: 600; letter-spacing: -0.05em;">Need something<br>like this?</h2>
+<a href="Home.dc.html" style="height: 60px; padding: 0 30px; border-radius: 999px; background: #1A1204; color: #F5B544; display: flex; align-items: center; text-decoration: none; font-weight: 600; font-size: 17px;">Start a project →</a>
+</div>
+</section>
+<footer style="max-width: 1240px; margin: 0 auto; padding: 32px 40px; display: flex; justify-content: space-between; font-size: 14px; color: {{t.muted}};"><span>© 2026 [Your Name]</span><span>Privacy · GitHub · LinkedIn</span></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":4220}}'>
+class Component extends DCLogic {
+renderVals() {
+const themes = {
+dark: { bg: '#0B0B0D', s1: '#141417', s2: '#1C1C21', line: '#2A2A31', text: '#F2F0EB', muted: '#A3A1A8', soft: '#C9C7CC', accentText: '#F5B544', glassBg: 'rgba(255,255,255,.06)', glassLine: 'rgba(255,255,255,.14)', glassHi: 'rgba(255,255,255,.22)' },
+light: { bg: '#F7F6F3', s1: '#FFFFFF', s2: '#EFEDE8', line: '#E0DDD6', text: '#141416', muted: '#5E5C63', soft: '#3A383F', accentText: '#9A5B00', glassBg: 'rgba(255,255,255,.55)', glassLine: 'rgba(20,20,22,.10)', glassHi: 'rgba(255,255,255,.95)' }
+};
+const t = themes[this.props.theme === 'light' ? 'light' : 'dark'];
+return {
+t,
+meta: [{ k: 'ROLE', v: '[Full-stack dev]' }, { k: 'TIMELINE', v: '[X weeks]' }, { k: 'TYPE', v: '[Web app]' }, { k: 'STACK', v: '[Angular · Node]' }],
+results: [{ v: '[+X%]', k: '[Conversions / leads]', c: t.accentText }, { v: '[0.9s]', k: '[Largest paint on mobile]', c: t.text }, { v: '[100]', k: '[Lighthouse performance]', c: t.text }],
+story: [{ n: '01 — THE PROBLEM', h: '[What was broken or missing]' }, { n: '02 — WHAT I BUILT', h: '[The solution in one line]' }, { n: '03 — MY ROLE', h: '[What you owned, end to end]' }],
+features: ['[Feature 1]', '[Feature 2]', '[Feature 3]']
+};
+}
+}
+</script>
+</body>
+</html>

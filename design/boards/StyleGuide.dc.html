@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ink and Amber — style guide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0D}
+a{color:#F5B544}a:hover{color:#FFD083}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,181,68,.45)}50%{box-shadow:0 0 0 8px rgba(245,181,68,0)}}
+.demo-rise{animation:rise .8s cubic-bezier(.22,1,.36,1) infinite alternate}
+.dot{animation:pulse 2.4s ease-in-out infinite}
+.btn-p:hover{background:#FFC867}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 80px; background: #0B0B0D; color: #F2F0EB; font-family: Geist, Inter, sans-serif; display: flex; flex-direction: column; gap: 72px;">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; border-bottom: 1px solid #2A2A31; padding-bottom: 40px;">
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #F5B544;">STYLE GUIDE · V1</span>
+<h1 style="margin: 0; font-size: 88px; line-height: .95; font-weight: 600; letter-spacing: -0.045em;">Ink &amp; Amber</h1>
+<p style="margin: 0; font-size: 19px; color: #A3A1A8; max-width: 640px; line-height: 1.55;">Near-black ink, warm paper, one amber accent. Calm, technical, expensive. Geist for everything, Geist Mono for labels and code.</p>
+</div>
+<div style="display: flex; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #A3A1A8;"><span style="border: 1px solid #2A2A31; border-radius: 999px; padding: 8px 14px;">Dark = default</span><span style="border: 1px solid #2A2A31; border-radius: 999px; padding: 8px 14px;">Light = toggle</span></div>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 24px;">
+<h2 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.02em;">01 · Colour roles</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;">
+<div style="background: #141417; border: 1px solid #2A2A31; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 16px;">
+<strong style="font-size: 18px;">Dark theme</strong>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;">
+<sc-for list="{{dark}}" as="c" hint-placeholder-count="8">
+<div style="display: flex; flex-direction: column; gap: 8px;"><div style="height: 72px; border-radius: 14px; border: 1px solid #2A2A31; background: {{c.hex}};"></div><span style="font-size: 13px; font-weight: 500;">{{c.role}}</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A3A1A8;">{{c.hex}}</span></div>
+</sc-for>
+</div>
+</div>
+<div style="background: #F7F6F3; color: #141416; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 16px;">
+<strong style="font-size: 18px;">Light theme</strong>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;">
+<sc-for list="{{light}}" as="c" hint-placeholder-count="8">
+<div style="display: flex; flex-direction: column; gap: 8px;"><div style="height: 72px; border-radius: 14px; border: 1px solid #E0DDD6; background: {{c.hex}};"></div><span style="font-size: 13px; font-weight: 500;">{{c.role}}</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #5E5C63;">{{c.hex}}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #A3A1A8;">Amber fill #F5B544 with ink text is the same in both themes. Amber as text: #F5B544 on dark, #9A5B00 on light (both pass 4.5:1). Amber is used for one thing per screen: the main action, the live dot, or a highlight word.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px;">
+<h2 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.02em;">02 · Type scale</h2>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #2A2A31;">
+<sc-for list="{{type}}" as="t" hint-placeholder-count="8">
+<div style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid #2A2A31;">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A3A1A8;">{{t.spec}}</span>
+<span style="{{t.style}}">{{t.sample}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px;">
+<div style="display: flex; flex-direction: column; gap: 20px;">
+<h2 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.02em;">03 · Spacing (4 px base)</h2>
+<sc-for list="{{space}}" as="s" hint-placeholder-count="9">
+<div style="display: flex; align-items: center; gap: 16px;"><span style="width: 48px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #A3A1A8;">{{s.n}}</span><div style="height: 12px; border-radius: 3px; background: #F5B544; width: {{s.w}};"></div></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px;">
+<h2 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.02em;">04 · Radius and depth</h2>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; text-align: center; font-family: 'Geist Mono', monospace; font-size: 12px; color: #A3A1A8;">
+<div><div style="height: 80px; background: #1C1C21; border: 1px solid #2A2A31; border-radius: 8px;"></div>8 inputs</div>
+<div><div style="height: 80px; background: #1C1C21; border: 1px solid #2A2A31; border-radius: 12px;"></div>12 small</div>
+<div><div style="height: 80px; background: #1C1C21; border: 1px solid #2A2A31; border-radius: 20px;"></div>20 cards</div>
+<div><div style="height: 80px; background: #1C1C21; border: 1px solid #2A2A31; border-radius: 28px;"></div>28 panels</div>
+<div><div style="height: 80px; background: #1C1C21; border: 1px solid #2A2A31; border-radius: 999px;"></div>pill</div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A3A1A8;">Depth comes from surface steps and 1 px hairlines, not shadows. One soft shadow only on hover: 0 24px 48px -24px rgba(0,0,0,.6) in dark, rgba(20,20,22,.18) in light.</p>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px;">
+<h2 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.02em;">05 · Components</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;">
+<div style="background: #141417; border: 1px solid #2A2A31; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 16px;">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A3A1A8;">BUTTONS · default / hover / focus / disabled</span>
+<div style="display: flex; flex-wrap: wrap; gap: 10px;">
+<button class="btn-p" style="height: 52px; padding: 0 24px; border: none; border-radius: 999px; background: #F5B544; color: #1A1204; font: 600 15px Geist;">Hire me →</button>
+<button style="height: 52px; padding: 0 24px; border: none; border-radius: 999px; background: #FFC867; color: #1A1204; font: 600 15px Geist;">Hover</button>
+<button style="height: 52px; padding: 0 24px; border: none; border-radius: 999px; background: #F5B544; color: #1A1204; font: 600 15px Geist; outline: 2px solid #F2F0EB; outline-offset: 3px;">Focus</button>
+<button disabled style="height: 52px; padding: 0 24px; border: none; border-radius: 999px; background: #2A2A31; color: #6B6970; font: 600 15px Geist;">Disabled</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px;">
+<button style="height: 52px; padding: 0 24px; border-radius: 999px; border: 1px solid #3A3A42; background: transparent; color: #F2F0EB; font: 600 15px Geist;">Download resume</button>
+<button style="height: 52px; padding: 0 18px; border: none; background: transparent; color: #F2F0EB; font: 500 15px Geist; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #F5B544;">Text link</button>
+</div>
+</div>
+<div style="background: #141417; border: 1px solid #2A2A31; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 16px;">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A3A1A8;">CHIPS · BADGE · SKILL TAGS</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+<button style="height: 44px; padding: 0 18px; border: none; border-radius: 999px; background: #F2F0EB; color: #0B0B0D; font: 600 14px Geist;">All</button>
+<button style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #2A2A31; background: transparent; color: #A3A1A8; font: 500 14px Geist;">Websites</button>
+<button style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #2A2A31; background: transparent; color: #A3A1A8; font: 500 14px Geist;">Web apps</button>
+</div>
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px; border-radius: 999px; background: rgba(245,181,68,.1); border: 1px solid rgba(245,181,68,.25); font-size: 13px;"><span class="dot" style="width: 8px; height: 8px; border-radius: 4px; background: #F5B544;"></span>Open to freelance &amp; full-time</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 12px;"><span style="padding: 6px 10px; border-radius: 8px; background: #1C1C21; color: #C9C7CC;">Angular</span><span style="padding: 6px 10px; border-radius: 8px; background: #1C1C21; color: #C9C7CC;">SCSS</span><span style="padding: 6px 10px; border-radius: 8px; background: #1C1C21; color: #C9C7CC;">Node.js</span></div>
+</div>
+<div style="background: #141417; border: 1px solid #2A2A31; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A3A1A8;">INPUTS · default / focus / error / success</span>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A3A1A8;">Name<input value="Asha Nair" style="height: 48px; border-radius: 12px; border: 1px solid #2A2A31; background: #0B0B0D; color: #F2F0EB; padding: 0 14px; font: 15px Geist;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A3A1A8;">Email<input value="asha@" style="height: 48px; border-radius: 12px; border: 1px solid #F5B544; box-shadow: 0 0 0 3px rgba(245,181,68,.18); background: #0B0B0D; color: #F2F0EB; padding: 0 14px; font: 15px Geist;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A3A1A8;">Email<input value="asha@mail" style="height: 48px; border-radius: 12px; border: 1px solid #F87171; background: #0B0B0D; color: #F2F0EB; padding: 0 14px; font: 15px Geist;"><span style="color: #FCA5A5;">Enter a full email, like name@example.com</span></label>
+<div style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 12px; background: rgba(74,222,128,.1); border: 1px solid rgba(74,222,128,.3); font-size: 14px; color: #BBF7D0;">✓ Message sent. I’ll reply within 24 hours.</div>
+</div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: start;">
+<div style="display: flex; flex-direction: column; gap: 20px;">
+<h2 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.02em;">06 · Motion</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3A1A8;">Few, slow, smooth. Only transform and opacity. Everything stops under reduced motion.</p>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #2A2A31; font-size: 14px;">
+<sc-for list="{{motion}}" as="m" hint-placeholder-count="7">
+<div style="display: grid; grid-template-columns: 170px minmax(0, 1fr) 130px; gap: 16px; padding: 14px 0; border-bottom: 1px solid #2A2A31;"><strong style="font-weight: 500;">{{m.name}}</strong><span style="color: #A3A1A8;">{{m.what}}</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #F5B544;">{{m.time}}</span></div>
+</sc-for>
+</div>
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A3A1A8;">Easing: cubic-bezier(.22, 1, .36, 1) — fast start, soft landing</span>
+</div>
+<div style="background: #141417; border: 1px solid #2A2A31; border-radius: 28px; padding: 40px; min-height: 340px; display: flex; flex-direction: column; gap: 16px; justify-content: center;">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A3A1A8;">LIVE: section reveal</span>
+<div class="demo-rise" style="font-size: 44px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05;">Fast websites<br>that <span style="color: #F5B544;">earn.</span></div>
+<div class="demo-rise" style="height: 14px; width: 60%; border-radius: 7px; background: #2A2A31;"></div>
+<div class="demo-rise" style="height: 14px; width: 40%; border-radius: 7px; background: #2A2A31;"></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px;">
+<h2 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.02em;">07 · Glass (iOS-style)</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3A1A8; max-width: 860px;">Glass is for floating, secondary things: the header pill, secondary buttons, chips, badges, the command menu. The main action stays solid amber with a glossy top edge, so it always stands out. Recipe: 6% white fill, 18 px blur, 170% saturation, 1 px light edge, a bright inner top line. Falls back to a solid surface when the visitor turns on reduced transparency or the browser can’t blur.</p>
+<div style="position: relative; border-radius: 28px; overflow: hidden; border: 1px solid #2A2A31; padding: 56px; background: #0B0B0D;">
+<div aria-hidden="true" style="position: absolute; top: -140px; left: 30%; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(closest-side, rgba(245,181,68,.35), rgba(245,181,68,0));"></div>
+<div aria-hidden="true" style="position: absolute; bottom: -60px; left: 60px; font-size: 180px; font-weight: 600; letter-spacing: -0.06em; color: #1C1C21;">glass</div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px;">
+<div style="display: flex; flex-direction: column; gap: 14px;"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A3A1A8;">PRIMARY · GLOSSY AMBER</span><button style="height: 56px; padding: 0 28px; border: none; border-radius: 999px; background: #F5B544; color: #1A1204; font: 600 16px Geist; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -3px 8px rgba(150,85,0,.28), 0 12px 32px -12px rgba(245,181,68,.6);">Hire me for a project →</button></div>
+<div style="display: flex; flex-direction: column; gap: 14px;"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A3A1A8;">SECONDARY · GLASS</span><button style="height: 56px; padding: 0 28px; border-radius: 999px; color: #F2F0EB; font: 600 16px Geist; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 12px 32px -16px rgba(0,0,0,.45);">I’m hiring ↓</button></div>
+<div style="display: flex; flex-direction: column; gap: 14px;"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A3A1A8;">CHIPS · TOGGLE · BADGE</span><div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;"><span style="display: flex; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);"><span style="padding: 8px 14px; font-size: 13px; color: #A3A1A8;">Grid</span><span style="padding: 8px 14px; border-radius: 999px; background: #F2F0EB; color: #0B0B0D; font-size: 13px; font-weight: 600;">List</span></span><span style="padding: 10px 14px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); font: 500 13px 'Geist Mono', monospace;">Lighthouse <span style="color: #F5B544;">100</span></span></div></div>
+</div>
+<div style="position: relative; margin-top: 36px; border-radius: 999px; padding: 8px 8px 8px 14px; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,.22);"><span style="font-size: 14px;">Floating header pill — stays on top while you scroll</span><span style="font: 500 11px 'Geist Mono', monospace; padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.14); color: #A3A1A8;">⌘K</span></div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: start;">
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<h2 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.02em;">08 · Developer console message</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A3A1A8;">Shown once in the browser console. Developers and tech recruiters who open DevTools get a friendly hello and a way to reach you.</p>
+</div>
+<div style="border-radius: 20px; background: #141417; border: 1px solid #2A2A31; padding: 22px; font: 14px/1.8 'Geist Mono', monospace;"><div style="color: #F5B544; font-weight: 500;">Hi there, curious developer.</div><div style="color: #C9C7CC;">This site is Angular 22, prerendered, ~[120] KB of JS.</div><div style="color: #C9C7CC;">Hiring or need a website? → [you@email.com]</div><div style="color: #6B6970;">Source: github.com/[you]/portfolio</div></div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4150}}'>
+class Component extends DCLogic {
+renderVals() {
+const disp = 'font-family: Geist, sans-serif; letter-spacing: -0.04em; font-weight: 600; line-height: 1;';
+return {
+dark: [
+{ role: 'Background', hex: '#0B0B0D' }, { role: 'Surface', hex: '#141417' }, { role: 'Surface 2', hex: '#1C1C21' }, { role: 'Hairline', hex: '#2A2A31' },
+{ role: 'Text', hex: '#F2F0EB' }, { role: 'Muted text', hex: '#A3A1A8' }, { role: 'Amber accent', hex: '#F5B544' }, { role: 'Ink on amber', hex: '#1A1204' }
+],
+light: [
+{ role: 'Background', hex: '#F7F6F3' }, { role: 'Surface', hex: '#FFFFFF' }, { role: 'Surface 2', hex: '#EFEDE8' }, { role: 'Hairline', hex: '#E0DDD6' },
+{ role: 'Text', hex: '#141416' }, { role: 'Muted text', hex: '#5E5C63' }, { role: 'Amber fill', hex: '#F5B544' }, { role: 'Amber text', hex: '#9A5B00' }
+],
+type: [
+{ spec: 'Display · 112 / 0.92 · 600', sample: '[Your Name]', style: disp + ' font-size: 112px;' },
+{ spec: 'H1 · 64 / 1.0 · 600', sample: 'Projects I’ve shipped', style: disp + ' font-size: 64px;' },
+{ spec: 'H2 · 44 / 1.05 · 600', sample: 'What I can build for you', style: disp + ' font-size: 44px; letter-spacing: -0.03em;' },
+{ spec: 'H3 · 24 / 1.2 · 600', sample: 'Business websites', style: 'font-size: 24px; font-weight: 600; letter-spacing: -0.01em;' },
+{ spec: 'Lead · 21 / 1.5 · 400', sample: 'Web developer building fast, revenue-ready websites.', style: 'font-size: 21px; line-height: 1.5;' },
+{ spec: 'Body · 16 / 1.65 · 400', sample: 'I plan, design and build websites that load fast and rank well.', style: 'font-size: 16px; line-height: 1.65; color: #C9C7CC;' },
+{ spec: 'Small · 14 / 1.5 · 500', sample: 'Web app · 2026 · Client project', style: 'font-size: 14px; font-weight: 500; color: #A3A1A8;' },
+{ spec: 'Label · Geist Mono 12 · +14%', sample: '02 — SELECTED WORK', style: 'font-family: Geist Mono, monospace; font-size: 12px; letter-spacing: .14em; color: #F5B544;' }
+],
+space: [4, 8, 12, 16, 24, 32, 48, 64, 96, 128].map((n) => ({ n: n + '', w: (n * 4) + 'px' })),
+motion: [
+{ name: 'Hero intro', what: 'Name and lines rise in with a mask, 80 ms apart', time: '800 ms · once' },
+{ name: 'Section reveal', what: 'Fade + rise 24 px when 20% in view', time: '700 ms · once' },
+{ name: 'Smooth scroll', what: 'Lenis, gentle lerp', time: 'lerp 0.1' },
+{ name: 'Card hover', what: 'Lift 4 px, hairline brightens, video plays', time: '300 ms' },
+{ name: 'Magnetic CTA', what: 'Primary button follows cursor up to 6 px', time: 'desktop only' },
+{ name: 'Live dot', what: 'Soft amber pulse on availability badge', time: '2.4 s loop' },
+{ name: 'Theme switch', what: 'Circle reveal from the toggle (View Transitions)', time: '500 ms' },
+{ name: 'List hover preview', what: 'Video card follows the cursor, slight tilt', time: 'lerp 0.15' },
+{ name: 'How I work', what: 'Steps light up as you scroll (CSS scroll-driven)', time: 'no JS' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

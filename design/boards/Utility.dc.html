@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>404 and privacy page — wireframe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3F3F46}a:hover{color:#18181B}
+.tag{display:inline-block;font:600 11px/1 Inter,sans-serif;color:#1D4ED8;background:#DBEAFE;padding:4px 7px;border-radius:4px}
+</style>
+</helmet>
+<div style="width: 900px; box-sizing: border-box; padding: 40px; font-family: Inter, sans-serif; color: #3F3F46; background: #F4F4F5; display: flex; flex-direction: column; gap: 40px;">
+<div style="background: #FAFAFA; border: 1px solid #D4D4D8; border-radius: 20px; overflow: hidden;">
+<div style="height: 56px; border-bottom: 1px solid #D4D4D8; display: flex; align-items: center; padding: 0 24px; font-size: 14px; color: #71717A;">Header (same as home)</div>
+<div style="padding: 64px 40px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;">
+<div style="width: 140px; height: 140px; border-radius: 50%; background: #E4E4E7; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #71717A;">Avatar, confused pose</div>
+<h1 style="margin: 0; font-size: 56px; color: #27272A;">404</h1>
+<p style="margin: 0; font-size: 18px;">This page doesn’t exist. Let’s get you back.</p>
+<a href="Main.dc.html" style="padding: 14px 24px; border-radius: 10px; background: #52525B; color: #FFFFFF; text-decoration: none; font-weight: 600;">Back to home</a>
+<span class="tag">FR-23</span>
+</div>
+</div>
+<div style="background: #FAFAFA; border: 1px solid #D4D4D8; border-radius: 20px; overflow: hidden;">
+<div style="height: 56px; border-bottom: 1px solid #D4D4D8; display: flex; align-items: center; padding: 0 24px; font-size: 14px; color: #71717A;">Header (same as home)</div>
+<div style="max-width: 640px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 14px;">
+<span style="font-size: 13px; color: #71717A;">Last updated: [DATE]</span>
+<h1 style="margin: 0; font-size: 40px; color: #27272A;">Privacy policy</h1>
+<h2 style="margin: 8px 0 0; font-size: 20px; color: #27272A;">What the contact form collects</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.65;">[Name, email, project type, budget, message — sent to [FORM SERVICE], used only to reply.]</p>
+<h2 style="margin: 8px 0 0; font-size: 20px; color: #27272A;">Analytics</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.65;">[Cookie-free analytics by [PROVIDER]; no personal profiles.]</p>
+<h2 style="margin: 8px 0 0; font-size: 20px; color: #27272A;">Contact</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.65;">[you@email.com]</p>
+<span><span class="tag">FR-22</span> <span class="tag">Reading width ~640 px</span></span>
+</div>
+<div style="height: 56px; background: #D4D4D8; display: flex; align-items: center; padding: 0 24px; font-size: 14px;">Footer (same as home)</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":900,"height":1360}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
