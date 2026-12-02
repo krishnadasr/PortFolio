@@ -3,6 +3,7 @@
 @use 'type';
 @use 'motion';
 @use 'glass' as *;
+@use 'breakpoints' as bp;
 
 // No global border-box: the boards are drawn content-box (a 56 px glass button renders 58 px with
 // its hairline), so components keep the browser default and opt in where the board does.
@@ -97,4 +98,27 @@ html.is-locked {
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* Board layouts: HomeMobile below 1024 px, Home from 1024 px (DECISIONS week-1 #14). */
+@include bp.down(bp.$lg) {
+  .only-d {
+    display: none !important;
+  }
+}
+
+@include bp.up(bp.$lg) {
+  .only-m {
+    display: none !important;
+  }
+}
+
+/* Lenis (fine pointer only). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis.lenis-stopped {
+  overflow: clip;
 }

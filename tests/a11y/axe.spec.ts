@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { THEMES, expect, freeze, open, settle, test } from '../helpers/fixtures';
+import { THEMES, expect, freeze, open, revealAll, settle, test } from '../helpers/fixtures';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
 
@@ -8,8 +8,9 @@ for (const theme of THEMES) {
     test.use({ theme });
     for (const path of ['/', '/privacy', '/404']) {
       test(`${path}: zero axe violations`, async ({ page }) => {
-        await freeze(page);
+        await freeze(page, { clock: false });
         await open(page, path);
+        await revealAll(page);
         await settle(page);
         const r = await new AxeBuilder({ page }).withTags(TAGS).analyze();
         expect(

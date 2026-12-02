@@ -45,9 +45,13 @@ export function allowConsole(problems: string[], pattern: RegExp): void {
     if (pattern.test(problems[i] ?? '')) problems.splice(i, 1);
 }
 
-/** Freeze the clock (Date only, timers keep running) and stub the speed proof to 600 ms. */
-export async function freeze(page: Page): Promise<void> {
-  await page.clock.setFixedTime(new Date(FROZEN_TIME));
+/**
+ * Freeze the clock (Date only, timers keep running) and stub the speed proof to 600 ms.
+ * `clock: false` keeps Date running: GSAP's ticker reads Date.now, so a frozen clock stalls every
+ * tween (suites that check the page with the motion layer running use it).
+ */
+export async function freeze(page: Page, opts: { clock?: boolean } = {}): Promise<void> {
+  if (opts.clock !== false) await page.clock.setFixedTime(new Date(FROZEN_TIME));
   await page.addInitScript((ms) => {
     const real = performance.getEntriesByType.bind(performance);
     performance.getEntriesByType = ((type: string) =>
@@ -71,13 +75,19 @@ export async function open(page: Page, path = '/'): Promise<void> {
   await page.waitForLoadState('load');
 }
 
-/** Wait until all finite animations have finished (infinite loops are ignored). */
+/**
+ * Wait until all finite time-based animations have finished. Infinite loops are ignored, and so are
+ * scroll-driven animations (How I work): they follow the scroll position and never finish in time.
+ */
 export async function settle(page: Page): Promise<void> {
   await page.waitForFunction(() =>
     document
       .getAnimations()
       .every(
-        (a) => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity,
+        (a) =>
+          a.playState !== 'running' ||
+          a.effect?.getComputedTiming().iterations === Infinity ||
+          !(a.timeline instanceof DocumentTimeline),
       ),
   );
 }
@@ -89,4 +99,28 @@ export function isTouch(projectName: string): boolean {
 /** Board breakpoint: < 1024 px renders the HomeMobile layout. */
 export function isMobileLayout(width: number): boolean {
   return width < 1024;
+}
+
+/**
+ * Bring every `pfReveal` element to its end state: wait for the motion layer (when motion is
+ * allowed), scroll through the page, return to the top and wait until nothing is hidden.
+ */
+export async function revealAll(page: Page): Promise<void> {
+  const reduced = await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (!reduced)
+    await page.waitForFunction(() => document.documentElement.dataset['motion'] === 'ready');
+  await page.evaluate(async () => {
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) {
+      window.scrollTo(0, y);
+      await wait(60);
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll<HTMLElement>('[pfreveal], [pfreveal] > *')].every(
+      (e) => e.style.opacity === '' && e.style.transform === '',
+    ),
+  );
+  await page.waitForFunction(() => scrollY === 0);
 }

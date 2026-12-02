@@ -55,6 +55,16 @@ function guardsInPage(opts: GuardOptions): string[] {
     if (rects.length) runs.push({ el, rects });
   }
 
+  const blockOf = (el: Element): Element | null => {
+    for (let e: Element | null = el; e; e = e.parentElement)
+      if (
+        !getComputedStyle(e).display.startsWith('inline') ||
+        getComputedStyle(e).position !== 'static'
+      )
+        return e;
+    return null;
+  };
+
   // 2. Overlapping text (> 2 px both ways) between different elements.
   for (let i = 0; i < runs.length; i++) {
     for (let j = i + 1; j < runs.length; j++) {
@@ -62,6 +72,9 @@ function guardsInPage(opts: GuardOptions): string[] {
       const b = runs[j];
       if (!a || !b || a.el === b.el) continue;
       if (a.el.closest('[data-overlap-ok]') || b.el.closest('[data-overlap-ok]')) continue;
+      // Runs of one paragraph/heading are placed by the browser's line layout: their inline boxes
+      // overlap only by leading (tight display line-heights), never glyph on glyph.
+      if (blockOf(a.el) === blockOf(b.el)) continue;
       const hit = a.rects.some((ra) =>
         b.rects.some(
           (rb) =>
@@ -91,7 +104,10 @@ function guardsInPage(opts: GuardOptions): string[] {
   // 4. Text inside the viewport (horizontally) and inside its section.
   for (const r of runs) {
     const box = r.el.closest('section, header, footer, main, dialog')?.getBoundingClientRect();
-    for (const rect of r.rects) {
+    // A designed clip region (marquee) hides its overflowing text: what is on screen is the region's
+    // own box, so that box is checked instead of each (partly hidden) text run.
+    const clip = r.el.closest('[data-clip-ok]');
+    for (const rect of clip ? [clip.getBoundingClientRect()] : r.rects) {
       if (rect.left < -1 || rect.right > vw + 1) {
         out.push(
           `text outside viewport: ${describe(r.el)} (${Math.round(rect.left)}–${Math.round(rect.right)})`,

@@ -103,3 +103,33 @@ test('open modal: page behind is ignored, text inside is still checked', async (
   const v = await layoutViolations(p, { touch: true });
   expect(v.some((x) => x.includes('#m1') && x.includes('#m2'))).toBe(true);
 });
+
+test('text outside the viewport: fails, unless a data-clip-ok region inside the viewport hides it', async ({
+  page: p,
+}) => {
+  const strip = (w: string) =>
+    `<div data-clip-ok style="overflow:hidden;width:${w}"><div style="width:max-content;white-space:nowrap">${'MARQUEE WORD '.repeat(20)}</div></div>`;
+  await p.setContent(page(`<div style="white-space:nowrap">${'loose words '.repeat(20)}</div>`));
+  expect(
+    (await layoutViolations(p, { touch: true })).some((x) => x.startsWith('text outside viewport')),
+  ).toBe(true);
+  await p.setContent(page(strip('100%')));
+  expect(await layoutViolations(p, { touch: true })).toEqual([]);
+  await p.setContent(page(strip('2000px')));
+  expect(
+    (await layoutViolations(p, { touch: true })).some((x) => x.startsWith('text outside viewport')),
+  ).toBe(true);
+});
+
+test('overlap: leading inside one heading passes, an inline box pulled onto another line fails', async ({
+  page: p,
+}) => {
+  const h = (extra: string) =>
+    `<h2 style="width:220px;font-size:40px;line-height:0.9;margin:0;padding:20px">One heading <span>with spans</span> that wraps <span${extra}>over lines</span></h2>`;
+  await p.setContent(page(h('')));
+  expect(await layoutViolations(p, { touch: true })).toEqual([]);
+  await p.setContent(page(h(' style="position:relative;top:-40px"')));
+  expect(
+    (await layoutViolations(p, { touch: true })).some((x) => x.startsWith('overlapping text')),
+  ).toBe(true);
+});

@@ -30,18 +30,26 @@ for (const theme of THEMES) {
     test('ambient loops only animate transform / opacity / box-shadow pulse', async ({ page }) => {
       await page.goto('/');
       const props = await page.evaluate(() =>
-        document
-          .getAnimations()
-          .flatMap((a) =>
-            ((a.effect as KeyframeEffect | null)?.getKeyframes() ?? []).flatMap((k) =>
-              Object.keys(k).filter(
-                (p) => !['offset', 'easing', 'composite', 'computedOffset'].includes(p),
-              ),
-            ),
+        document.getAnimations().flatMap((a) =>
+          ((a.effect as KeyframeEffect | null)?.getKeyframes() ?? []).flatMap((k) =>
+            Object.keys(k)
+              .filter((p) => !['offset', 'easing', 'composite', 'computedOffset'].includes(p))
+              .map((p) => ({
+                p,
+                name: (a as CSSAnimation).animationName,
+                scroll: !(a.timeline instanceof DocumentTimeline),
+              })),
           ),
+        ),
       );
       // pulse is the board's live-dot keyframe (box-shadow); everything else is transform/opacity.
-      for (const p of new Set(props)) expect(['transform', 'opacity', 'boxShadow']).toContain(p);
+      // One exception (DECISIONS week-2): How I work switches its step number muted → amber with a
+      // scroll-driven, step-timed custom property (no fade), only in the `hiw-num` animation.
+      for (const { p, name, scroll } of props) {
+        // Angular scopes component keyframe names (`_ngcontent-…_hiw-num`).
+        if (p === '--hiw-n' && /(^|_)hiw-num$/.test(name ?? '') && scroll) continue;
+        expect(['transform', 'opacity', 'boxShadow']).toContain(p);
+      }
     });
   });
 }

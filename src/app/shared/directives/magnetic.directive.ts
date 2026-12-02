@@ -7,6 +7,7 @@ import {
   DestroyRef,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { MotionService } from '@core/motion/motion.service';
 
 /** Max pull in px (motion spec: ≤ 6 px). */
 export const MAGNET_MAX = 6;
@@ -26,13 +27,17 @@ export function magnetTarget(
   };
 }
 
-/** Magnetic CTA: follows a fine pointer up to 6 px via `translate` (rAF + lerp). Off on touch / reduced motion. */
+/**
+ * Magnetic CTA: follows a fine pointer up to 6 px via `translate`. Uses `gsap.quickTo` once the
+ * motion layer is ready, a rAF + lerp loop before that. Off on touch / reduced motion.
+ */
 @Directive({ selector: '[pfMagnetic]' })
 export class MagneticDirective {
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+    const motion = inject(MotionService);
     if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
     afterNextRender(() => {
       const el = this.el.nativeElement;
@@ -56,7 +61,30 @@ export class MagneticDirective {
         }
         el.style.translate = x === 0 && y === 0 ? '' : `${x.toFixed(2)}px ${y.toFixed(2)}px`;
       };
+      // GSAP path: tween a plain {x, y} and write `translate` (keeps the hover lift's `transform`).
+      const pos = { x: 0, y: 0 };
+      const render = () => {
+        x = pos.x;
+        y = pos.y;
+        el.style.translate = x === 0 && y === 0 ? '' : `${x.toFixed(2)}px ${y.toFixed(2)}px`;
+      };
+      let qx: ((v: number) => void) | null = null;
+      let qy: ((v: number) => void) | null = null;
       const kick = () => {
+        if (!qx && motion.ready()) {
+          pos.x = x;
+          pos.y = y;
+          const vars = { duration: 0.4, ease: 'power3', onUpdate: render };
+          qx = motion.quickTo(pos, 'x', vars);
+          qy = motion.quickTo(pos, 'y', vars);
+        }
+        if (qx && qy && motion.ready()) {
+          win.cancelAnimationFrame(raf);
+          raf = 0;
+          qx(tx);
+          qy(ty);
+          return;
+        }
         if (!raf) raf = win.requestAnimationFrame(tick);
       };
       const move = (e: PointerEvent) => {
