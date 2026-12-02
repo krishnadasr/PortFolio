@@ -30,7 +30,7 @@
       </div>
     }
   </div>
-  <!-- HomeMobile: How I work as a compact list. -->
+  <!-- HomeMobile: How I work as a compact list, then the recruiters card. -->
   <ol class="steps-m only-m" [attr.aria-label]="howIWork.name">
     @for (step of steps; track step.n) {
       <li class="steps-m__row">
@@ -41,4 +41,5 @@
       </li>
     }
   </ol>
+  <pf-recruiters class="only-m" compact />
 </section>

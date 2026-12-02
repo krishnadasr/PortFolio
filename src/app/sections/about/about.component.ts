@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { PROFILE } from '@content/profile';
 import type { Stat } from '@content/types';
 import { RevealDirective } from '@shared/directives/reveal.directive';
+import { RecruitersComponent } from '../recruiters/recruiters.component';
 
 /**
  * 01 About + stats (FR-10, FR-11). On mobile (HomeMobile board) the How I work compact list and the
@@ -9,7 +10,7 @@ import { RevealDirective } from '@shared/directives/reveal.directive';
  */
 @Component({
   selector: 'pf-about',
-  imports: [RevealDirective],
+  imports: [RevealDirective, RecruitersComponent],
   templateUrl: './about.component.html',
   styleUrl: './about.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
