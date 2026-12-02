@@ -4,4 +4,9 @@
 <main id="main" tabindex="-1">
   <router-outlet />
 </main>
-<pf-footer />
+<!-- Below the fold: server-rendered, hydrated on idle after load (TBT; DECISIONS week-3 #3). -->
+@defer (on idle; hydrate on idle) {
+  <pf-footer />
+} @placeholder {
+  <div class="footer-pending"></div>
+}

@@ -26,11 +26,34 @@ const DECIDED_MASKS: Record<string, { ref: string; site: string; why: string }> 
 };
 
 /**
- * Style-parity mismatches the owner approved (docs/week-2/DECISIONS.md #14, PR #2), by exact text.
- * Reported as annotations; any other mismatch in the section still fails.
+ * How I work step states, owner decision 2026-12-02 (week-2 DECISIONS #13, closed in week-3 #1):
+ * style parity checks the decided colour/weight per state, not the board's opacity-only states.
+ * The board draws every name in --text 600 and every text in --muted; the build lights the active
+ * step's text in --soft, dims the upcoming names to --muted, and sets non-active names to 500.
+ */
+function hiwStates(theme: 'dark' | 'light'): Record<string, string> {
+  const [text, muted, soft] =
+    theme === 'dark'
+      ? ['rgb(242, 240, 235)', 'rgb(163, 161, 168)', 'rgb(201, 199, 204)']
+      : ['rgb(20, 20, 22)', 'rgb(94, 92, 99)', 'rgb(58, 56, 63)'];
+  const why = 'owner decision #13: states by colour and weight (week-3 DECISIONS #1)';
+  return {
+    [`"Wireframes, then a visual design you approve." color: board ${muted} vs build ${soft}`]: why,
+    [`"Build" color: board ${text} vs build ${muted}`]: why,
+    ['"Plan" font-weight: board 600 vs build 500']: why,
+    ['"Build" font-weight: board 600 vs build 500']: why,
+  };
+}
+
+/**
+ * Style-parity mismatches the owner approved, by exact text. Reported as annotations; any other
+ * mismatch in the section still fails.
  */
 const APPROVED_STYLES: Record<string, Record<string, string>> = {
+  'Home.dark.how-i-work': hiwStates('dark'),
   'Home.light.how-i-work': {
+    ...hiwStates('light'),
+    // docs/week-2/DECISIONS.md #14, PR #2.
     '"02" color: board rgb(245, 181, 68) vs build rgb(154, 91, 0)':
       'active step number uses --acc: board amber on the light background is 1.7:1 (WCAG AA)',
   },
@@ -226,10 +249,16 @@ const HOW_I_WORK: SectionSpec = {
     'HOW I WORK',
     'Five steps. No surprises.',
     'STEP 2 OF 5 · LIGHTS UP AS YOU SCROLL',
+    // passed · active · upcoming (one row per state)
     '01',
+    'Plan',
+    'Goals, audience and how the site will earn.',
     '02',
     'Design',
     'Wireframes, then a visual design you approve.',
+    '03',
+    'Build',
+    'Clean Angular code, fast by default.',
   ],
 };
 

@@ -12,6 +12,8 @@ import { FooterComponent } from './layout/footer/footer.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
+  /** Eager: the deferred footer hydrates synchronously, so no click is lost (DECISIONS week-3 #3). */
+  static readonly eager = [FooterComponent];
   constructor() {
     const motion = inject(MotionService);
     afterNextRender(() => motion.start());

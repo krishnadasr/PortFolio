@@ -24,6 +24,22 @@ const cssVar = (page: Page, name: string) =>
 
 const width = (page: Page) => page.viewportSize()?.width ?? 0;
 
+/** WCAG contrast of `fg` drawn at `opacity` over `bg` (both "rgb(r, g, b)"). */
+function contrast(fg: string, bg: string, opacity = 1): number {
+  const rgb = (s: string) => (s.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+  const [f, b] = [rgb(fg), rgb(bg)];
+  const mixed = f.map((v, i) => v * opacity + (b[i] ?? 0) * (1 - opacity));
+  const lum = (c: number[]) => {
+    const [r = 0, g = 0, bl = 0] = c.map((v) => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [l1, l2] = [lum(mixed), lum(b)].sort((x, y) => y - x);
+  return ((l1 ?? 0) + 0.05) / ((l2 ?? 0) + 0.05);
+}
+
 for (const theme of THEMES) {
   test.describe(theme, () => {
     test.use({ theme });
@@ -140,6 +156,39 @@ for (const theme of THEMES) {
         );
         expect(s.n2).toBe(await cssVar(page, '--acc'));
         expect(s.fill).toBe(40);
+
+        // Owner decision (week-2 #13, closed week-3): states differ by colour and weight, and
+        // every state passes 4.5:1 at its dimmed opacity on --bg.
+        const [muted, acc, text, soft, bg] = await Promise.all(
+          ['--muted', '--acc', '--text', '--soft', '--bg'].map((v) => cssVar(page, v)),
+        );
+        const states = await page.$$eval('.hiw__row', (rows) =>
+          rows.map((r) => {
+            const c = (sel: string) => getComputedStyle(r.querySelector(sel) as Element);
+            return {
+              n: c('.hiw__n').color,
+              name: c('.hiw__name').color,
+              w: c('.hiw__name').fontWeight,
+              text: c('.hiw__text').color,
+              o: Number(getComputedStyle(r).opacity),
+            };
+          }),
+        );
+        const sPassed = { n: muted, name: text, w: '500', text: muted };
+        const sActive = { n: acc, name: text, w: '600', text: soft };
+        const sUpcoming = { n: muted, name: muted, w: '500', text: muted };
+        expect(states.map(({ n, name, w, text }) => ({ n, name, w, text }))).toEqual([
+          sPassed,
+          sActive,
+          sUpcoming,
+          sUpcoming,
+          sUpcoming,
+        ]);
+        for (const st of states)
+          for (const c of [st.n, st.name, st.text])
+            expect(contrast(c, bg ?? '', st.o), `${c} at ${st.o} on ${bg}`).toBeGreaterThanOrEqual(
+              4.5,
+            );
       });
 
       test('sticky: the left column stays at 120 px while the rows scroll', async ({ page }) => {
