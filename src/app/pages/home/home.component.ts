@@ -4,10 +4,10 @@ import { SITE } from '@content/site.config';
 import { SeoService, absoluteUrl } from '@core/seo.service';
 import { HeroComponent } from '../../sections/hero/hero.component';
 import { MarqueeComponent } from '../../sections/marquee/marquee.component';
+import { AboutComponent } from '../../sections/about/about.component';
 
 /** Section ids that later weeks fill in; empty anchors keep nav, scroll-spy and CTAs working now. */
 export const PENDING_SECTIONS = {
-  about: 'about',
   work: 'work',
   recruiters: 'recruiters',
   services: 'services',
@@ -17,13 +17,13 @@ export const PENDING_SECTIONS = {
 
 @Component({
   selector: 'pf-home',
-  imports: [HeroComponent, MarqueeComponent],
+  imports: [HeroComponent, MarqueeComponent, AboutComponent],
   // Section order = the Home board. Not @defer'd: the prerendered HTML must hold every section's
   // content (SEO, JS off) and the reveal directive needs them hydrated (DECISIONS week-2).
   template: `
     <pf-hero />
     <pf-marquee />
-    <div class="pending" [id]="pending.about" tabindex="-1"></div>
+    <pf-about />
     <div class="pending" [id]="pending.work" tabindex="-1"></div>
     <div class="pending" [id]="pending.recruiters" tabindex="-1"></div>
     <div class="pending" [id]="pending.services" tabindex="-1"></div>

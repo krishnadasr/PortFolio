@@ -1,0 +1,44 @@
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="about__top">
+    <span class="label about__label">{{ about.label }}</span>
+    <div class="about__body">
+      <h2 id="about-title" class="about__title" tabindex="-1" pfReveal>
+        <span class="only-d">{{ about.heading.lead.text }}</span><span class="only-m">{{
+          about.heading.lead.short
+        }}</span
+        ><span class="about__muted">{{ about.heading.muted }}</span
+        >{{ about.heading.tail }}
+      </h2>
+      <div class="about__bio only-d" pfReveal pfRevealStagger>
+        @for (p of about.bio.text; track $index) {
+          <p>{{ p }}</p>
+        }
+      </div>
+      <p class="about__bio-m only-m" pfReveal>{{ about.bio.short }}</p>
+    </div>
+  </div>
+  <div class="about__stats" pfReveal pfRevealStagger>
+    @for (s of shown(); track $index) {
+      <div class="stat" [class.only-d]="s.desktopOnly">
+        <!-- prettier-ignore -->
+        <div class="stat__value">{{ s.value }}@if (s.plus) {<span class="stat__plus">+</span>}</div>
+        <div class="stat__label">
+          <span class="only-d">{{ s.label.text }}</span><span class="only-m">{{
+            s.label.short ?? s.label.text
+          }}</span>
+        </div>
+      </div>
+    }
+  </div>
+  <!-- HomeMobile: How I work as a compact list. -->
+  <ol class="steps-m only-m" [attr.aria-label]="howIWork.name">
+    @for (step of steps; track step.n) {
+      <li class="steps-m__row">
+        <span class="steps-m__n">{{ step.n }}</span><span
+          ><strong class="steps-m__name">{{ step.name }}</strong
+          ><span class="steps-m__text"> — {{ step.short }}</span></span
+        >
+      </li>
+    }
+  </ol>
+</section>
