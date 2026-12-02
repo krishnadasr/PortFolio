@@ -1,11 +1,11 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import type { Page } from '@playwright/test';
+import type { Browser, Page, TestInfo } from '@playwright/test';
 import { PNG } from 'pngjs';
 import { useLocalFonts } from '../../design/tools/shoot-references';
 import { type Match, diffPngs, sampleStyles, styleMismatches } from '../helpers/compare';
-import { THEMES, expect, freeze, test } from '../helpers/fixtures';
+import { FIXTURES_URL, THEMES, expect, freeze, revealAll, test } from '../helpers/fixtures';
 import { type Rect, cropPng } from '../helpers/png';
 import { SECTION_SCRIPT, type SectionBox } from '../helpers/sections';
 
@@ -17,15 +17,19 @@ const OUT = resolve('tests/.tmp/design-compare'); // outside test-results, which
  * blanked in both images before the pixel diff. FR-36 wins over the HomeMobile light board, which still
  * draws plain glasses; tests/e2e/hero.spec.ts asserts the sunglasses instead.
  */
-const DECIDED_MASKS: Record<string, { ref: string; site: string }> = {
-  'HomeMobile.light.hero': { ref: 'section:has(h1) > div[style*="aspect-ratio"]', site: '.hero__card' },
+const DECIDED_MASKS: Record<string, { ref: string; site: string; why: string }> = {
+  'HomeMobile.light.hero': {
+    ref: 'section:has(h1) > div[style*="aspect-ratio"]',
+    site: '.hero__card',
+    why: 'avatar card (FR-36)',
+  },
 };
 
 const FAIL = 0.03;
 const WARN = 0.01;
 
 interface SectionSpec {
-  name: 'header' | 'hero' | 'footer';
+  name: string;
   ref: string;
   site: string;
   texts: Match[];
@@ -103,11 +107,151 @@ const MOBILE: SectionSpec[] = [
   },
 ];
 
+const INTRO_DESKTOP: SectionSpec[] = [
+  {
+    name: 'about',
+    ref: '#about',
+    site: '#about',
+    texts: [
+      '01 — ABOUT',
+      'I design and build websites that load fast, rank well and turn visitors into customers.',
+      '[Bio paragraph 1 — your background and what you love about building for the web.]',
+      '[Bio paragraph 2 — how you work: clear plans, design first, honest timelines.]',
+      '[X]+',
+      'Years building for the web',
+      '[9X]',
+      'Average Lighthouse score',
+    ],
+  },
+  {
+    name: 'recruiters',
+    ref: '#recruiters',
+    site: '#recruiters',
+    texts: [
+      'FOR RECRUITERS',
+      'Everything you need in 10 seconds.',
+      'LOOKING FOR',
+      '[Frontend / Angular role]',
+      'CORE STACK',
+      'Angular · TypeScript · SCSS',
+      'Download resume ↓',
+      'Copy email',
+    ],
+  },
+  {
+    name: 'services',
+    ref: '#services',
+    site: '#services',
+    texts: [
+      '03 — SERVICES',
+      'What I can build for you',
+      // The numerals are generated content in the build (decorative).
+      ['01', '@.svc__row.is-open .svc__n'],
+      '[Business websites]',
+      '−',
+      '[One-line outcome: a fast site that brings you enquiries.]',
+      'WHAT YOU GET',
+      '[5–8 pages] · SEO setup · Analytics · Contact form · 30 days support',
+      'TYPICAL TIMELINE',
+      '[2–4 weeks]',
+      'STARTING FROM',
+      '[₹ XX,XXX]',
+      'Start this project',
+      ['02', '@.svc__row:nth-child(2) .svc__n'],
+      '[Web apps]',
+      '[Dashboards, portals and tools]',
+      '+',
+      'Frontend',
+      'Angular · TypeScript · Signals/RxJS · SCSS · HTML/CSS',
+    ],
+  },
+];
+
+const INTRO_MOBILE: SectionSpec[] = [
+  {
+    name: 'about',
+    ref: 'section:has(h2)',
+    site: '#about',
+    texts: [
+      '01 — ABOUT',
+      'I build websites that load fast, rank well and turn visitors into customers.',
+      '[Bio paragraph — background and how you work.]',
+      '[X]+',
+      'Years on the web',
+      'Sites shipped',
+      'Plan — goals and how the site earns',
+      'FOR RECRUITERS',
+      'LOOKING FOR',
+      'Download resume ↓',
+    ],
+  },
+  {
+    name: 'services',
+    ref: 'section:has(h2):nth-of-type(4)',
+    site: '#services',
+    texts: [
+      '03 — SERVICES',
+      'What I can build for you',
+      ['01', '@.svc__row.is-open .svc__n'],
+      '[Business websites]',
+      '[5–8 pages] · SEO setup · Analytics · Contact form · 30 days support',
+      'TIMELINE',
+      '[2–4 weeks]',
+      'FROM',
+      '[₹ XX,XXX]',
+      '[Web apps]',
+      '[SEO-ready sites]',
+      'Frontend',
+      'Angular · TypeScript · Signals · SCSS',
+    ],
+  },
+];
+
+const HOW_I_WORK: SectionSpec = {
+  name: 'how-i-work',
+  ref: 'section:has(h3)',
+  site: '#how-i-work',
+  texts: [
+    'HOW I WORK',
+    'Five steps. No surprises.',
+    'STEP 2 OF 5 · LIGHTS UP AS YOU SCROLL',
+    '01',
+    '02',
+    'Design',
+    'Wireframes, then a visual design you approve.',
+  ],
+};
+
+const KIND_DESKTOP: SectionSpec = {
+  name: 'kind-words',
+  ref: 'section:has(figure)',
+  site: '#kind-words',
+  texts: [
+    '04 — KIND WORDS',
+    'What clients say',
+    '[LOGO]',
+    '“[A real quote from a client about the result you delivered.]”',
+    '[Client name]',
+    '[Role, Company]',
+  ],
+};
+
+const KIND_MOBILE: SectionSpec = {
+  name: 'kind-words',
+  ref: 'section:has(figure)',
+  site: '#kind-words',
+  texts: [
+    '04 — KIND WORDS',
+    '“[A real quote from a client about the result.]”',
+    '[Client name] · [Role, Company]',
+  ],
+};
+
 /** Put the build in the board's frozen state: Work active in the nav (scroll-spy), at the top of the page. */
-async function boardState(page: Page, desktop: boolean): Promise<void> {
+async function boardState(page: Page, desktop: boolean, base = ''): Promise<void> {
   await freeze(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto(`${base}/`);
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator('.proof')).toHaveClass(/is-ready/);
   if (desktop) {
@@ -148,6 +292,59 @@ async function crop(page: Page): Promise<Record<string, PNG>> {
   return Object.fromEntries(boxes.map((b) => [b.name, cropPng(png, b)]));
 }
 
+async function openBoard(browser: Browser, page: Page, board: string): Promise<{ ref: Page; close: () => Promise<void> }> {
+  const ctx = await browser.newContext({ viewport: page.viewportSize(), reducedMotion: 'reduce', deviceScaleFactor: 1 });
+  const ref = await ctx.newPage();
+  await useLocalFonts(ref);
+  await ref.goto(pathToFileURL(join(REF_HTML, `${board}.html`)).href);
+  await ref.evaluate(() => document.fonts.ready);
+  return { ref, close: () => ctx.close() };
+}
+
+/** Pixel diff + style parity for each spec; returns failures, writes diff/compare PNGs and notes. */
+async function compareSections(
+  page: Page,
+  ref: Page,
+  board: string,
+  site: Record<string, PNG>,
+  specs: SectionSpec[],
+  info: TestInfo,
+): Promise<string[]> {
+  mkdirSync(OUT, { recursive: true });
+  const failures: string[] = [];
+  for (const s of specs) {
+    const refPng = PNG.sync.read(readFileSync(join(REF_PNG, `${board}.${s.name}.png`)));
+    const sitePng = site[s.name];
+    if (!sitePng) {
+      failures.push(`${s.name}: section not found in the build`);
+      continue;
+    }
+    const mask = DECIDED_MASKS[`${board}.${s.name}`];
+    if (mask) {
+      const [rb, sb] = [await boxIn(ref, s.ref, mask.ref), await boxIn(page, s.site, mask.site)];
+      expect(rb && sb, `mask boxes for ${board}.${s.name}`).toBeTruthy();
+      if (rb) blank(refPng, rb);
+      if (sb) blank(sitePng, sb);
+      info.annotations.push({ type: 'masked', description: `${board} ${s.name}: ${mask.why}` });
+    }
+    const { ratio, diff, sideBySide } = diffPngs(refPng, sitePng);
+    writeFileSync(join(OUT, `${board}.${s.name}.diff.png`), PNG.sync.write(diff));
+    writeFileSync(join(OUT, `${board}.${s.name}.compare.png`), PNG.sync.write(sideBySide));
+    const pct = `${(ratio * 100).toFixed(2)} %`;
+    info.annotations.push({ type: ratio > WARN ? 'warn' : 'diff', description: `${board} ${s.name}: ${pct}` });
+    if (ratio > FAIL) failures.push(`${s.name}: pixel diff ${pct} > 3 %`);
+    const refTexts = s.texts.map((t) => (Array.isArray(t) ? t[0] : t));
+    const siteTexts = s.texts.map((t) => (Array.isArray(t) ? t[1] : t));
+    const mism = styleMismatches(await sampleStyles(ref, s.ref, refTexts), await sampleStyles(page, s.site, siteTexts));
+    failures.push(...mism.map((m) => `${s.name}: ${m}`));
+  }
+  writeFileSync(
+    join(OUT, `${board}.${specs.map((x) => x.name).join('+')}.json`),
+    JSON.stringify(info.annotations.filter((a) => a.type !== 'note'), null, 2),
+  );
+  return failures;
+}
+
 for (const theme of THEMES) {
   test.describe(`design fidelity · ${theme}`, () => {
     test.use({ theme });
@@ -155,51 +352,102 @@ for (const theme of THEMES) {
     test('header, hero and footer match the board', async ({ page, browser }, info) => {
       const desktop = info.project.name === 'design-1440';
       const board = `${desktop ? 'Home' : 'HomeMobile'}.${theme}`;
-      const specs = desktop ? DESKTOP : MOBILE;
-
       await boardState(page, desktop);
       const site = await crop(page);
+      const { ref, close } = await openBoard(browser, page, board);
+      const failures = await compareSections(page, ref, board, site, desktop ? DESKTOP : MOBILE, info);
+      await close();
+      expect(failures).toEqual([]);
+    });
 
-      const refCtx = await browser.newContext({ viewport: page.viewportSize(), reducedMotion: 'reduce', deviceScaleFactor: 1 });
-      const ref = await refCtx.newPage();
-      await useLocalFonts(ref);
-      await ref.goto(pathToFileURL(join(REF_HTML, `${board}.html`)).href);
-      await ref.evaluate(() => document.fonts.ready);
+    test('About, For recruiters and Services match the board (row 01 open)', async ({ page, browser }, info) => {
+      const desktop = info.project.name === 'design-1440';
+      const board = `${desktop ? 'Home' : 'HomeMobile'}.${theme}`;
+      await boardState(page, desktop);
+      const site = await crop(page);
+      const { ref, close } = await openBoard(browser, page, board);
+      const failures = await compareSections(page, ref, board, site, desktop ? INTRO_DESKTOP : INTRO_MOBILE, info);
+      await close();
+      expect(failures).toEqual([]);
+    });
 
+    // WEEK-2-PLAN Task 9.2: header → Work (incl. the marquee), and Recruiters → end of Services.
+    test('full page: header to Work and Recruiters to the end of Services', async ({ page }, info) => {
+      const desktop = info.project.name === 'design-1440';
+      const board = `${desktop ? 'Home' : 'HomeMobile'}.${theme}`;
+      await boardState(page, desktop);
+      const sitePng = PNG.sync.read(await page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide' }));
+      const refPng = PNG.sync.read(readFileSync(join(REF_PNG, `${board}.png`)));
+      const refBoxes = (JSON.parse(readFileSync(join(REF_PNG, 'sections.json'), 'utf8')) as Record<string, SectionBox[]>)[board] ?? [];
+      const siteBoxes = (await page.evaluate(SECTION_SCRIPT)) as SectionBox[];
+      const siteWork = await page.evaluate(() => document.getElementById('work')?.getBoundingClientRect().top ?? 0);
+      const box = (list: SectionBox[], name: string) => list.find((b) => b.name === name);
+      const width = refPng.width;
+      const regions: [string, Rect | undefined, Rect | undefined][] = [
+        ['top', { x: 0, y: 0, width, height: box(refBoxes, desktop ? 'work' : 'selected-work')?.y ?? 0 }, { x: 0, y: 0, width, height: siteWork }],
+      ];
+      if (desktop) {
+        const span = (list: SectionBox[]) => {
+          const a = box(list, 'recruiters');
+          const b = box(list, 'services');
+          return a && b ? { x: 0, y: a.y, width, height: b.y + b.height - a.y } : undefined;
+        };
+        regions.push(['recruiters-services', span(refBoxes), span(siteBoxes)]);
+      }
       mkdirSync(OUT, { recursive: true });
       const failures: string[] = [];
-      for (const s of specs) {
-        const refPng = PNG.sync.read(readFileSync(join(REF_PNG, `${board}.${s.name}.png`)));
-        const sitePng = site[s.name];
-        if (!sitePng) {
-          failures.push(`${s.name}: section not found in the build`);
+      for (const [name, r, s2] of regions) {
+        if (!r || !s2) {
+          failures.push(`${name}: region not found`);
           continue;
         }
-        const mask = DECIDED_MASKS[`${board}.${s.name}`];
-        if (mask) {
-          const [rb, sb] = [await boxIn(ref, s.ref, mask.ref), await boxIn(page, s.site, mask.site)];
-          expect(rb && sb, `mask boxes for ${board}.${s.name}`).toBeTruthy();
-          if (rb) blank(refPng, rb);
-          if (sb) blank(sitePng, sb);
-          info.annotations.push({ type: 'masked', description: `${board} ${s.name}: avatar card (FR-36)` });
-        }
-        const { ratio, diff, sideBySide } = diffPngs(refPng, sitePng);
-        writeFileSync(join(OUT, `${board}.${s.name}.diff.png`), PNG.sync.write(diff));
-        writeFileSync(join(OUT, `${board}.${s.name}.compare.png`), PNG.sync.write(sideBySide));
+        const { ratio, sideBySide } = diffPngs(cropPng(refPng, r), cropPng(sitePng, s2));
+        writeFileSync(join(OUT, `${board}.page-${name}.compare.png`), PNG.sync.write(sideBySide));
         const pct = `${(ratio * 100).toFixed(2)} %`;
-        info.annotations.push({ type: ratio > WARN ? 'warn' : 'diff', description: `${board} ${s.name}: ${pct}` });
-        if (ratio > FAIL) failures.push(`${s.name}: pixel diff ${pct} > 3 %`);
-
-        const refTexts = s.texts.map((t) => (Array.isArray(t) ? t[0] : t));
-        const siteTexts = s.texts.map((t) => (Array.isArray(t) ? t[1] : t));
-        const mism = styleMismatches(await sampleStyles(ref, s.ref, refTexts), await sampleStyles(page, s.site, siteTexts));
-        failures.push(...mism.map((m) => `${s.name}: ${m}`));
+        info.annotations.push({ type: ratio > WARN ? 'warn' : 'diff', description: `${board} page ${name}: ${pct}` });
+        if (ratio > FAIL) failures.push(`page ${name}: pixel diff ${pct} > 3 %`);
       }
-      writeFileSync(
-        join(OUT, `${board}.json`),
-        JSON.stringify(info.annotations.filter((a) => a.type !== 'note'), null, 2),
-      );
-      await refCtx.close();
+      writeFileSync(join(OUT, `${board}.page.json`), JSON.stringify(info.annotations, null, 2));
+      expect(failures).toEqual([]);
+    });
+
+    test('How I work matches the board at "step 2 of 5"', async ({ browser }, info) => {
+      test.skip(info.project.name !== 'design-1440', 'desktop board only (mobile: compact list in About)');
+      // Scroll-driven state needs motion on. 1200 px tall so the whole section is in view with row 2
+      // at the centre: a clip screenshot, no full-page capture that would resize the viewport.
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 1200 }, deviceScaleFactor: 1 });
+      await ctx.addInitScript((t) => localStorage.setItem('theme', t), theme);
+      const page = await ctx.newPage();
+      await freeze(page, { clock: false });
+      await page.goto('/');
+      await page.evaluate(() => document.fonts.ready);
+      await revealAll(page);
+      await page.evaluate(() => {
+        const row = document.querySelectorAll<HTMLElement>('.hiw__row')[1];
+        const r = row?.getBoundingClientRect();
+        if (r) window.scrollTo(0, r.top + scrollY + r.height / 2 - innerHeight / 2);
+      });
+      await expect(page.locator('.hiw__status')).toHaveText('STEP 2 OF 5 · LIGHTS UP AS YOU SCROLL');
+      await page.waitForTimeout(300);
+      const box = await page.locator('#how-i-work').boundingBox();
+      if (!box) throw new Error('no How I work section');
+      const site = { 'how-i-work': PNG.sync.read(await page.screenshot({ clip: box, animations: 'allow', caret: 'hide' })) };
+      const board = `Home.${theme}`;
+      const { ref, close } = await openBoard(browser, page, board);
+      const failures = await compareSections(page, ref, board, site, [HOW_I_WORK], info);
+      await close();
+      await ctx.close();
+      expect(failures).toEqual([]);
+    });
+
+    test('Kind words matches the board (fixture testimonials)', async ({ page, browser }, info) => {
+      const desktop = info.project.name === 'design-1440';
+      const board = `${desktop ? 'Home' : 'HomeMobile'}.${theme}`;
+      await boardState(page, desktop, FIXTURES_URL);
+      const site = await crop(page);
+      const { ref, close } = await openBoard(browser, page, board);
+      const failures = await compareSections(page, ref, board, site, [desktop ? KIND_DESKTOP : KIND_MOBILE], info);
+      await close();
       expect(failures).toEqual([]);
     });
   });
