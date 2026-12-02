@@ -30,6 +30,21 @@ for (const theme of THEMES) {
       await expect(page.locator('footer.ftr')).toHaveScreenshot(`footer-${theme}.png`);
     });
 
+    test('intro sections (marquee, About, How I work, Recruiters, Services)', async ({
+      page,
+    }, info) => {
+      test.skip(!SECTION_PROJECTS.includes(info.project.name), 'sections at 390 and 1440');
+      const desktop = info.project.name === 'desktop-1440';
+      if (desktop)
+        await expect(page.locator('pf-marquee')).toHaveScreenshot(`marquee-${theme}.png`);
+      await expect(page.locator('#about')).toHaveScreenshot(`about-${theme}.png`);
+      if (desktop) {
+        await expect(page.locator('#how-i-work')).toHaveScreenshot(`how-i-work-${theme}.png`);
+        await expect(page.locator('#recruiters')).toHaveScreenshot(`recruiters-${theme}.png`);
+      }
+      await expect(page.locator('#services')).toHaveScreenshot(`services-${theme}.png`);
+    });
+
     test('mobile menu open', async ({ page }, info) => {
       test.skip(info.project.name !== 'mobile-390', 'menu at 390');
       await page.getByRole('button', { name: 'Open menu' }).click();
