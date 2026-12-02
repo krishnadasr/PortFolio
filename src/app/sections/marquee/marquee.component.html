@@ -1,0 +1,16 @@
+<div class="marq" data-clip-ok>
+  <div class="marq__track">
+    @for (copy of [0, 1]; track copy) {
+      <ul
+        class="marq__list"
+        [attr.aria-label]="copy ? null : marquee.label"
+        [attr.aria-hidden]="copy ? 'true' : null"
+      >
+        @for (word of marquee.words; track word) {
+          <li class="marq__word">{{ word }}</li>
+          <li class="marq__star" aria-hidden="true">✦</li>
+        }
+      </ul>
+    }
+  </div>
+</div>
