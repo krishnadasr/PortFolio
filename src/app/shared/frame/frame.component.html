@@ -1,0 +1,101 @@
+@if (variant() === 'featured') {
+  <div class="frame__chrome" aria-hidden="true">
+    <span class="frame__dot"></span><span class="frame__dot"></span><span class="frame__dot"></span>
+    <span class="frame__url"></span>
+  </div>
+}
+<div class="frame__screen">
+  @if (poster(); as p) {
+    <picture>
+      <source
+        type="image/avif"
+        [attr.srcset]="srcset(p, 'avif')"
+        [attr.sizes]="
+          variant() === 'featured'
+            ? '(min-width: 1280px) 680px, 100vw'
+            : '(min-width: 768px) 50vw, 100vw'
+        "
+      />
+      <source
+        type="image/webp"
+        [attr.srcset]="srcset(p, 'webp')"
+        [attr.sizes]="
+          variant() === 'featured'
+            ? '(min-width: 1280px) 680px, 100vw'
+            : '(min-width: 768px) 50vw, 100vw'
+        "
+      />
+      <img
+        class="frame__img"
+        [src]="p.src + '-800.webp'"
+        [alt]="p.alt"
+        [width]="p.width"
+        [height]="p.height"
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+  } @else {
+    <!-- The boards' CSS browser-frame mock (no poster yet). -->
+    <div class="frame__mock" aria-hidden="true">
+      @if (variant() === 'featured') {
+        <span class="frame__bar frame__bar--1"></span>
+        <span class="frame__bar frame__bar--2"></span>
+        <span class="frame__line"></span>
+        <span class="frame__btn"></span>
+      } @else {
+        <span class="frame__bar" [style.width]="variant() === 'card' ? bar() : null"></span>
+        <span class="frame__line"></span>
+        <span class="frame__btn"></span>
+      }
+    </div>
+  }
+  @if (peek()) {
+    <video
+      #video
+      class="frame__video"
+      width="1600"
+      height="1000"
+      muted
+      playsinline
+      loop
+      preload="none"
+      aria-hidden="true"
+      tabindex="-1"
+      (timeupdate)="onTime(video)"
+    ></video>
+  }
+</div>
+@if (peek(); as pk) {
+  @switch (variant()) {
+    @case ('featured') {
+      <span class="frame__pill glass" aria-hidden="true">
+        <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" /></svg>SNEAK PEEK ·
+        {{ clock(pk.seconds) }}
+      </span>
+    }
+    @case ('card') {
+      <span class="frame__tag" aria-hidden="true"
+        ><span class="frame__tag-touch">▶ PLAYS IN VIEW</span
+        ><span class="frame__tag-hover">▶ SNEAK PEEK</span></span
+      >
+    }
+  }
+}
+@if (manual()) {
+  <button
+    type="button"
+    class="frame__play"
+    [attr.aria-label]="playLabel + ': ' + project().title"
+    [attr.aria-pressed]="playing()"
+    (click)="toggle($event)"
+  >
+    <svg viewBox="0 0 10 10" aria-hidden="true">
+      @if (playing()) {
+        <path d="M2.5 1.5h2v7h-2zM5.5 1.5h2v7h-2z" />
+      } @else {
+        <path d="M3 1.5l6 3.5-6 3.5z" />
+      }
+    </svg>
+  </button>
+}

@@ -41,6 +41,15 @@
   --pulse: rgb(245 181 68 / 50%);
   --pulse-0: rgb(245 181 68 / 0%);
 
+  // Work cards: the "▶ PLAYS IN VIEW" pill over media (HomeMobile), and the amber hairline badge.
+  --pill-bg: rgb(11 11 13 / 78%);
+
+  // Lightbox backdrop (no board: --bg at 94 %).
+  --lb-backdrop: rgb(11 11 13 / 94%);
+  --pill-text: #f2f0eb;
+  --amber-line: rgb(245 181 68 / 35%);
+  --amber-line-strong: rgb(245 181 68 / 40%);
+
   // Avatar palette (from the board SVG).
   --av-halo: #f5b544;
   --av-shirt: #26262d;

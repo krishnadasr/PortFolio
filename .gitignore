@@ -28,3 +28,9 @@
 .DS_Store
 Thumbs.db
 npm-debug.log
+
+# Generated share images (npm run content)
+/public/og/
+
+# Raw project drops from the owner (never committed)
+/content/projects/_inbox/

@@ -147,47 +147,134 @@ export interface Profile {
   services: Service[];
   skills: Skill[];
   kindWords: { label: string; heading: string };
+  /** 02 Selected work (home), the /work page and the project page chrome. */
+  work: {
+    label: string;
+    heading: string;
+    /** Accessible names of the filter and view groups. */
+    filtersLabel: string;
+    viewLabel: string;
+    all: string;
+    grid: string;
+    list: string;
+    featured: string;
+    readCaseStudy: string;
+    viewAll: string;
+    loadMore: string;
+    /** Empty filter result (FR-26). */
+    empty: string;
+    /** Live-region message; `{n}` = count. */
+    count: string;
+    playing: string;
+    /** Project page. */
+    allWork: string;
+    live: string;
+    code: string;
+    walkthrough: string;
+    playWalkthrough: string;
+    playPreview: string;
+    keyFeatures: string;
+    techStack: string;
+    previous: string;
+    next: string;
+    galleryHint: { desktop: string; mobile: string; detail: string };
+    /** Project page meta grid (board labels). */
+    facts: { role: string; timeline: string; type: string; stack: string };
+    /** Accessible names of project-page regions and the lightbox (self-written, CONTENT-REVIEW). */
+    regions: { results: string; story: string; more: string; gallery: string };
+    lightbox: { label: string; close: string; prev: string; next: string; counter: string };
+    cta: { heading: string[]; button: string };
+    /** /work page meta description. */
+    pageDescription: string;
+  };
   /** Hidden (absent from the DOM) until real ones exist (rule 6, FR-48). */
   testimonials: Testimonial[];
   logos: string[];
   now: NowLine;
   footer: { builtWith: string; commandHint: string; backToTop: string };
+  /** Share images (FR-49): site label and per-page subtitles (self-written, CONTENT-REVIEW). */
+  share: {
+    label: string;
+    caseStudy: string;
+    home: string;
+    work: string;
+    privacy: string;
+    notFound: string;
+  };
   mobileMenu: { contactLine: string; themeLabel: string };
 }
 
 export type ProjectType = 'website' | 'web-app' | 'landing-page' | 'e-commerce';
 
+/** An image shipped as AVIF + WebP at 800 and 1600 px wide (`<src>-<w>.avif|webp`). */
+export interface Shot {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+/** One case-study block: "01 — THE PROBLEM" + headline + 2–3 sentences (build-time HTML). */
+export interface ProjectSection {
+  label: string;
+  heading: string;
+  html: string;
+}
+
+/**
+ * A project (FR-28): `content/projects/<slug>.md` → `src/generated/projects.json` (scripts/projects.ts).
+ * Missing media or metrics hide their blocks (rule 6); `placeholder` marks board copy to replace.
+ */
 export interface Project {
   title: string;
   slug: string;
   type: ProjectType;
-  year: number;
+  /** `'[YEAR]'` only on placeholder projects. */
+  year: number | string;
   client: string;
+  /** One sentence: project page intro and meta description. */
   summary: string;
+  /** Featured card line (falls back to `result`). */
+  pitch?: string;
+  /** One-line result: cards, grid, share image. */
+  result: string;
   role: string;
   timeline: string;
   stack: string[];
+  /** Short stack for the meta grid and the featured card (falls back to the first three). */
+  stackShort?: string;
   featured: boolean;
   order: number;
-  links: { live: string; source?: string };
+  links: { live?: string; source?: string };
   media: {
-    poster: string;
-    peekWebm: string;
-    peekMp4: string;
-    walkthrough?: string;
-    captions?: string;
-    gallery: string[];
+    /** 16:10 still of the site; without it the CSS browser-frame mock is drawn. */
+    poster?: Shot;
+    /** FR-24: 6–8 s silent loop, WebM + MP4, about 1 MB. */
+    peek?: { webm: string; mp4: string; seconds: number };
+    /** FR-30: any URL + a VTT captions track. */
+    walkthrough?: { src: string; captions: string; seconds: number };
+    /** FR-32: desktop screenshot, mobile view, detail. */
+    gallery: Shot[];
   };
+  /** Only measured values; each badge or block is hidden without its value (FR-31, FR-42). */
   metrics: {
     lighthouse?: number;
     lcp?: string;
     cls?: string;
     a11y?: number;
-    results?: string[];
+    /** A short business proof for the featured card, e.g. "+32% LEADS". */
+    proof?: string;
+    results?: { value: string; label: string }[];
   };
+  placeholder: boolean;
   published: boolean;
   reviewed: boolean;
-  body: string;
+  story: ProjectSection[];
+  /** "Key features" list items (inline HTML). */
+  features: string[];
+  /** Slugs of the neighbours by `order`, wrapping around (FR-33). */
+  prev: string;
+  next: string;
 }
 
 export interface Note {

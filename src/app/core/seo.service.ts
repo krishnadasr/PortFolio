@@ -1,5 +1,6 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import { OG_SIZE, ogPath } from '@content/og';
 import { SITE } from '@content/site.config';
 
 export interface PageSeo {
@@ -23,6 +24,7 @@ export class SeoService {
 
   set(page: PageSeo): void {
     const url = absoluteUrl(page.path);
+    const image = absoluteUrl(ogPath(page.path));
     this.title.setTitle(page.title);
     const tags: Record<string, string> = {
       description: page.description,
@@ -31,7 +33,11 @@ export class SeoService {
       'og:type': 'website',
       'og:url': url,
       'og:site_name': SITE.name,
+      'og:image': image,
+      'og:image:width': String(OG_SIZE.width),
+      'og:image:height': String(OG_SIZE.height),
       'twitter:card': 'summary_large_image',
+      'twitter:image': image,
       'twitter:title': page.title,
       'twitter:description': page.description,
     };

@@ -1,0 +1,161 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as *;
+
+// ProjectPage board: 8 + 4 columns, gap 20; the big card is 16:10, the two small ones share its height.
+.gal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+
+  @include bp.up(bp.$lg) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gal__card {
+  position: relative;
+  min-height: 180px;
+  padding: 0;
+  border-radius: 24px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--muted);
+  font: 400 #{rem(13)} var(--font-mono);
+  text-align: center;
+
+  @include bp.up(bp.$lg) {
+    grid-column: span 4;
+    min-height: 0;
+  }
+}
+
+.gal__card--main {
+  aspect-ratio: 16 / 10;
+
+  @include bp.up(bp.$lg) {
+    grid-column: span 8;
+    grid-row: span 2;
+  }
+}
+
+button.gal__card {
+  cursor: zoom-in;
+
+  &:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+  }
+}
+
+.gal__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+// Lightbox: full-viewport modal dialog.
+.lb {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+
+  &::backdrop {
+    background: var(--lb-backdrop);
+  }
+
+  &[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.lb__fig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 160px);
+
+  @include bp.up(bp.$lg) {
+    max-width: calc(100vw - 240px);
+  }
+}
+
+.lb__img {
+  max-width: 100%;
+  max-height: calc(100dvh - 200px);
+  width: auto;
+  height: auto;
+  border-radius: 16px;
+}
+
+.lb__cap {
+  color: var(--soft);
+  font-size: rem(14);
+}
+
+.lb__btn {
+  position: fixed;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: var(--text);
+  font-size: rem(18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+  }
+}
+
+.lb__btn--close {
+  top: 16px;
+  right: 16px;
+}
+
+.lb__btn--prev,
+.lb__btn--next {
+  bottom: 24px;
+
+  @include bp.up(bp.$lg) {
+    bottom: auto;
+    top: 50%;
+    translate: 0 -50%;
+  }
+}
+
+.lb__btn--prev {
+  left: calc(50% - 60px);
+
+  @include bp.up(bp.$lg) {
+    left: 32px;
+  }
+}
+
+.lb__btn--next {
+  right: calc(50% - 60px);
+
+  @include bp.up(bp.$lg) {
+    right: 32px;
+  }
+}

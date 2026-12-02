@@ -9,9 +9,10 @@ import { HowIWorkComponent } from '../../sections/how-i-work/how-i-work.componen
 import { RecruitersComponent } from '../../sections/recruiters/recruiters.component';
 import { ServicesComponent } from '../../sections/services/services.component';
 import { KindWordsComponent } from '../../sections/kind-words/kind-words.component';
+import { WorkComponent } from '../../sections/work/work.component';
 
 /** Section ids that later weeks fill in; empty anchors keep nav, scroll-spy and CTAs working now. */
-export const PENDING_SECTIONS = { work: 'work', notes: 'notes', contact: 'contact' } as const;
+export const PENDING_SECTIONS = { notes: 'notes', contact: 'contact' } as const;
 
 @Component({
   selector: 'pf-home',
@@ -23,6 +24,7 @@ export const PENDING_SECTIONS = { work: 'work', notes: 'notes', contact: 'contac
     RecruitersComponent,
     ServicesComponent,
     KindWordsComponent,
+    WorkComponent,
   ],
   // Section order = the Home board. Below the fold each section is @defer'd with incremental hydration
   // (on by default in Angular 22). Hydrate-triggered blocks are still server-rendered into the
@@ -45,7 +47,11 @@ export const PENDING_SECTIONS = { work: 'work', notes: 'notes', contact: 'contac
     } @placeholder {
       <div class="pending"></div>
     }
-    <div class="pending" [id]="pending.work" tabindex="-1"></div>
+    @defer (on idle; hydrate on idle) {
+      <pf-work />
+    } @placeholder {
+      <div class="pending"></div>
+    }
     @defer (on idle; hydrate on idle) {
       <pf-recruiters class="only-d" />
     } @placeholder {
@@ -79,7 +85,7 @@ export class HomeComponent {
    * while a block is still hydrating (worst while its chunk downloads); with the code already loaded
    * and hydration on idle, it is done long before a visitor scrolls there (DECISIONS week-3 #3).
    */
-  static readonly eager = [AboutComponent, RecruitersComponent, ServicesComponent];
+  static readonly eager = [AboutComponent, WorkComponent, RecruitersComponent, ServicesComponent];
   protected readonly pending = PENDING_SECTIONS;
   /** Kind words is absent from the DOM until a real testimonial exists (rule 6, FR-48). */
   protected readonly hasTestimonials = PROFILE.testimonials.length > 0;

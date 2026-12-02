@@ -3,7 +3,12 @@
     "collect": {
       "startServerCommand": "node scripts/serve-dist.mjs",
       "startServerReadyPattern": "serving",
-      "url": ["http://localhost:4300/", "http://localhost:4300/privacy"],
+      "url": [
+        "http://localhost:4300/",
+        "http://localhost:4300/work",
+        "http://localhost:4300/work/project-name",
+        "http://localhost:4300/privacy"
+      ],
       "numberOfRuns": 3,
       "settings": { "chromeFlags": "--headless=new --no-sandbox" }
     },

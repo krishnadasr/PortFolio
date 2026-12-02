@@ -1,0 +1,125 @@
+@if (project(); as p) {
+  <article class="pp">
+    <section id="pp-intro" class="pp__intro">
+      <a class="pp__back r1" href="/work">{{ copy.allWork }}</a>
+      <span class="pp__meta r1">{{ label[p.type].tag }} · {{ p.year }} · {{ p.client }}</span>
+      <h1 class="pp__title r2">{{ p.title }}</h1>
+      <p class="pp__summary r3">{{ p.summary }}</p>
+      <div class="pp__facts r3">
+        <div class="pp__fact">
+          <span class="pp__key">{{ copy.facts.role }}</span><strong>{{ p.role }}</strong>
+        </div>
+        <div class="pp__fact">
+          <span class="pp__key">{{ copy.facts.timeline }}</span><strong>{{ p.timeline }}</strong>
+        </div>
+        <div class="pp__fact">
+          <span class="pp__key">{{ copy.facts.type }}</span><strong>{{
+            label[p.type].name
+          }}</strong>
+        </div>
+        <div class="pp__fact">
+          <span class="pp__key">{{ copy.facts.stack }}</span><strong>{{ stackLine(p) }}</strong>
+        </div>
+        @if (p.links.live || p.links.source) {
+          <div class="pp__ctas">
+            @if (p.links.live; as live) {
+              <a class="pp__cta btn-p" [href]="live" target="_blank" rel="noopener">{{
+                copy.live
+              }}</a>
+            }
+            @if (p.links.source; as source) {
+              <a class="pp__cta glass" [href]="source" target="_blank" rel="noopener">{{
+                copy.code
+              }}</a>
+            }
+          </div>
+        }
+        @if (badges().length) {
+          <div class="pp__badges">
+            @for (b of badges(); track b.text) {
+              <span class="pp__badge glass" [class.pp__badge--acc]="b.acc">{{ b.text }}</span>
+            }
+          </div>
+        }
+      </div>
+    </section>
+
+    <section id="pp-walkthrough" class="pp__walk" [attr.aria-label]="copy.walkthrough">
+      <pf-walkthrough [project]="p" />
+    </section>
+
+    @if (p.metrics.results?.length) {
+      <section id="pp-results" class="pp__results" [attr.aria-label]="copy.regions.results">
+        <div class="pp__results-inner">
+          @for (r of p.metrics.results; track $index) {
+            <div class="pp__result">
+              <span class="pp__num">{{ r.value }}</span>
+              <span class="pp__num-label">{{ r.label }}</span>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <section id="pp-story" class="pp__story" [attr.aria-label]="copy.regions.story">
+      @for (s of p.story; track s.label) {
+        <div class="pp__row">
+          <span class="pp__label">{{ s.label }}</span>
+          <div class="pp__body">
+            <h2 class="pp__h2">{{ s.heading }}</h2>
+            <div class="pp__text" [innerHTML]="s.html"></div>
+          </div>
+        </div>
+      }
+      @defer (on idle; hydrate on idle) {
+        <pf-gallery [project]="p" />
+      } @placeholder {
+        <div class="pp__gallery-pending"></div>
+      }
+      @defer (on viewport; hydrate on viewport) {
+        <div class="pp__more">
+          @if (p.features.length) {
+            <div class="pp__features">
+              <h2 class="pp__h3">{{ copy.keyFeatures }}</h2>
+              <ul class="pp__list">
+                @for (f of p.features; track $index) {
+                  <li><span class="pp__star" aria-hidden="true">✦</span>{{ f }}</li>
+                }
+              </ul>
+            </div>
+          }
+          <div class="pp__stack">
+            <h2 class="pp__h3">{{ copy.techStack }}</h2>
+            <ul class="pp__chips">
+              @for (s of p.stack; track s) {
+                <li class="pp__chip">{{ s }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+      } @placeholder {
+        <div class="pp__more-pending"></div>
+      }
+    </section>
+
+    @defer (on viewport; hydrate on viewport) {
+      <nav id="pp-nav" class="pp__nav" [attr.aria-label]="copy.regions.more">
+        @if (prev(); as pr) {
+          <a class="pp__step card-hover" [href]="'/work/' + pr.slug">
+            <span class="pp__dir">{{ copy.previous }}</span>
+            <strong class="pp__step-name">{{ pr.title }}</strong>
+          </a>
+        }
+        @if (next(); as nx) {
+          <a class="pp__step pp__step--next card-hover" [href]="'/work/' + nx.slug">
+            <span class="pp__dir">{{ copy.next }}</span>
+            <strong class="pp__step-name">{{ nx.title }}</strong>
+          </a>
+        }
+      </nav>
+    } @placeholder {
+      <div class="pp__nav-pending"></div>
+    }
+  </article>
+  <pf-cta-band />
+}
