@@ -53,6 +53,11 @@
   --av-mouth: #8a5a3c;
   --av-glint: #fff;
 
+  // How I work dim levels (upcoming / passed). The board's 0.4 / 0.75 fail WCAG AA for the muted
+  // 16 px text; these are the lowest values that pass in each theme (DECISIONS week-2).
+  --hiw-upcoming: 0.75;
+  --hiw-passed: 0.88;
+
   color-scheme: dark;
 }
 

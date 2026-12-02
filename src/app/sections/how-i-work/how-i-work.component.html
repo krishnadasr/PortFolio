@@ -1,0 +1,19 @@
+<section id="how-i-work" class="hiw only-d" aria-labelledby="hiw-title">
+  <div class="hiw__aside">
+    <span class="label">{{ copy.label }}</span>
+    <h3 id="hiw-title" class="hiw__title" tabindex="-1" pfReveal>{{ copy.heading }}</h3>
+    <div class="hiw__track" aria-hidden="true"><div class="hiw__fill"></div></div>
+    <span class="hiw__status" [attr.data-progress]="progress()">{{ label() }}</span>
+  </div>
+  <ol class="hiw__rows">
+    @for (step of steps; track step.n) {
+      <li class="hiw__row">
+        <span class="hiw__n">{{ step.n }}</span>
+        <div class="hiw__body">
+          <strong class="hiw__name">{{ step.name }}</strong>
+          <span class="hiw__text">{{ step.text }}</span>
+        </div>
+      </li>
+    }
+  </ol>
+</section>
