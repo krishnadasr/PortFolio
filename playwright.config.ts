@@ -2,6 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 const touch = { hasTouch: true, isMobile: true };
 const PORT = 4300;
+/** Fixtures build (tests/helpers/fixtures.ts FIXTURES_URL). */
+const FIXTURES_PORT = 4301;
 
 /** Projects from CLAUDE.md §9. Device scale factor 1 everywhere so screenshots compare 1:1 with the boards. */
 export default defineConfig({
@@ -31,12 +33,22 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
-  webServer: {
-    command: 'node scripts/serve-dist.mjs',
-    url: `http://localhost:${PORT}`,
-    reuseExistingServer: !process.env['CI'],
-    stdout: 'ignore',
-  },
+  webServer: [
+    {
+      command: 'node scripts/serve-dist.mjs',
+      url: `http://localhost:${PORT}`,
+      reuseExistingServer: !process.env['CI'],
+      stdout: 'ignore',
+    },
+    // `npm run build:fixtures`: the site with test-only content (testimonials), for Kind words.
+    {
+      command: `node scripts/serve-dist.mjs dist/fixtures/browser`,
+      url: `http://localhost:${FIXTURES_PORT}`,
+      env: { PORT: String(FIXTURES_PORT) },
+      reuseExistingServer: !process.env['CI'],
+      stdout: 'ignore',
+    },
+  ],
   projects: [
     {
       name: 'mobile-360',

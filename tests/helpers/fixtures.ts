@@ -6,6 +6,8 @@ export const THEMES: readonly Theme[] = ['dark', 'light'];
 /** Frozen values for deterministic screenshots (CLAUDE.md §7). */
 export const FROZEN_TIME = '2026-12-01T23:28:00+05:30';
 export const FROZEN_LOAD_MS = 600;
+/** `npm run build:fixtures` served by the second Playwright web server (test-only content). */
+export const FIXTURES_URL = 'http://localhost:4301';
 
 interface Fixtures {
   /** Theme stored in localStorage before every navigation; null leaves storage alone. */

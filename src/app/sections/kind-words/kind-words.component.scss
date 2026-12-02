@@ -1,0 +1,147 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as *;
+
+// Mobile (HomeMobile board).
+.kw {
+  background: var(--s1);
+  border-top: 1px solid var(--line);
+}
+
+.kw__wrap {
+  padding: 56px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.kw__label {
+  font-size: rem(11);
+}
+
+.kw__quotes {
+  display: grid;
+  gap: 20px;
+}
+
+.kw__card {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 22px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.kw__quote {
+  margin: 0;
+  font-size: rem(19);
+  line-height: 1.4;
+}
+
+.kw__mark {
+  color: var(--acc);
+}
+
+.kw__by {
+  font-size: rem(14);
+  color: var(--muted);
+}
+
+.kw__name {
+  color: var(--text);
+  font-weight: 600;
+}
+
+// Desktop (Home board).
+@include bp.up(bp.$lg) {
+  .kw {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .kw__wrap {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 112px 40px;
+    gap: 40px;
+  }
+
+  .kw__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+
+  .kw__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .kw__label {
+    font-size: rem(12);
+  }
+
+  .kw__title {
+    margin: 0;
+    font-size: rem(52);
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+
+  .kw__logos {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: rem(15);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+  }
+
+  .kw__quotes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kw__card {
+    border-radius: var(--r-panel);
+    padding: 36px;
+    gap: 28px;
+  }
+
+  .kw__quote {
+    font-size: rem(24);
+    letter-spacing: -0.015em;
+  }
+
+  .kw__by {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  .kw__avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--s2);
+  }
+
+  .kw__name {
+    display: block;
+  }
+
+  .kw__role {
+    font-size: rem(14);
+    color: var(--muted);
+  }
+}

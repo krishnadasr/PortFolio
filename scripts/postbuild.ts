@@ -2,7 +2,8 @@
 import { copyFileSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { SITE } from '../src/content/site.config';
-import { DIST, cspHash, inlineScripts, routeOf, sitemap } from './lib';
+import { PROFILE } from '../src/content/profile';
+import { DIST, cspHash, inlineScripts, placeholderTestimonials, routeOf, sitemap } from './lib';
 
 function htmlFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((f) => {
@@ -10,6 +11,13 @@ function htmlFiles(dir: string): string[] {
     if (statSync(p).isDirectory()) return htmlFiles(p);
     return f === 'index.html' ? [p] : [];
   });
+}
+
+// Rule 6 (FR-48): the production build never ships placeholder testimonials.
+const fake = placeholderTestimonials(PROFILE.testimonials);
+if (fake.length) {
+  console.error(`Placeholder testimonials in a production build: ${fake.join(', ')}`);
+  process.exit(1);
 }
 
 const origin = `https://${SITE.domain}`;
