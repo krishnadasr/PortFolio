@@ -25,6 +25,17 @@ const DECIDED_MASKS: Record<string, { ref: string; site: string; why: string }> 
   },
 };
 
+/**
+ * Style-parity mismatches the owner approved (docs/week-2/DECISIONS.md #14, PR #2), by exact text.
+ * Reported as annotations; any other mismatch in the section still fails.
+ */
+const APPROVED_STYLES: Record<string, Record<string, string>> = {
+  'Home.light.how-i-work': {
+    '"02" color: board rgb(245, 181, 68) vs build rgb(154, 91, 0)':
+      'active step number uses --acc: board amber on the light background is 1.7:1 (WCAG AA)',
+  },
+};
+
 const FAIL = 0.03;
 const WARN = 0.01;
 
@@ -336,7 +347,12 @@ async function compareSections(
     const refTexts = s.texts.map((t) => (Array.isArray(t) ? t[0] : t));
     const siteTexts = s.texts.map((t) => (Array.isArray(t) ? t[1] : t));
     const mism = styleMismatches(await sampleStyles(ref, s.ref, refTexts), await sampleStyles(page, s.site, siteTexts));
-    failures.push(...mism.map((m) => `${s.name}: ${m}`));
+    const approved = APPROVED_STYLES[`${board}.${s.name}`] ?? {};
+    for (const m of mism) {
+      const why = approved[m];
+      if (why) info.annotations.push({ type: 'approved-style', description: `${board} ${s.name}: ${m} — ${why}` });
+      else failures.push(`${s.name}: ${m}`);
+    }
   }
   writeFileSync(
     join(OUT, `${board}.${specs.map((x) => x.name).join('+')}.json`),
