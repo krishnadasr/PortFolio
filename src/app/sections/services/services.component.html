@@ -1,0 +1,87 @@
+<section id="services" class="svc" aria-labelledby="svc-title">
+  <div class="svc__head">
+    <span class="label svc__label">{{ copy.label }}</span>
+    <h2 id="svc-title" class="svc__title" tabindex="-1" pfReveal>{{ copy.heading }}</h2>
+  </div>
+  <div class="svc__list" pfReveal pfRevealStagger>
+    @for (s of services(); track s.n; let i = $index) {
+      <div class="svc__row" [class.is-open]="open() === i">
+        <!-- Decorative numeral as generated content (the closed rows draw it in --line, like the footer wordmark). -->
+        <span class="svc__n" aria-hidden="true" [attr.data-n]="s.n"></span>
+        <h3 class="svc__h">
+          <button
+            type="button"
+            class="svc__btn"
+            [id]="'svc-btn-' + i"
+            [attr.aria-expanded]="open() === i"
+            [attr.aria-controls]="'svc-panel-' + i"
+            (click)="toggle(i)"
+          >
+            <span class="svc__titles">
+              <strong class="svc__name"
+                ><span class="only-d">{{ s.name.text }}</span
+                ><span class="only-m">{{ s.name.short ?? s.name.text }}</span></strong
+              >
+              <span class="svc__line only-d">{{ s.line }}</span>
+            </span>
+            <span class="svc__toggle glass" aria-hidden="true">{{ open() === i ? '−' : '+' }}</span>
+          </button>
+        </h3>
+        <div
+          class="svc__panel"
+          role="region"
+          [id]="'svc-panel-' + i"
+          [attr.aria-labelledby]="'svc-btn-' + i"
+        >
+          <div class="svc__inner">
+            <p class="svc__outcome only-d">{{ s.line }}</p>
+            @if (s.includes) {
+              <p class="svc__inc only-m">{{ s.includes.join(' · ') }}</p>
+            }
+            @if (s.includes || s.timeline || s.price) {
+              <div class="svc__cards">
+                @if (s.includes) {
+                  <div class="svc__card only-d">
+                    <span class="svc__k">{{ copy.includes }}</span>
+                    <div class="svc__inc-d">{{ s.includes.join(' · ') }}</div>
+                  </div>
+                }
+                @if (s.timeline) {
+                  <div class="svc__card">
+                    <span class="svc__k"
+                      ><span class="only-d">{{ copy.timeline.text }}</span
+                      ><span class="only-m">{{ copy.timeline.short }}</span></span
+                    >
+                    <div class="svc__big">{{ s.timeline }}</div>
+                  </div>
+                }
+                @if (s.price) {
+                  <div class="svc__card svc__card--price">
+                    <span class="svc__k"
+                      ><span class="only-d">{{ copy.price.text }}</span
+                      ><span class="only-m">{{ copy.price.short }}</span></span
+                    >
+                    <div class="svc__big">{{ s.price }}</div>
+                    <a class="svc__cta btn-p only-d" href="#contact">{{ copy.cta }}</a>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+  <div class="svc__skills" pfReveal pfRevealStagger>
+    @for (g of skills; track g.name.text) {
+      <div class="skill">
+        <strong class="skill__name"
+          ><span class="only-d">{{ g.name.text }}</span
+          ><span class="only-m">{{ g.name.short ?? g.name.text }}</span></strong
+        >
+        <span class="skill__items only-d">{{ g.items.join(' · ') }}</span>
+        <span class="skill__items only-m">{{ g.short.join(' · ') }}</span>
+      </div>
+    }
+  </div>
+</section>
