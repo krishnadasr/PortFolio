@@ -55,3 +55,25 @@ Every placeholder and every piece of copy Claude wrote. Placeholders stay until 
 | Copy fallback | shows `SITE.email` as selectable text when copying fails |
 | How I work fallback label | "5 STEPS" (from WEEK-2-PLAN) |
 | Kind words mobile heading | visually hidden h2 "What clients say" (the mobile board shows only the label) |
+
+## Week 3 placeholders (from the boards, must fill before launch)
+
+| Where | Placeholder |
+|---|---|
+| `content/projects/*.md` (6 files, `reviewed: false`) | `[Project name]`, `[Project 2]`…`[Project 6]`: title, `[YEAR]`, `[CLIENT]`, summary, role, timeline, stack, one-line result, case-study sections, key features. **No metrics**: proof badges, `LH [nn]` and results stay hidden until real numbers arrive (rule 6) |
+| Project media | No posters, peek videos, walkthroughs, captions or screenshots. Frames show the board's empty browser chrome, and the gallery shows the board's caption cards. Each project needs `poster`, `peekWebm`/`peekMp4` (≤ 12 s), optionally `walkthrough` + `captions` (.vtt) and `gallery[]` with alt text |
+| `links.live` / `links.source` | `https://example.com/` and `https://github.com/[you]`: replace with the real site and repo, or remove `source` to hide "Code ↗" |
+
+## Week 3 copy written by Claude (`reviewed: false`)
+
+| Where | Text |
+|---|---|
+| `/work` title / meta description | "Projects — {name}" / "Websites, web apps, landing pages and shops I have designed and built, with the results." |
+| Filter group / view toggle accessible names | "Filter projects by type" / "Project view" |
+| Empty filter state | "No projects of this type yet." (+ the "All" chip) |
+| Filter live region | "{n} projects" |
+| Play buttons accessible names | "Play walkthrough video", "Play preview: {project}" |
+| Project page region names | "Results", "Case study", "More projects", "Screenshots" |
+| Lightbox | "Screenshot viewer", "Close", "Previous screenshot", "Next screenshot", counter "{i} of {n}" |
+| Project facts keys | "ROLE", "TIMELINE", "TYPE", "STACK" (board) — values are placeholders |
+| Share images | label "WEB DEVELOPER"; subtitles: home "Fast, revenue-ready websites and web apps that earn.", /work "Websites, web apps, landing pages and shops.", /privacy "What this site collects, and why.", 404 "This page moved or never existed." |
