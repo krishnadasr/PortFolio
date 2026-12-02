@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  placeholderTestimonials,
   cspHash,
   gzipSize,
   initialScripts,
@@ -98,5 +99,17 @@ describe('seoErrors', () => {
   it('skips noindex pages for the sitemap', () => {
     const html = page('n').replace('</head>', '<meta name="robots" content="noindex"></head>');
     expect(seoErrors([{ route: '/404', html }], { sitemapXml: sm, robots })).toEqual([]);
+  });
+});
+
+describe('placeholderTestimonials', () => {
+  it('lists testimonials marked as placeholder', () => {
+    expect(placeholderTestimonials([])).toEqual([]);
+    expect(
+      placeholderTestimonials([
+        { name: 'Real', source: 'real' },
+        { name: '[Client]', source: 'placeholder' },
+      ]),
+    ).toEqual(['[Client]']);
   });
 });

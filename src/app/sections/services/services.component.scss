@@ -1,0 +1,396 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as *;
+
+// Mobile (HomeMobile board).
+.svc {
+  padding: 56px 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.svc__head {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.svc__label {
+  font-size: rem(11);
+}
+
+.svc__title {
+  margin: 0;
+  font-size: fluid(40, 64);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+.svc__list {
+  border-top: 1px solid var(--line);
+}
+
+.svc__row {
+  position: relative;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: center;
+}
+
+.svc__n {
+  font-size: rem(28);
+  font-weight: 600;
+  color: var(--line);
+
+  &::before {
+    content: attr(data-n);
+  }
+}
+
+.svc__h {
+  margin: 0;
+  font: inherit;
+}
+
+.svc__btn {
+  width: 100%;
+
+  // 44 px touch target around the 38 px header without moving the layout.
+  margin: -3px 0;
+  padding: 3px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+
+  // The whole row is the click target (the number sits outside the button).
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.svc__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.svc__name {
+  // HomeMobile baseline-aligns number and name, then centres the pair on the toggle: same spot.
+  position: relative;
+  top: 2.5px;
+  font-size: rem(20);
+  font-weight: 600;
+}
+
+.svc__line {
+  color: var(--muted);
+}
+
+.svc__toggle {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Open/close: height via grid rows 0fr → 1fr (content height is unknown) + fade, 300 ms.
+.svc__panel {
+  grid-column: 1 / -1;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.3s var(--ease),
+    visibility 0s 0.3s;
+}
+
+.svc__inner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+.svc__outcome {
+  margin: 0;
+}
+
+.svc__inc {
+  margin-top: 14px;
+  font-size: rem(14);
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.svc__cards {
+  margin-top: 14px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.svc__card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  background: var(--s1);
+}
+
+.svc__k {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: rem(10);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.svc__big {
+  font-size: rem(20);
+  font-weight: 700;
+}
+
+.svc__row.is-open {
+  .svc__n {
+    color: var(--acc);
+  }
+
+  .svc__name {
+    font-size: rem(22);
+  }
+
+  .svc__panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows 0.3s var(--ease),
+      visibility 0s;
+  }
+
+  .svc__inner {
+    opacity: 1;
+  }
+}
+
+.svc__row:not(.is-open) {
+  transition: background 0.25s;
+
+  &:hover {
+    background: var(--s2);
+  }
+}
+
+.svc__skills {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.skill {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.skill__name {
+  font-size: rem(14);
+  font-weight: 600;
+}
+
+.skill__items {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: rem(13);
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+// Desktop (Home board): number 3 / content 9, three detail cards, skills in four columns.
+@include bp.up(bp.$lg) {
+  .svc {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 128px 40px;
+    border-top: 0;
+    gap: 48px;
+  }
+
+  .svc__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 40px;
+    align-items: end;
+  }
+
+  .svc__label {
+    grid-column: span 3;
+    font-size: rem(12);
+  }
+
+  .svc__title {
+    grid-column: span 9;
+  }
+
+  .svc__row {
+    padding: 32px 0;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0 40px;
+    align-items: center;
+  }
+
+  .svc__n {
+    grid-column: span 3;
+    font-size: rem(72);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+  }
+
+  .svc__h {
+    grid-column: span 9;
+  }
+
+  .svc__btn {
+    margin: 0;
+    padding: 0;
+  }
+
+  .svc__name {
+    top: 0;
+    font-size: rem(40);
+    letter-spacing: -0.03em;
+  }
+
+  .svc__toggle {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+    font-size: rem(20);
+  }
+
+  .svc__panel {
+    grid-column: 4 / span 9;
+  }
+
+  .svc__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  // A margin inside the overflow-hidden inner: collapses to 0 with the closed row.
+  .svc__outcome {
+    margin-top: 22px;
+    max-width: 640px;
+    font-size: rem(18);
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .svc__cards {
+    margin-top: 0;
+    gap: 16px;
+  }
+
+  .svc__card {
+    border-radius: var(--r-card);
+    padding: 22px;
+  }
+
+  .svc__k {
+    display: inline;
+    font-size: rem(11);
+    letter-spacing: 0.12em;
+  }
+
+  .svc__inc-d {
+    margin-top: 10px;
+    font-size: rem(15);
+    line-height: 1.8;
+    color: var(--soft);
+  }
+
+  .svc__big {
+    margin-top: 10px;
+    font-size: rem(34);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .svc__card--price {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+
+    .svc__big {
+      margin-top: 0;
+    }
+  }
+
+  .svc__cta {
+    height: 44px;
+    border-radius: var(--r-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: rem(14);
+  }
+
+  .svc__row.is-open {
+    padding: 36px 0;
+    align-items: start;
+
+    .svc__n {
+      grid-row: 1 / span 2;
+      align-self: stretch;
+    }
+
+    .svc__name {
+      font-size: rem(40);
+    }
+
+    .svc__line {
+      display: none;
+    }
+  }
+
+  .svc__skills {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    padding-top: 8px;
+  }
+
+  .skill {
+    border-top: 0;
+    padding-top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .skill__name {
+    font-size: rem(15);
+  }
+
+  .skill__items {
+    font-size: rem(14);
+    line-height: 1.9;
+  }
+}

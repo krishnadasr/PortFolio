@@ -109,3 +109,10 @@ export function inlineScripts(html: string): string[] {
     .map((m) => m[1] ?? '')
     .filter((s) => s.trim().length > 0);
 }
+
+/** Rule 6: a production build must not ship placeholder testimonials. Returns the offenders' names. */
+export function placeholderTestimonials(
+  list: readonly { name: string; source: string }[],
+): string[] {
+  return list.filter((t) => t.source === 'placeholder').map((t) => t.name);
+}

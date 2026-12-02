@@ -1,4 +1,13 @@
-import { THEMES, expect, freeze, isTouch, open, settle, test } from '../helpers/fixtures';
+import {
+  THEMES,
+  expect,
+  freeze,
+  isTouch,
+  open,
+  revealAll,
+  settle,
+  test,
+} from '../helpers/fixtures';
 import { layoutViolations } from '../helpers/layout-guards';
 
 const PAGES = ['/', '/privacy', '/404'];
@@ -8,8 +17,9 @@ for (const theme of THEMES) {
     test.use({ theme });
     for (const path of PAGES) {
       test(`${path} passes every guard`, async ({ page }, info) => {
-        await freeze(page);
+        await freeze(page, { clock: false });
         await open(page, path);
+        await revealAll(page);
         await settle(page);
         expect(await layoutViolations(page, { touch: isTouch(info.project.name) })).toEqual([]);
       });

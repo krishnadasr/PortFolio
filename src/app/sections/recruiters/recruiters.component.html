@@ -1,0 +1,43 @@
+@if (compact()) {
+  <div class="rc glass" data-anchor="recruiters" tabindex="-1" pfReveal>
+    <span class="label rc__label">{{ copy.label }}</span>
+    <dl class="rc__facts">
+      @for (f of facts; track f.k.text) {
+        <div>
+          <dt>{{ f.k.short ?? f.k.text }}</dt>
+          <dd>{{ f.v.short ?? f.v.text }}</dd>
+        </div>
+      }
+    </dl>
+    <a class="rc__btn btn-p" [href]="site.resumeUrl" download>{{ copy.resume }}</a>
+  </div>
+} @else {
+  <section id="recruiters" class="rec" aria-labelledby="rec-title">
+    <div class="rec__card glass" pfReveal>
+      <div class="rec__head">
+        <span class="label">{{ copy.label }}</span>
+        <h2 id="rec-title" class="rec__title" tabindex="-1">{{ copy.heading }}</h2>
+      </div>
+      <dl class="rec__facts">
+        @for (f of facts; track f.k.text) {
+          <div>
+            <dt>{{ f.k.text }}</dt>
+            <dd>{{ f.v.text }}</dd>
+          </div>
+        }
+      </dl>
+      <div class="rec__actions">
+        <a class="rec__btn btn-p" [href]="site.resumeUrl" download>{{ copy.resume }}</a>
+        <button type="button" class="rec__btn rec__copy glass" (click)="copyEmail()">
+          {{ state() === 'copied' ? copy.copied : copy.copyEmail }}
+        </button>
+        @if (state() === 'failed') {
+          <p class="rec__email">{{ site.email }}</p>
+        }
+        <span class="sr-only" aria-live="polite">{{
+          state() === 'copied' ? copy.announce : ''
+        }}</span>
+      </div>
+    </div>
+  </section>
+}

@@ -1,0 +1,162 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as *;
+
+// Mobile (HomeMobile board): one column, section hairline on top.
+.about {
+  padding: 56px 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.about__top,
+.about__body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.about__label {
+  font-size: rem(11);
+}
+
+.about__title {
+  margin: 0;
+  font-size: fluid(32, 52);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.about__muted {
+  color: var(--muted);
+}
+
+.about__bio-m {
+  margin: 0;
+  font-size: rem(16);
+  line-height: 1.65;
+  color: var(--soft);
+}
+
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat {
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 20px;
+  background: var(--s1);
+}
+
+.stat__value {
+  font-size: fluid(40, 64);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+.stat__plus {
+  color: var(--acc);
+}
+
+.stat__label {
+  font-size: rem(13);
+  color: var(--muted);
+}
+
+.steps-m {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.steps-m__row {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.steps-m__n {
+  @include mono(12);
+
+  color: var(--acc);
+  padding-top: 3px;
+}
+
+.steps-m__name {
+  font-weight: 600;
+}
+
+.steps-m__text {
+  color: var(--muted);
+}
+
+// Desktop (Home board): label 3 / body 9, bio in two columns, three stat cards.
+@include bp.up(bp.$lg) {
+  .about {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 128px 40px 96px;
+    border-top: 0;
+    gap: 64px;
+  }
+
+  .about__top {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  .about__label {
+    grid-column: span 3;
+    font-size: rem(12);
+  }
+
+  .about__body {
+    grid-column: span 9;
+    gap: 32px;
+  }
+
+  .about__title {
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  .about__bio {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    font-size: rem(17);
+    line-height: 1.7;
+    color: var(--soft);
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .about__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .stat {
+    border-radius: var(--r-stat);
+    padding: 32px;
+  }
+
+  .stat__value {
+    line-height: 1;
+  }
+
+  .stat__label {
+    margin-top: 10px;
+    font-size: rem(16);
+  }
+}

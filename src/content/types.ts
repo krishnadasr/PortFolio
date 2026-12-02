@@ -27,22 +27,39 @@ export interface NavItem {
 }
 
 export interface Skill {
-  name: string;
+  name: Variant;
+  /** Desktop list (Services skill groups, JSON-LD knowsAbout). */
   items: string[];
+  /** The mobile board's list. */
+  short: string[];
 }
 
 export interface Service {
   n: string;
-  name: string;
+  /** `short`: the mobile board's name. */
+  name: Variant;
+  /** One-line outcome. */
   line: string;
-  includes?: string;
+  /** "What you get"; hidden when missing. */
+  includes?: string[];
   timeline?: string;
-  from?: string;
+  /** Optional (FR-15): the STARTING FROM card is hidden without it. */
+  price?: string;
 }
 
 export interface Fact {
-  k: string;
-  v: string;
+  k: Variant;
+  v: Variant;
+}
+
+/** About stat card; `value: null` hides the card (rule 6). */
+export interface Stat {
+  value: string | null;
+  /** Amber "+" after the value. */
+  plus?: boolean;
+  label: Variant;
+  /** The mobile board shows only the first two stats. */
+  desktopOnly?: boolean;
 }
 
 export interface Step {
@@ -53,9 +70,15 @@ export interface Step {
 }
 
 export interface Testimonial {
-  quote: string;
+  /** `short`: the mobile board's quote. */
+  quote: Variant;
   name: string;
   role: string;
+  company: string;
+  photo?: string;
+  link?: string;
+  /** A production build fails on `placeholder` (rule 6). */
+  source: 'real' | 'placeholder';
 }
 
 export interface HeroChip {
@@ -90,16 +113,46 @@ export interface Profile {
   avatarLabel: { dark: string; light: string };
   chips: HeroChip[];
   nav: NavItem[];
-  marquee: string[];
+  /** `label`: accessible name of the strip (FR-46). */
+  marquee: { label: string; words: string[] };
+  about: {
+    label: string;
+    /** h2 = lead (mobile drops "design and") + muted middle + tail. */
+    heading: { lead: Variant; muted: string; tail: string };
+    /** Desktop: two paragraphs; `short`: the mobile board's single paragraph. */
+    bio: { text: string[]; short: string };
+    stats: Stat[];
+  };
+  /** `name`: accessible name of the mobile compact list. */
+  howIWork: { label: string; name: string; heading: string; hint: string; fallback: string };
   steps: Step[];
+  recruiters: {
+    label: string;
+    heading: string;
+    resume: string;
+    copyEmail: string;
+    copied: string;
+    /** Live-region message after a successful copy. */
+    announce: string;
+  };
   facts: Fact[];
+  servicesSection: {
+    label: string;
+    heading: string;
+    includes: string;
+    timeline: Variant;
+    price: Variant;
+    cta: string;
+  };
   services: Service[];
   skills: Skill[];
+  kindWords: { label: string; heading: string };
+  /** Hidden (absent from the DOM) until real ones exist (rule 6, FR-48). */
   testimonials: Testimonial[];
+  logos: string[];
   now: NowLine;
   footer: { builtWith: string; commandHint: string; backToTop: string };
   mobileMenu: { contactLine: string; themeLabel: string };
-  bio: string[];
 }
 
 export type ProjectType = 'website' | 'web-app' | 'landing-page' | 'e-commerce';

@@ -82,6 +82,15 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "fixtures": {
+              "fileReplacements": [
+                {
+                  "replace": "src/content/testimonials.ts",
+                  "with": "tests/fixtures/content/testimonials.ts"
+                }
+              ],
+              "outputPath": "dist/fixtures"
             }
           },
           "defaultConfiguration": "production"

@@ -32,3 +32,26 @@ Every placeholder and every piece of copy Claude wrote. Placeholders stay until 
 | Search button accessible name | "Search — open command menu" |
 | Mobile menu dialog label | "Menu" |
 | Person JSON-LD `jobTitle` | "Web developer" |
+
+## Week 2 placeholders (from the boards, must fill before launch)
+
+| Where | Placeholder |
+|---|---|
+| `PROFILE.about.stats` | `[X]` years, `[X]` sites shipped, `[9X]` average Lighthouse — **facts**: real numbers only |
+| `PROFILE.about.bio` | two desktop paragraphs + one mobile paragraph |
+| `PROFILE.facts` | `[Frontend / Angular role]`, `[Immediately / 30 days]`, `[City]` (+ mobile short forms) |
+| `PROFILE.services` | names, outcomes, `[5–8 pages]`, `[2–4 weeks]`, `[₹ XX,XXX]` |
+| `SITE.resumeUrl` | `/resume.pdf` — no file shipped; the link crawler fails once it exists (then drop the exemption) |
+| `PROFILE.testimonials` / `logos` | empty → Kind words absent. Fixture copy lives in `tests/fixtures/content/testimonials.ts` only |
+
+## Week 2 copy written by Claude (`reviewed: false`)
+
+| Where | Text |
+|---|---|
+| Marquee list accessible name | "Skills" |
+| Mobile How I work list accessible name | "How I work" |
+| Copy email live-region message | "Email copied" |
+| Copy email temporary label | "Copied ✓" (not on the board; required feedback, an addition) |
+| Copy fallback | shows `SITE.email` as selectable text when copying fails |
+| How I work fallback label | "5 STEPS" (from WEEK-2-PLAN) |
+| Kind words mobile heading | visually hidden h2 "What clients say" (the mobile board shows only the label) |

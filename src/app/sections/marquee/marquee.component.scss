@@ -1,0 +1,66 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as *;
+
+:host {
+  display: none;
+}
+
+// The HomeMobile board has no marquee: shown from 768 px.
+@include bp.up(bp.$md) {
+  :host {
+    display: block;
+  }
+}
+
+@keyframes marq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marq {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+  overflow: hidden;
+
+  // Whole strip pauses on hover.
+  &:hover .marq__track {
+    animation-play-state: paused;
+  }
+}
+
+.marq__track {
+  display: flex;
+  width: max-content;
+  animation: marq 45s linear infinite;
+}
+
+// Each copy ends with the 48 px gap, so -50 % lands exactly on the start of the second copy.
+.marq__list {
+  display: flex;
+  gap: 48px;
+  margin: 0;
+  padding: 0 48px 0 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: rem(14);
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.marq__word:hover {
+  color: var(--acc);
+}
+
+.marq__star {
+  color: var(--acc);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marq__list[aria-hidden='true'] {
+    display: none;
+  }
+}

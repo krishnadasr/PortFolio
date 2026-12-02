@@ -7,6 +7,13 @@ import {
   open,
   test,
 } from '../helpers/fixtures';
+import { SITE } from '../../src/content/site.config';
+
+/**
+ * Links whose target the owner still has to send (WEEK-2-PLAN Task 5, "Must fill before launch").
+ * The crawler asserts each one is still missing, so the entry must be removed once the file ships.
+ */
+const KNOWN_PLACEHOLDER_LINKS = new Set([SITE.resumeUrl]);
 
 for (const theme of THEMES) {
   test.describe(theme, () => {
@@ -145,6 +152,12 @@ test('every internal link resolves (pages and in-page anchors)', async ({
     const hrefs = await page.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href') ?? ''));
     for (const href of hrefs) {
       if (/^(https?:|mailto:)/.test(href)) continue;
+      if (KNOWN_PLACEHOLDER_LINKS.has(href)) {
+        expect((await request.get(href)).status(), `${href} shipped: drop the placeholder`).toBe(
+          404,
+        );
+        continue;
+      }
       const url = new URL(href, `http://x${path}`);
       if (url.hash) {
         const target = url.pathname === path ? page : null;

@@ -1,0 +1,40 @@
+<section id="kind-words" class="kw" aria-labelledby="kw-title">
+  <div class="kw__wrap">
+    <div class="kw__head">
+      <div class="kw__titles">
+        <span class="label kw__label">{{ copy.label }}</span>
+        <h2 id="kw-title" class="kw__title only-d" tabindex="-1" pfReveal>{{ copy.heading }}</h2>
+        <h2 class="sr-only only-m">{{ copy.heading }}</h2>
+      </div>
+      @if (logos().length) {
+        <ul class="kw__logos only-d">
+          @for (logo of logos(); track $index) {
+            <li>{{ logo }}</li>
+          }
+        </ul>
+      }
+    </div>
+    <div class="kw__quotes" pfReveal pfRevealStagger>
+      @for (t of testimonials(); track $index; let first = $first) {
+        <figure class="kw__card" [class.only-d]="!first">
+          <blockquote class="kw__quote">
+            <span class="kw__mark" aria-hidden="true">“</span
+            ><span class="only-d">{{ t.quote.text }}</span
+            ><span class="only-m">{{ t.quote.short ?? t.quote.text }}</span
+            ><span class="kw__mark" aria-hidden="true">”</span>
+          </blockquote>
+          <figcaption class="kw__by">
+            <span class="kw__avatar only-d" aria-hidden="true"></span>
+            <span class="only-d"
+              ><strong class="kw__name">{{ t.name }}</strong
+              ><span class="kw__role">{{ t.role }}, {{ t.company }}</span></span
+            >
+            <span class="only-m"
+              ><strong class="kw__name">{{ t.name }}</strong> · {{ t.role }}, {{ t.company }}</span
+            >
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>

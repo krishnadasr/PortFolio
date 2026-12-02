@@ -1,0 +1,127 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as *;
+
+dl,
+dd {
+  margin: 0;
+}
+
+dt {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+// HomeMobile card (inside About).
+.rc {
+  border-radius: var(--r-stat);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rc__label {
+  font-size: rem(11);
+}
+
+.rc__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  font-size: rem(14);
+
+  dt {
+    font-size: rem(10);
+  }
+}
+
+.rc__btn {
+  height: 50px;
+  border-radius: var(--r-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+// Home board: its own section after Work.
+.rec {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 112px 40px 0;
+}
+
+.rec__card {
+  border-radius: var(--r-feature);
+  padding: 40px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 32px;
+  align-items: center;
+}
+
+.rec__head {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rec__title {
+  margin: 0;
+  font-size: rem(36);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.rec__facts {
+  grid-column: span 5;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  dt {
+    font-size: rem(11);
+    letter-spacing: 0.12em;
+  }
+
+  dd {
+    font-weight: 500;
+  }
+}
+
+.rec__actions {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rec__btn {
+  height: 52px;
+  border-radius: var(--r-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.rec__copy {
+  color: var(--text);
+  font-size: rem(15);
+}
+
+.rec__email {
+  margin: 0;
+  text-align: center;
+  user-select: all;
+  color: var(--soft);
+}
