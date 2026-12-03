@@ -1,0 +1,91 @@
+<div class="gal" role="group" [attr.aria-label]="copy.regions.gallery">
+  @if (shots().length) {
+    @for (s of shots(); track s.src; let i = $index) {
+      <button
+        type="button"
+        class="gal__card card-hover"
+        [class.gal__card--main]="i === 0"
+        [attr.aria-label]="s.alt + ' (' + hints[i] + ')'"
+        aria-haspopup="dialog"
+        (click)="open(i, $event)"
+      >
+        <picture>
+          <source
+            type="image/avif"
+            [attr.srcset]="srcset(s, 'avif')"
+            sizes="(min-width: 1024px) 66vw, 100vw"
+          />
+          <source
+            type="image/webp"
+            [attr.srcset]="srcset(s, 'webp')"
+            sizes="(min-width: 1024px) 66vw, 100vw"
+          />
+          <img
+            class="gal__img"
+            [src]="s.src + '-800.webp'"
+            alt=""
+            [width]="s.width"
+            [height]="s.height"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </button>
+    }
+  } @else {
+    @for (h of hints; track h; let i = $index) {
+      <div class="gal__card" [class.gal__card--main]="i === 0">{{ h }}</div>
+    }
+  }
+</div>
+
+@if (shots().length) {
+  <dialog
+    #dialog
+    class="lb"
+    tabindex="-1"
+    [attr.aria-label]="copy.lightbox.label"
+    (close)="closed()"
+    (keydown)="onKeydown($event)"
+    (click)="backdrop($event)"
+    (touchstart)="touchStart($event)"
+    (touchend)="touchEnd($event)"
+  >
+    @if (current(); as c) {
+      <figure class="lb__fig">
+        <img
+          class="lb__img"
+          [src]="c.src + '-1600.webp'"
+          [alt]="c.alt"
+          [width]="c.width"
+          [height]="c.height"
+        />
+        <figcaption class="lb__cap" aria-live="polite">{{ counter() }} · {{ c.alt }}</figcaption>
+      </figure>
+    }
+    <button
+      type="button"
+      class="lb__btn lb__btn--prev glass"
+      [attr.aria-label]="copy.lightbox.prev"
+      (click)="go(-1)"
+    >
+      ←
+    </button>
+    <button
+      type="button"
+      class="lb__btn lb__btn--next glass"
+      [attr.aria-label]="copy.lightbox.next"
+      (click)="go(1)"
+    >
+      →
+    </button>
+    <button
+      type="button"
+      class="lb__btn lb__btn--close glass"
+      [attr.aria-label]="copy.lightbox.close"
+      (click)="close()"
+    >
+      ✕
+    </button>
+  </dialog>
+}

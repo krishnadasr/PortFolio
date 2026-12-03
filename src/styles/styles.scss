@@ -122,3 +122,33 @@ html.lenis body {
 html.lenis.lenis-stopped {
   overflow: clip;
 }
+
+/*
+ * Card hover (motion spec): lift 4 px, hairline → amber, 350 ms, fine pointer only. The amber
+ * hairline is a layer that fades in over the card's own border (rule 4: transform + opacity only).
+ */
+@media (hover: hover) and (pointer: fine) {
+  .card-hover {
+    position: relative;
+    transition: transform 0.35s var(--ease);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border: 1px solid var(--amber);
+      border-radius: inherit;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease);
+    }
+
+    &:hover {
+      transform: translateY(-4px);
+
+      &::before {
+        opacity: 1;
+      }
+    }
+  }
+}

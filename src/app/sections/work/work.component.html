@@ -1,0 +1,150 @@
+<section id="work" class="work" [class.work--page]="page()" aria-labelledby="work-title">
+  <div class="work__inner">
+    <div class="work__head">
+      <div class="work__intro">
+        <span class="label work__label">{{ copy.label }}</span>
+        @if (page()) {
+          <h1 id="work-title" class="work__title" tabindex="-1">{{ copy.heading }}</h1>
+        } @else {
+          <h2 id="work-title" class="work__title" tabindex="-1" pfReveal>{{ copy.heading }}</h2>
+        }
+      </div>
+      <div class="work__controls">
+        <div class="work__filters" role="group" [attr.aria-label]="copy.filtersLabel" data-clip-ok>
+          <button
+            type="button"
+            class="work__chip"
+            [class.is-active]="filter() === 'all'"
+            [attr.aria-pressed]="filter() === 'all'"
+            (click)="setFilter('all')"
+          >
+            {{ copy.all }}
+          </button>
+          @for (t of types; track t) {
+            <button
+              type="button"
+              class="work__chip"
+              [class.is-active]="filter() === t"
+              [attr.aria-pressed]="filter() === t"
+              (click)="setFilter(t)"
+            >
+              {{ label[t].filter }}
+            </button>
+          }
+        </div>
+        <div class="work__views glass" role="group" [attr.aria-label]="copy.viewLabel">
+          <button
+            type="button"
+            class="work__view"
+            [attr.aria-pressed]="view() === 'grid'"
+            (click)="setView('grid')"
+          >
+            {{ copy.grid }}
+          </button>
+          <button
+            type="button"
+            class="work__view"
+            [attr.aria-pressed]="view() === 'list'"
+            (click)="setView('list')"
+          >
+            {{ copy.list }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="sr-only" aria-live="polite">{{ announce() }}</p>
+
+    @if (shown().featured; as p) {
+      <!-- The reveal moves the wrapper: the card's own transform is its hover lift. -->
+      <div class="feat-wrap" pfReveal>
+        <article
+          class="feat card-hover"
+          (mouseenter)="featFrame.hover(true)"
+          (mouseleave)="featFrame.hover(false)"
+        >
+          <pf-frame #featFrame class="feat__media" [project]="p" variant="featured" />
+          <div class="feat__text">
+            <span class="feat__meta">{{ meta(p, true) }}</span>
+            <h3 class="feat__title">
+              <a class="card__link" [href]="'/work/' + p.slug">{{ p.title }}</a>
+            </h3>
+            <p class="feat__pitch">{{ p.pitch ?? p.result }}</p>
+            @if (badges(p).length) {
+              <div class="feat__badges">
+                @for (b of badges(p); track b.text) {
+                  <span class="badge" [class.badge--acc]="b.acc">{{ b.text }}</span>
+                }
+              </div>
+            }
+            <div class="feat__stack">{{ stackLine(p) }}</div>
+            <span class="feat__more" aria-hidden="true"
+              >{{ copy.readCaseStudy }} <span class="feat__arrow">→</span></span
+            >
+          </div>
+        </article>
+      </div>
+    }
+
+    @if (empty()) {
+      <div class="work__empty">
+        <p>{{ copy.empty }}</p>
+        <button type="button" class="work__chip is-active" (click)="setFilter('all')">
+          {{ copy.all }}
+        </button>
+      </div>
+    }
+
+    @if (shown().rest.length) {
+      <div #list class="work__list">
+        @for (p of shown().rest; track p.slug; let i = $index) {
+          <a class="row" [href]="'/work/' + p.slug" (pointerenter)="rowEnter(p, $event)">
+            <span class="row__n">{{ num(i) }}</span>
+            <strong class="row__name">{{ p.title }}</strong>
+            <span class="row__type">{{ label[p.type].tag }}</span>
+            <span class="row__lh">
+              @if (p.metrics.lighthouse !== undefined) {
+                LH {{ p.metrics.lighthouse }}
+              }
+            </span>
+            <span class="row__year">{{ p.year }}</span>
+            <span class="row__go" aria-hidden="true">↗</span>
+          </a>
+        }
+        <pf-work-preview [project]="active()" [area]="list" />
+      </div>
+    }
+
+    @if (cards().length) {
+      <div class="work__cards">
+        @for (p of cards(); track p.slug; let i = $index) {
+          <article
+            class="card card-hover"
+            [class.card--featured]="p.featured"
+            [class.is-more]="!page() && i >= limit()"
+            (mouseenter)="cardFrame.hover(true)"
+            (mouseleave)="cardFrame.hover(false)"
+          >
+            <pf-frame #cardFrame [project]="p" variant="card" [bar]="bar(i)" [inView]="true" />
+            <span class="card__meta">{{ meta(p, p.featured) }}</span>
+            <h3 class="card__name">
+              <a class="card__link" [href]="'/work/' + p.slug">{{ p.title }}</a><span
+                class="card__go"
+                aria-hidden="true"
+                >↗</span
+              >
+            </h3>
+            <span class="card__result">{{ p.result }}</span>
+          </article>
+        }
+      </div>
+    }
+
+    @if (more()) {
+      <button type="button" class="work__more" (click)="loadMore()">{{ copy.loadMore }}</button>
+    }
+    @if (!page()) {
+      <a class="work__all glass" href="/work">{{ copy.viewAll }}</a>
+    }
+  </div>
+</section>

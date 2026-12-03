@@ -87,16 +87,39 @@
 .hiw__text {
   font-size: rem(16);
   line-height: 1.6;
-  color: var(--muted);
+  color: var(--soft);
 }
 
 // Scroll-lit (FR-41): a row is active while it crosses the viewport middle (a 2 px band from the
-// view-timeline insets), upcoming before and passed after: the board's three states, with dim levels
-// raised from 0.4 / 0.75 to pass WCAG AA (tokens --hiw-upcoming / --hiw-passed).
+// view-timeline insets), upcoming before and passed after. Owner decision (week-2 #13, closed in
+// week-3): the AA-safe dim levels stay (--hiw-upcoming / --hiw-passed) and the states also differ by
+// colour and weight —
+//   upcoming: number, name, text --muted · active: number --acc, name --text 600, text --soft ·
+//   passed: number --muted, name --text, text --muted.
+// The registered properties switch in discrete steps (paint only; approved exception to rule 4).
+// The fallback above (no scroll-driven support, reduced motion) shows every step in the active state.
 @property --hiw-n {
   syntax: '<color>';
   inherits: true;
   initial-value: transparent;
+}
+
+@property --hiw-name {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --hiw-text {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --hiw-w {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 600;
 }
 
 @keyframes hiw-row {
@@ -114,28 +137,40 @@
   }
 }
 
-// The number's colour switches state, it does not fade (discrete steps, DECISIONS week-2).
-@keyframes hiw-num {
+// States switch, they do not fade (discrete steps).
+@keyframes hiw-state {
   0% {
     --hiw-n: var(--muted);
+    --hiw-name: var(--muted);
+    --hiw-text: var(--muted);
+    --hiw-w: 500;
 
     animation-timing-function: step-end;
   }
 
   1% {
     --hiw-n: var(--acc);
+    --hiw-name: var(--text);
+    --hiw-text: var(--soft);
+    --hiw-w: 600;
 
     animation-timing-function: step-end;
   }
 
   99% {
     --hiw-n: var(--acc);
+    --hiw-name: var(--text);
+    --hiw-text: var(--soft);
+    --hiw-w: 600;
 
     animation-timing-function: step-end;
   }
 
   100% {
     --hiw-n: var(--muted);
+    --hiw-name: var(--text);
+    --hiw-text: var(--muted);
+    --hiw-w: 500;
   }
 }
 
@@ -155,14 +190,23 @@
     .hiw__row {
       view-timeline: --row block;
       view-timeline-inset: calc(50% - 1px);
-      animation: hiw-row linear both;
-      animation-timeline: --row;
+      animation:
+        hiw-row linear both,
+        hiw-state linear both;
+      animation-timeline: --row, --row;
     }
 
     .hiw__n {
       color: var(--hiw-n);
-      animation: hiw-num linear both;
-      animation-timeline: --row;
+    }
+
+    .hiw__name {
+      color: var(--hiw-name);
+      font-weight: var(--hiw-w);
+    }
+
+    .hiw__text {
+      color: var(--hiw-text);
     }
 
     .hiw__rows {

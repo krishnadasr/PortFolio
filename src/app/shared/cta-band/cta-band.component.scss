@@ -1,0 +1,60 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as *;
+
+// Same in both themes (board): amber band, on-amber type, dark pill with amber label.
+.cta {
+  background: var(--amber);
+  color: var(--on-amber);
+}
+
+.cta__inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 56px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+
+  @include bp.up(bp.$lg) {
+    padding: 88px var(--gutter);
+  }
+}
+
+.cta__title {
+  margin: 0;
+  font-size: fluid(40, 64);
+  line-height: 0.98;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+.cta__btn {
+  height: 60px;
+  padding: 0 30px;
+  border-radius: var(--r-pill);
+  background: var(--on-amber);
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  font-size: rem(17);
+  font-weight: 600;
+  transition: transform 0.25s var(--ease);
+
+  &:hover {
+    color: var(--amber);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  // --text would be light on amber in the dark theme; on-amber keeps the ring visible (≥ 3:1).
+  &:focus-visible {
+    outline: 2px solid var(--on-amber);
+    outline-offset: 3px;
+  }
+}

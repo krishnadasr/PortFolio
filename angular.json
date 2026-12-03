@@ -88,9 +88,24 @@
                 {
                   "replace": "src/content/testimonials.ts",
                   "with": "tests/fixtures/content/testimonials.ts"
+                },
+                {
+                  "replace": "src/generated/projects.json",
+                  "with": "src/generated/projects.fixtures.json"
                 }
               ],
-              "outputPath": "dist/fixtures"
+              "outputPath": "dist/fixtures",
+              "assets": [
+                {
+                  "glob": "**/*",
+                  "input": "public"
+                },
+                {
+                  "glob": "**/*",
+                  "input": "tests/fixtures/content/media",
+                  "output": "media"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"

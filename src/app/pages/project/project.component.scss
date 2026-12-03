@@ -1,0 +1,423 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as *;
+
+// ProjectPage.dc.html (desktop). Mobile is not drawn: single column, 20 px gutters, HomeMobile type
+// sizes (DECISIONS week-3).
+.pp__intro,
+.pp__walk,
+.pp__story,
+.pp__nav {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+// ── Intro ────────────────────────────────────────────────────────────────
+.pp__intro {
+  padding: 32px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  @include bp.up(bp.$lg) {
+    padding: 64px var(--gutter) 48px;
+    gap: 28px;
+  }
+}
+
+// Hero rise r1–r3 (motion spec: 800 ms, 80 ms stagger; the h1 rises without fading, LCP).
+.r1,
+.r2,
+.r3 {
+  animation: rise 0.8s var(--ease) both;
+}
+
+.r2 {
+  animation-name: rise-y;
+  animation-delay: 80ms;
+}
+
+.r3 {
+  animation-delay: 160ms;
+}
+
+.pp__back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+
+  @include mono(13);
+}
+
+.pp__meta {
+  color: var(--acc);
+  letter-spacing: 0.12em;
+
+  @include mono(12);
+}
+
+.pp__title {
+  margin: 0;
+  font-size: fluid(48, 96);
+  line-height: 0.92;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+}
+
+.pp__summary {
+  margin: 0;
+  max-width: 780px;
+  font-size: fluid(19, 24);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+
+.pp__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: end;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+
+  @include bp.up(bp.$lg) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    padding-top: 28px;
+  }
+}
+
+.pp__fact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  strong {
+    font-weight: 500;
+  }
+
+  // Board: one line per value (the 24 px column gap absorbs a slightly longer stack).
+  @include bp.up(bp.$lg) {
+    grid-column: span 2;
+
+    strong {
+      white-space: nowrap;
+    }
+  }
+}
+
+.pp__key {
+  color: var(--muted);
+  letter-spacing: 0.12em;
+
+  @include mono(11);
+}
+
+.pp__ctas {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  @include bp.up(bp.$lg) {
+    grid-column: span 4;
+    justify-content: flex-end;
+  }
+}
+
+.pp__cta {
+  height: 52px;
+  padding: 0 22px;
+  border-radius: var(--r-pill);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+
+  &:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+  }
+}
+
+.pp__badges {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  @include mono(12);
+}
+
+.pp__badge {
+  padding: 8px 12px;
+  border-radius: var(--r-pill);
+}
+
+.pp__badge--acc {
+  color: var(--acc);
+}
+
+// ── Walkthrough ──────────────────────────────────────────────────────────
+.pp__walk {
+  padding: 0 20px 64px;
+
+  @include bp.up(bp.$lg) {
+    padding: 0 var(--gutter) 112px;
+  }
+}
+
+// ── Results ──────────────────────────────────────────────────────────────
+.pp__results {
+  background: var(--s1);
+  border-block: 1px solid var(--line);
+}
+
+.pp__results-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 56px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+
+  @include bp.up(bp.$lg) {
+    padding: 96px var(--gutter);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+}
+
+.pp__result {
+  padding: 0 20px;
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  @include bp.up(bp.$lg) {
+    padding: 0 32px;
+  }
+}
+
+.pp__num {
+  font-size: fluid(56, 80);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+
+  .pp__result:first-child & {
+    color: var(--acc);
+  }
+}
+
+.pp__num-label {
+  font-size: rem(16);
+  color: var(--muted);
+}
+
+// ── Story, gallery, features ─────────────────────────────────────────────
+// Without results the story follows the walkthrough, whose bottom padding is the gap already.
+.pp__story {
+  padding: 64px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+
+  @include bp.up(bp.$lg) {
+    padding: 112px var(--gutter);
+    gap: 96px;
+  }
+}
+
+.pp__walk + .pp__story {
+  padding-top: 0;
+}
+
+.pp__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+
+  @include bp.up(bp.$lg) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 40px;
+  }
+}
+
+.pp__label {
+  color: var(--acc);
+  letter-spacing: 0.14em;
+
+  @include mono(12);
+
+  @include bp.up(bp.$lg) {
+    grid-column: span 3;
+  }
+}
+
+.pp__body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  @include bp.up(bp.$lg) {
+    grid-column: span 9;
+  }
+}
+
+.pp__h2 {
+  margin: 0;
+  font-size: fluid(32, 44);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.pp__text {
+  max-width: 720px;
+  font-size: rem(18);
+  line-height: 1.7;
+  color: var(--soft);
+
+  // Markdown HTML (innerHTML) has no component scope: its blocks keep the default 1em margins
+  // (1em apart) and this cancels the first and last one.
+  margin-block: -1em;
+}
+
+.pp__gallery-pending {
+  min-height: 600px;
+}
+
+.pp__more-pending {
+  min-height: 240px;
+}
+
+.pp__nav-pending {
+  min-height: 232px;
+}
+
+.pp__more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+
+  @include bp.up(bp.$lg) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.pp__features,
+.pp__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pp__features {
+  @include bp.up(bp.$lg) {
+    grid-column: span 7;
+  }
+}
+
+.pp__stack {
+  @include bp.up(bp.$lg) {
+    grid-column: span 5;
+  }
+}
+
+.pp__h3 {
+  margin: 0;
+  font-size: rem(20);
+  font-weight: 600;
+}
+
+.pp__list,
+.pp__chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pp__list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  li {
+    display: flex;
+    gap: 14px;
+    font-size: rem(17);
+    color: var(--soft);
+  }
+}
+
+.pp__star {
+  color: var(--acc);
+}
+
+.pp__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  @include mono(13);
+}
+
+.pp__chip {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--s2);
+}
+
+// ── Previous / next ──────────────────────────────────────────────────────
+.pp__nav {
+  padding: 0 20px 64px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  @include bp.up(bp.$lg) {
+    padding: 0 var(--gutter) 112px;
+    gap: 20px;
+  }
+}
+
+.pp__step {
+  padding: 20px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+  }
+
+  @include bp.up(bp.$lg) {
+    padding: 28px;
+  }
+}
+
+.pp__step--next {
+  text-align: right;
+}
+
+.pp__dir {
+  color: var(--muted);
+
+  @include mono(12);
+}
+
+.pp__step-name {
+  font-size: fluid(20, 28);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}

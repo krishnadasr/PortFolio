@@ -45,6 +45,17 @@ for (const theme of THEMES) {
       await expect(page.locator('#services')).toHaveScreenshot(`services-${theme}.png`);
     });
 
+    test('Selected work (List view on desktop, cards on mobile; Grid view)', async ({
+      page,
+    }, info) => {
+      test.skip(!SECTION_PROJECTS.includes(info.project.name), 'sections at 390 and 1440');
+      await expect(page.locator('#work')).toHaveScreenshot(`work-${theme}.png`);
+      if (info.project.name !== 'desktop-1440') return;
+      await page.getByRole('button', { name: 'Grid' }).click();
+      await expect(page.locator('#work .work__list')).toBeHidden();
+      await expect(page.locator('#work')).toHaveScreenshot(`work-grid-${theme}.png`);
+    });
+
     test('mobile menu open', async ({ page }, info) => {
       test.skip(info.project.name !== 'mobile-390', 'menu at 390');
       await page.getByRole('button', { name: 'Open menu' }).click();

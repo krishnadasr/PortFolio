@@ -18,10 +18,24 @@ const pages = htmlFiles(DIST).map((f) => ({
   html: readFileSync(f, 'utf8'),
 }));
 const errors = seoErrors(pages, { sitemapXml: read('sitemap.xml'), robots: read('robots.txt') });
-// Share images (og:image / twitter:image, 1200×630) are generated in Week 3 (FR-49); listed, not yet enforced.
-const pending = pages.filter((p) => !/<meta property="og:image"/.test(p.html)).map((p) => p.route);
-if (pending.length)
-  console.log(`pending (Week 3, FR-49): og:image/twitter:image on ${pending.join(', ')}`);
+// Share images (FR-49): og:image and twitter:image on every page, a 1200×630 PNG that exists in dist.
+for (const p of pages) {
+  const og = /<meta property="og:image" content="([^"]+)"/.exec(p.html)?.[1];
+  const tw = /<meta name="twitter:image" content="([^"]+)"/.exec(p.html)?.[1];
+  if (!og || !tw) {
+    errors.push(`${p.route}: og:image and twitter:image are required`);
+    continue;
+  }
+  if (og !== tw) errors.push(`${p.route}: og:image and twitter:image differ`);
+  const file = join(DIST, new URL(og).pathname);
+  if (!existsSync(file)) {
+    errors.push(`${p.route}: share image ${new URL(og).pathname} is missing`);
+    continue;
+  }
+  const png = readFileSync(file);
+  const [w, h] = [png.readUInt32BE(16), png.readUInt32BE(20)];
+  if (w !== 1200 || h !== 630) errors.push(`${p.route}: share image is ${w}×${h}, not 1200×630`);
+}
 for (const e of errors) console.error(`✗ ${e}`);
 console.log(`check:seo: ${pages.length} pages, ${errors.length} errors`);
 if (errors.length) process.exit(1);

@@ -1,0 +1,248 @@
+@use 'mixins' as *;
+
+// Exact board geometry per variant: Home featured media (`featured`), HomeMobile card (`card`, also
+// the Grid view), Home list preview (`preview`). Content-box sizing, like the boards.
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 16 / 10;
+  background: var(--s2);
+  overflow: hidden;
+}
+
+:host(.frame--featured) {
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+:host(.frame--card) {
+  gap: 8px;
+  padding: 10px;
+  border-radius: 14px;
+}
+
+:host(.frame--preview) {
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.frame__chrome {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.frame__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 5px;
+  background: var(--line);
+}
+
+.frame__url {
+  margin-left: 12px;
+  height: 20px;
+  width: 40%;
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.frame__screen {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: var(--bg);
+
+  :host(.frame--featured) & {
+    border-radius: 12px;
+  }
+
+  :host(.frame--card) & {
+    border-radius: 8px;
+  }
+
+  :host(.frame--preview) & {
+    background: var(--s2);
+  }
+}
+
+.frame__mock {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+
+  :host(.frame--featured) & {
+    gap: 12px;
+    padding: 28px;
+  }
+
+  :host(.frame--preview) & {
+    padding: 0;
+  }
+}
+
+.frame__bar {
+  height: 11px;
+  border-radius: 4px;
+
+  // Board: --text at opacity .8 (.85 featured), as a colour so nothing reads as "faded" content.
+  background: color-mix(in srgb, var(--text) 80%, transparent);
+
+  :host(.frame--featured) & {
+    height: 18px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--text) 85%, transparent);
+  }
+
+  :host(.frame--preview) & {
+    height: 12px;
+    width: 60%;
+  }
+}
+
+.frame__bar--1 {
+  width: 58%;
+}
+
+.frame__bar--2 {
+  width: 42%;
+}
+
+.frame__line {
+  height: 7px;
+  width: 46%;
+  border-radius: 4px;
+  background: var(--line);
+
+  :host(.frame--featured) & {
+    height: 10px;
+    width: 50%;
+    border-radius: 5px;
+  }
+
+  :host(.frame--preview) & {
+    height: 8px;
+    width: 44%;
+  }
+}
+
+.frame__btn {
+  height: 18px;
+  width: 64px;
+  border-radius: 9px;
+  background: var(--amber);
+
+  :host(.frame--featured) & {
+    margin-top: 8px;
+    height: 30px;
+    width: 120px;
+    border-radius: 15px;
+  }
+
+  :host(.frame--preview) & {
+    height: 20px;
+    width: 70px;
+    border-radius: 10px;
+  }
+}
+
+.frame__img,
+.frame__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.frame__video {
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+
+  :host(.is-playing) & {
+    opacity: 1;
+  }
+}
+
+.frame__pill {
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+
+  @include mono(12);
+
+  svg {
+    fill: var(--amber);
+  }
+}
+
+.frame__tag {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  line-height: 26px;
+
+  @include mono(10);
+}
+
+// Touch plays in view; a fine pointer plays on hover (FR-24).
+.frame__tag-touch {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .frame__tag-touch {
+    display: inline;
+  }
+
+  .frame__tag-hover {
+    display: none;
+  }
+}
+
+// No autoplay (reduced motion / Save-Data): a real play button over the poster (FR-24).
+.frame__play {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--on-amber);
+  }
+
+  &:hover {
+    background: var(--amber-hover);
+  }
+}

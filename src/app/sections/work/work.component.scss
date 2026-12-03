@@ -1,0 +1,443 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as *;
+@use 'glass' as *;
+
+// Mobile first (HomeMobile 02 — SELECTED WORK), desktop (Home #work) from 1024 px.
+.work {
+  background: var(--s1);
+  border-top: 1px solid var(--line);
+}
+
+// /work: the section opens the page under the floating header with no band, so the ambient glow
+// shows through as on the Home hero (no seam, no cut-off glow).
+.work--page {
+  border-top: 0;
+  background: none;
+}
+
+.work__inner {
+  padding: 56px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.work__head {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.work__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.work__label {
+  font-size: rem(11);
+}
+
+.work__title {
+  margin: 0;
+  font-size: fluid(40, 64);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+// Mobile: one scrolling row of hairline chips that runs to the screen edge.
+.work__filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-right: -20px;
+  padding-right: 20px;
+  scrollbar-width: none;
+}
+
+.work__chip {
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--muted);
+  font-size: rem(14);
+  font-weight: 500;
+
+  &.is-active {
+    border: 0;
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    font-weight: 600;
+  }
+}
+
+.work__views {
+  display: none;
+  padding: 4px;
+  border-radius: var(--r-pill);
+}
+
+.work__view {
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--muted);
+  font-size: rem(13);
+  font-weight: 500;
+
+  &[aria-pressed='true'] {
+    background: var(--text);
+    color: var(--bg);
+    font-weight: 600;
+  }
+}
+
+// ── Cards (HomeMobile; desktop Grid view) ─────────────────────────────────
+.work__cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+
+  @include bp.up(bp.$md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include bp.up(bp.$xl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 12px 20px;
+  border-radius: 24px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.card__meta {
+  padding: 0 6px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+
+  @include mono(11);
+}
+
+.card__name {
+  margin: 0;
+  padding: 0 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: rem(22);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.card__go {
+  color: var(--acc);
+  font-size: rem(16);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.card__result {
+  padding: 0 6px;
+  font-size: rem(15);
+  color: var(--muted);
+}
+
+// The whole card is the link target (the play button, when shown, sits above it).
+.card__link {
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+  }
+}
+
+// HomeMobile: 3 cards, then "Load more".
+@include bp.down(bp.$lg) {
+  .card.is-more {
+    display: none;
+  }
+}
+
+.work__more {
+  height: 52px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font-size: rem(15);
+  font-weight: 600;
+}
+
+.work__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 0;
+
+  p {
+    margin: 0;
+    font-size: rem(17);
+    color: var(--muted);
+  }
+}
+
+// Desktop-only parts.
+.feat-wrap,
+.work__list,
+.work__all {
+  display: none;
+}
+
+// ── Desktop (Home #work) ──────────────────────────────────────────────────
+@include bp.up(bp.$lg) {
+  .work {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .work__inner {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 128px var(--gutter);
+    gap: 44px;
+  }
+
+  .work__head {
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+
+  .work__intro {
+    gap: 18px;
+  }
+
+  .work__label {
+    font-size: rem(12);
+  }
+
+  .work__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .work__filters {
+    flex-wrap: wrap;
+    gap: 6px;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+
+  .work__chip {
+    height: 40px;
+
+    &:not(.is-active) {
+      @include glass;
+    }
+  }
+
+  .feat-wrap {
+    display: block;
+  }
+
+  .feat {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+    border-radius: 32px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+
+  .card--featured {
+    display: none;
+  }
+
+  .work__all {
+    display: flex;
+    align-self: center;
+    align-items: center;
+    height: 52px;
+    padding: 0 28px;
+    border-radius: var(--r-pill);
+    font-weight: 600;
+  }
+
+  .work__more {
+    display: none;
+  }
+}
+
+.feat__media {
+  grid-column: span 7;
+}
+
+.feat__text {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-right: 20px;
+}
+
+.feat__meta {
+  color: var(--muted);
+  letter-spacing: 0.1em;
+
+  @include mono(12);
+}
+
+.feat__title {
+  margin: 0;
+  font-size: rem(40);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.feat__pitch {
+  margin: 0;
+  font-size: rem(17);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.feat__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  @include mono(12);
+}
+
+.badge {
+  padding: 7px 11px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+}
+
+.badge--acc {
+  border-color: var(--amber-line);
+  color: var(--acc);
+}
+
+.feat__stack {
+  display: flex;
+  gap: 6px;
+  color: var(--muted);
+
+  @include mono(12);
+}
+
+.feat__more {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 600;
+}
+
+.feat__arrow {
+  color: var(--acc);
+}
+
+// The board's card is one link: hovering it turns the link text amber (a:hover).
+.feat:hover .feat__more {
+  color: var(--amber);
+}
+
+// ── List view (fine pointer, ≥ 1024 px; default as drawn) ────────────────
+.row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 180px 140px 120px 40px;
+  gap: 20px;
+  align-items: center;
+  padding: 26px 16px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.25s;
+
+  &:hover {
+    background: var(--s2);
+    color: inherit;
+  }
+}
+
+// Mono columns: number 13 px, the rest 12 px; LH in amber.
+.row__n,
+.row__type,
+.row__lh,
+.row__year {
+  color: var(--muted);
+
+  @include mono(12);
+}
+
+.row__n {
+  font-size: rem(13);
+}
+
+.row__type {
+  letter-spacing: 0.08em;
+}
+
+.row__lh {
+  color: var(--acc);
+}
+
+.row__name {
+  font-size: rem(30);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.row__go {
+  color: var(--acc);
+}
+
+@media (width >= 1024px) and (hover: hover) and (pointer: fine) {
+  .work__views {
+    display: flex;
+  }
+
+  .work__list {
+    display: block;
+    position: relative;
+    border-top: 1px solid var(--line);
+  }
+
+  // List view (default, as drawn) hides the grid; Grid view hides the list. The saved choice is
+  // on <html> before first paint (index.html).
+  .work__cards {
+    display: none;
+  }
+
+  :host-context([data-work-view='grid']) .work__cards {
+    display: grid;
+  }
+
+  :host-context([data-work-view='grid']) .work__list {
+    display: none;
+  }
+}

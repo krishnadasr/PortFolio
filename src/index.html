@@ -16,6 +16,10 @@
           } else if (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) {
             t = 'light';
           }
+          // Work section Grid/List choice, before first paint (no layout shift).
+          var v = localStorage.getItem('work-view');
+          if (v === 'grid' || v === 'list')
+            document.documentElement.setAttribute('data-work-view', v);
         } catch (e) {}
         document.documentElement.setAttribute('data-theme', t);
       })();

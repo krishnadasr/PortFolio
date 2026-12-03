@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
 import { FooterComponent } from './footer.component';
 
 describe('FooterComponent', () => {
@@ -27,5 +28,16 @@ describe('FooterComponent', () => {
     expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }));
     expect(document.activeElement).toBe(main);
     main.remove();
+  });
+
+  it('project pages get the slim footer, other pages the full one', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([{ path: '**', children: [] }])] });
+    const f = TestBed.createComponent(FooterComponent);
+    await TestBed.inject(Router).navigateByUrl('/work/project-name');
+    await f.whenStable();
+    expect(f.nativeElement.querySelector('.ftr--slim')).not.toBeNull();
+    await TestBed.inject(Router).navigateByUrl('/work');
+    await f.whenStable();
+    expect(f.nativeElement.querySelector('.ftr--slim')).toBeNull();
   });
 });

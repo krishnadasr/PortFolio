@@ -43,11 +43,12 @@ for (const theme of THEMES) {
         ),
       );
       // pulse is the board's live-dot keyframe (box-shadow); everything else is transform/opacity.
-      // One exception (DECISIONS week-2): How I work switches its step number muted → amber with a
-      // scroll-driven, step-timed custom property (no fade), only in the `hiw-num` animation.
+      // One exception (DECISIONS week-2 #15, week-3 #1): How I work switches its step colours and
+      // name weight with scroll-driven, step-timed custom properties (no fade), only in `hiw-state`.
+      const HIW = ['--hiw-n', '--hiw-name', '--hiw-text', '--hiw-w'];
       for (const { p, name, scroll } of props) {
-        // Angular scopes component keyframe names (`_ngcontent-…_hiw-num`).
-        if (p === '--hiw-n' && /(^|_)hiw-num$/.test(name ?? '') && scroll) continue;
+        // Angular scopes component keyframe names (`_ngcontent-…_hiw-state`).
+        if (HIW.includes(p) && /(^|_)hiw-state$/.test(name ?? '') && scroll) continue;
         expect(['transform', 'opacity', 'boxShadow']).toContain(p);
       }
     });

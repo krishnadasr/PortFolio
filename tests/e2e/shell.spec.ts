@@ -168,7 +168,17 @@ test('every internal link resolves (pages and in-page anchors)', async ({
       if (!seen.has(url.pathname)) queue.push(url.pathname);
     }
   }
-  expect([...seen].sort()).toEqual(['/', '/privacy']);
+  expect([...seen].sort()).toEqual([
+    '/',
+    '/privacy',
+    '/work',
+    '/work/project-2',
+    '/work/project-3',
+    '/work/project-4',
+    '/work/project-5',
+    '/work/project-6',
+    '/work/project-name',
+  ]);
 });
 
 test('unknown paths get the 404 page', async ({ request, page, consoleProblems }) => {

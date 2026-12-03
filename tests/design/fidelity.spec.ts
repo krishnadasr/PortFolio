@@ -26,11 +26,34 @@ const DECIDED_MASKS: Record<string, { ref: string; site: string; why: string }> 
 };
 
 /**
- * Style-parity mismatches the owner approved (docs/week-2/DECISIONS.md #14, PR #2), by exact text.
- * Reported as annotations; any other mismatch in the section still fails.
+ * How I work step states, owner decision 2026-12-02 (week-2 DECISIONS #13, closed in week-3 #1):
+ * style parity checks the decided colour/weight per state, not the board's opacity-only states.
+ * The board draws every name in --text 600 and every text in --muted; the build lights the active
+ * step's text in --soft, dims the upcoming names to --muted, and sets non-active names to 500.
+ */
+function hiwStates(theme: 'dark' | 'light'): Record<string, string> {
+  const [text, muted, soft] =
+    theme === 'dark'
+      ? ['rgb(242, 240, 235)', 'rgb(163, 161, 168)', 'rgb(201, 199, 204)']
+      : ['rgb(20, 20, 22)', 'rgb(94, 92, 99)', 'rgb(58, 56, 63)'];
+  const why = 'owner decision #13: states by colour and weight (week-3 DECISIONS #1)';
+  return {
+    [`"Wireframes, then a visual design you approve." color: board ${muted} vs build ${soft}`]: why,
+    [`"Build" color: board ${text} vs build ${muted}`]: why,
+    ['"Plan" font-weight: board 600 vs build 500']: why,
+    ['"Build" font-weight: board 600 vs build 500']: why,
+  };
+}
+
+/**
+ * Style-parity mismatches the owner approved, by exact text. Reported as annotations; any other
+ * mismatch in the section still fails.
  */
 const APPROVED_STYLES: Record<string, Record<string, string>> = {
+  'Home.dark.how-i-work': hiwStates('dark'),
   'Home.light.how-i-work': {
+    ...hiwStates('light'),
+    // docs/week-2/DECISIONS.md #14, PR #2.
     '"02" color: board rgb(245, 181, 68) vs build rgb(154, 91, 0)':
       'active step number uses --acc: board amber on the light background is 1.7:1 (WCAG AA)',
   },
@@ -226,10 +249,16 @@ const HOW_I_WORK: SectionSpec = {
     'HOW I WORK',
     'Five steps. No surprises.',
     'STEP 2 OF 5 · LIGHTS UP AS YOU SCROLL',
+    // passed · active · upcoming (one row per state)
     '01',
+    'Plan',
+    'Goals, audience and how the site will earn.',
     '02',
     'Design',
     'Wireframes, then a visual design you approve.',
+    '03',
+    'Build',
+    'Clean Angular code, fast by default.',
   ],
 };
 
@@ -257,6 +286,240 @@ const KIND_MOBILE: SectionSpec = {
     '[Client name] · [Role, Company]',
   ],
 };
+
+const WORK_DESKTOP: SectionSpec = {
+  name: 'work',
+  ref: '#work',
+  site: '#work',
+  texts: [
+    '02 — SELECTED WORK',
+    'Projects I’ve shipped',
+    'All',
+    'Websites',
+    'E-commerce',
+    'Grid',
+    'List',
+    'FEATURED · WEB APP · [YEAR]',
+    // The build's h3 holds the card's (stretched) link.
+    ['[Project name]', '@.feat__title'],
+    '[One line: the problem you solved and the result for the client.]',
+    'LIGHTHOUSE [100]',
+    'LCP [0.9s]',
+    '[+X%] LEADS',
+    'Angular · SCSS · Node.js',
+    'Read case study →',
+    '01',
+    '[Project 2]',
+    'LH [100]',
+    '[Project 6]',
+    'LH [99]',
+    'View all projects →',
+  ],
+};
+
+const WORK_MOBILE: SectionSpec = {
+  name: 'selected-work',
+  ref: 'section:has(button)',
+  site: '#work',
+  texts: [
+    '02 — SELECTED WORK',
+    'Projects I’ve shipped',
+    'All',
+    'Websites',
+    'FEATURED · WEB APP · [YEAR]',
+    '[Project name]',
+    '[One-line result]',
+    '[Project 2]',
+    // HomeMobile labels card 3 a landing page; desktop/plan make [Project 3] a web app (CLAUDE.md §7).
+    ['LANDING PAGE · [YEAR]', 'WEB APP · [YEAR]'],
+    'Load more projects',
+  ],
+};
+
+/**
+ * Board values the placeholder projects do not carry (rule 6: no invented metrics; CLAUDE.md §7).
+ * The test renders them as fixture content with the build's own markup and classes, so position and
+ * style parity still run on them; the peek pills (no peeks yet) are masked.
+ */
+const WORK_BOARD_METRICS = {
+  badges: [
+    ['LIGHTHOUSE [100]', true],
+    ['LCP [0.9s]', false],
+    ['[+X%] LEADS', false],
+  ],
+  lighthouse: ['LH [100]', 'LH [98]', 'LH [100]', 'LH [96]', 'LH [99]'],
+} as const;
+
+async function workBoardContent(page: Page): Promise<void> {
+  await page.evaluate((m) => {
+    const pitch = document.querySelector('#work .feat__pitch');
+    if (!pitch) throw new Error('no featured card');
+    const scoped = (tag: string, cls: string, text = '') => {
+      const el = document.createElement(tag);
+      for (const a of pitch.getAttributeNames())
+        if (a.startsWith('_ngcontent')) el.setAttribute(a, '');
+      el.className = cls;
+      el.textContent = text;
+      return el;
+    };
+    const wrap = scoped('div', 'feat__badges');
+    for (const [text, acc] of m.badges)
+      wrap.append(scoped('span', acc ? 'badge badge--acc' : 'badge', text));
+    pitch.after(wrap);
+    document.querySelectorAll('#work .row__lh').forEach((el, i) => (el.textContent = m.lighthouse[i] ?? ''));
+  }, WORK_BOARD_METRICS);
+}
+
+/** Board regions with no build counterpart yet (peek pills, the "FOLLOWS CURSOR" annotation): blanked in both images. */
+const WORK_MASKS: Record<string, string[]> = {
+  work: ['SNEAK PEEK · 0:08', '▶ PLAYING · 0:08 FOLLOWS CURSOR'],
+  'selected-work': ['▶ PLAYS IN VIEW'],
+};
+
+async function textBoxes(page: Page, section: string, text: string): Promise<Rect[]> {
+  return page.evaluate(
+    ({ section, text }) => {
+      const s = document.querySelector(section);
+      if (!s) return [];
+      const sb = s.getBoundingClientRect();
+      const norm = (t: string) => t.replace(/\s+/g, ' ').trim();
+      const hits = [...s.querySelectorAll('*')].filter((e): e is HTMLElement => e instanceof HTMLElement && norm(e.innerText) === text);
+      return hits
+        .filter((h) => !hits.some((o) => o !== h && h.contains(o)))
+        .map((e) => {
+          const r = e.getBoundingClientRect();
+          return { x: r.left - sb.left - 2, y: r.top - sb.top - 2, width: r.width + 4, height: r.height + 4 };
+        });
+    },
+    { section, text },
+  );
+}
+
+// WEEK-3-PLAN Task 4: ProjectPage at 1440 vs the placeholder project page. The board's header is
+// replaced by the global header (CLAUDE.md §7), so it is not compared.
+const sec = (n: number) => `body > div > section:nth-of-type(${n})`;
+const PROJECT_PAGE: (SectionSpec & { crop: string })[] = [
+  {
+    name: 'hero',
+    ref: sec(1),
+    site: '#pp-intro',
+    crop: '#pp-intro',
+    texts: [
+      '← ALL WORK',
+      'WEB APP · [YEAR] · [CLIENT]',
+      '[Project name]',
+      '[One sentence: what it is, who it’s for, and the result it delivered.]',
+      'ROLE',
+      '[Full-stack dev]',
+      'TIMELINE',
+      '[X weeks]',
+      'TYPE',
+      ['[Web app]', 'Web app'],
+      'STACK',
+      ['[Angular · Node]', 'Angular · SCSS · Node.js'],
+      'Visit live site ↗',
+      'Code ↗',
+      'LIGHTHOUSE [100]',
+      'LCP [0.9s]',
+      'A11Y [100]',
+    ],
+  },
+  {
+    name: 'project-url-com-walkthrough-0-45-cc',
+    ref: sec(2),
+    site: '#pp-walkthrough',
+    crop: '#pp-walkthrough',
+    texts: [['[project-url.com]', 'example.com'], 'WALKTHROUGH · 0:45 · CC'],
+  },
+  {
+    name: 'x-conversions-leads-0-9s-largest-paint-o',
+    ref: sec(3),
+    site: '#pp-results',
+    crop: '#pp-results',
+    texts: ['[+X%]', '[Conversions / leads]', '[0.9s]', '[Largest paint on mobile]', '[100]'],
+  },
+  {
+    name: 'the-problem',
+    ref: sec(4),
+    site: '#pp-story',
+    crop: '#pp-story',
+    texts: [
+      '01 — THE PROBLEM',
+      '[What was broken or missing]',
+      '[2–3 sentences in your own words.]',
+      '03 — MY ROLE',
+      'DESKTOP SCREENSHOT · CLICK TO ENLARGE',
+      'MOBILE VIEW',
+      'DETAIL',
+      'Key features',
+      '✦ [Feature 1]',
+      'Tech stack',
+      'Angular 22',
+      'Cloudflare',
+    ],
+  },
+  {
+    name: 'previous-project-next-project',
+    ref: sec(5),
+    site: '#pp-nav',
+    crop: '#pp-nav',
+    texts: ['← PREVIOUS', ['[Project]', '[Project 6]'], 'NEXT →'],
+  },
+  {
+    name: 'need-somethinglike-this',
+    ref: sec(6),
+    site: '.cta',
+    crop: '.cta',
+    texts: ['Need something like this?', 'Start a project →'],
+  },
+  {
+    name: 'footer',
+    ref: 'footer',
+    site: '.ftr__slim',
+    crop: '.ftr__slim',
+    texts: ['© 2026 [Your Name]'],
+  },
+];
+
+/**
+ * Board values a placeholder project does not carry (rule 6): proof badges, results, and the
+ * walkthrough's play button and pill (no walkthrough yet). Rendered as fixture content with the
+ * components' own markup and scoped classes, so pixel and style parity run on them.
+ */
+async function projectBoardContent(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const add = (anchor: Element | null, where: InsertPosition, html: string) => {
+      if (!anchor) throw new Error(`no anchor for ${html.slice(0, 40)}`);
+      const scope = anchor.getAttributeNames().find((a) => a.startsWith('_ngcontent'));
+      const tpl = document.createElement('template');
+      tpl.innerHTML = html.trim();
+      const el = tpl.content.firstElementChild as Element;
+      for (const n of [el, ...el.querySelectorAll('*')]) if (scope) n.setAttribute(scope, '');
+      anchor.insertAdjacentElement(where, el);
+    };
+    const badge = (t: string, acc = false) =>
+      `<span class="pp__badge glass${acc ? ' pp__badge--acc' : ''}">${t}</span>`;
+    add(
+      document.querySelector('.pp__ctas'),
+      'afterend',
+      `<div class="pp__badges">${badge('LIGHTHOUSE [100]', true)}${badge('LCP [0.9s]')}${badge('CLS [0.01]')}${badge('A11Y [100]')}</div>`,
+    );
+    const result = (v: string, l: string) =>
+      `<div class="pp__result"><span class="pp__num">${v}</span><span class="pp__num-label">${l}</span></div>`;
+    add(
+      document.getElementById('pp-walkthrough'),
+      'afterend',
+      `<section id="pp-results" class="pp__results"><div class="pp__results-inner">${result('[+X%]', '[Conversions / leads]')}${result('[0.9s]', '[Largest paint on mobile]')}${result('[100]', '[Lighthouse performance]')}</div></section>`,
+    );
+    const screen = document.querySelector('.wt__screen');
+    add(
+      screen,
+      'beforeend',
+      '<button type="button" class="wt__play"><svg width="30" height="30" viewBox="0 0 10 10"><path d="M3 1.5l6 3.5-6 3.5z"></path></svg></button>',
+    );
+    add(screen, 'afterend', '<span class="wt__pill glass">WALKTHROUGH · 0:45 · CC</span>');
+  });
+}
 
 /** Put the build in the board's frozen state: Work active in the nav (scroll-spy), at the top of the page. */
 async function boardState(page: Page, desktop: boolean, base = ''): Promise<void> {
@@ -337,6 +600,15 @@ async function compareSections(
       if (rb) blank(refPng, rb);
       if (sb) blank(sitePng, sb);
       info.annotations.push({ type: 'masked', description: `${board} ${s.name}: ${mask.why}` });
+    }
+    for (const text of WORK_MASKS[s.name] ?? []) {
+      const boxes = await textBoxes(ref, s.ref, text);
+      expect(boxes.length, `mask "${text}" in ${board}.${s.name}`).toBeGreaterThan(0);
+      for (const b of boxes) {
+        blank(refPng, b);
+        blank(sitePng, b);
+      }
+      info.annotations.push({ type: 'masked', description: `${board} ${s.name}: "${text}" (no peeks yet)` });
     }
     const { ratio, diff, sideBySide } = diffPngs(refPng, sitePng);
     writeFileSync(join(OUT, `${board}.${s.name}.diff.png`), PNG.sync.write(diff));
@@ -453,6 +725,75 @@ for (const theme of THEMES) {
       const failures = await compareSections(page, ref, board, site, [HOW_I_WORK], info);
       await close();
       await ctx.close();
+      expect(failures).toEqual([]);
+    });
+
+    test('Selected work matches the board (List view, row 1 hovered, preview shown)', async ({ page, browser }, info) => {
+      const desktop = info.project.name === 'design-1440';
+      const board = `${desktop ? 'Home' : 'HomeMobile'}.${theme}`;
+      let site: Record<string, PNG>;
+      let cleanup = async () => undefined as void;
+      if (desktop) {
+        // Tall viewport: the whole section fits, so a real hover holds while it is captured.
+        const ctx = await browser.newContext({ viewport: { width: 1440, height: 1700 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+        await ctx.addInitScript((t) => localStorage.setItem('theme', t), theme);
+        const p = await ctx.newPage();
+        await freeze(p);
+        await p.goto('/');
+        await p.evaluate(() => document.fonts.ready);
+        await workBoardContent(p);
+        await p.addStyleTag({ content: 'header.hdr { visibility: hidden !important; }' });
+        await p.evaluate(() => {
+          const w = document.getElementById('work');
+          if (w) window.scrollTo(0, w.getBoundingClientRect().top + scrollY);
+        });
+        const list = await p.locator('#work .work__list').boundingBox();
+        if (!list) throw new Error('no list');
+        // Board: preview top-left at (44 %, 40 px) of the list; the build puts it at the cursor + (24, −24).
+        const at = { x: list.x + list.width * 0.44 - 24, y: list.y + 64 };
+        await expect(async () => {
+          await p.mouse.move(at.x - 20, at.y);
+          await p.mouse.move(at.x, at.y);
+          await expect(p.locator('pf-work-preview')).toHaveCSS('opacity', '1', { timeout: 500 });
+        }).toPass({ timeout: 10_000 });
+        await p.waitForTimeout(400);
+        const box = await p.locator('#work').boundingBox();
+        if (!box) throw new Error('no work section');
+        site = { work: PNG.sync.read(await p.screenshot({ clip: box, animations: 'disabled', caret: 'hide' })) };
+        page = p;
+        cleanup = () => ctx.close();
+      } else {
+        await boardState(page, false);
+        const crops = await crop(page);
+        site = { 'selected-work': crops['work'] as PNG };
+      }
+      const { ref, close } = await openBoard(browser, page, board);
+      const failures = await compareSections(page, ref, board, site, [desktop ? WORK_DESKTOP : WORK_MOBILE], info);
+      await close();
+      await cleanup();
+      expect(failures).toEqual([]);
+    });
+
+    test('project page matches ProjectPage (placeholder project, 1440)', async ({ page, browser }, info) => {
+      test.skip(info.project.name !== 'design-1440', 'desktop board only');
+      await freeze(page);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto('/work/project-name');
+      await page.evaluate(() => document.fonts.ready);
+      await projectBoardContent(page);
+      const png = PNG.sync.read(await page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide' }));
+      const site: Record<string, PNG> = {};
+      for (const s of PROJECT_PAGE) {
+        const r = await page.evaluate((sel) => {
+          const b = document.querySelector(sel)?.getBoundingClientRect();
+          return b ? { x: b.left + scrollX, y: b.top + scrollY, width: b.width, height: b.height } : null;
+        }, s.crop);
+        if (r) site[s.name] = cropPng(png, r);
+      }
+      const board = `ProjectPage.${theme}`;
+      const { ref, close } = await openBoard(browser, page, board);
+      const failures = await compareSections(page, ref, board, site, PROJECT_PAGE, info);
+      await close();
       expect(failures).toEqual([]);
     });
 

@@ -19,6 +19,9 @@ const types = {
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
   '.avif': 'image/avif',
+  '.webm': 'video/webm',
+  '.mp4': 'video/mp4',
+  '.vtt': 'text/vtt',
 };
 
 async function file(p) {
@@ -42,10 +45,26 @@ createServer(async (req, res) => {
   const gz =
     /gzip/.test(String(req.headers['accept-encoding'] ?? '')) &&
     /\.(html|js|css|json|xml|txt|svg)$/.test(ext);
+  const cache = ext === '.html' ? 'no-cache' : 'public, max-age=31536000, immutable';
+  // Video: byte ranges like Pages (WebKit will not play an MP4 without 206 responses).
+  const range = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range ?? ''));
+  if (found && /\.(webm|mp4)$/.test(ext)) {
+    const size = body.length;
+    const start = range?.[1] ? Number(range[1]) : range?.[2] ? size - Number(range[2]) : 0;
+    const end = range?.[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+    res.writeHead(range ? 206 : 200, {
+      'content-type': types[ext],
+      'accept-ranges': 'bytes',
+      'content-length': end - start + 1,
+      ...(range ? { 'content-range': `bytes ${start}-${end}/${size}` } : {}),
+      'cache-control': cache,
+    });
+    return res.end(body.subarray(start, end + 1));
+  }
   res.writeHead(status, {
     ...(gz ? { 'content-encoding': 'gzip', vary: 'accept-encoding' } : {}),
     'content-type': types[ext] ?? 'application/octet-stream',
-    'cache-control': ext === '.html' ? 'no-cache' : 'public, max-age=31536000, immutable',
+    'cache-control': cache,
   });
   res.end(gz ? gzipSync(body) : body);
 }).listen(port, () => console.log(`serving ${root} on http://localhost:${port}`));

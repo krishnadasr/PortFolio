@@ -88,7 +88,13 @@ export default defineConfig({
     {
       name: 'firefox-1440',
       testIgnore: /design\//,
-      use: { browserName: 'firefox', viewport: { width: 1440, height: 900 } },
+      use: {
+        browserName: 'firefox',
+        viewport: { width: 1440, height: 900 },
+        // Hundreds of localhost visits without user activation make Firefox log "classified as a
+        // bounce tracker" (a harness artefact, not the site): off for tests (DECISIONS week-3 #4).
+        launchOptions: { firefoxUserPrefs: { 'privacy.bounceTrackingProtection.mode': 0 } },
+      },
     },
     {
       name: 'webkit-1440',

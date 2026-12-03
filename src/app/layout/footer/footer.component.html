@@ -1,35 +1,53 @@
-<footer class="ftr">
-  <div class="ftr__inner">
-    <p class="ftr__now glass">
-      <span><span class="ftr__acc">NOW</span> · Building {{ profile.now.building }}</span>
-      <span
-        ><span class="ftr__sep" aria-hidden="true"> · </span>Learning
-        {{ profile.now.learning }}</span
-      >
-      <span class="ftr__reading">Reading {{ profile.now.reading }}</span>
-    </p>
-    <div class="ftr__name" aria-hidden="true" [attr.data-text]="site.name"></div>
-    <div class="ftr__bottom">
-      <p class="ftr__copy">
-        © {{ year }} {{ site.name
-        }}<span class="ftr__wide">
-          · {{ profile.footer.builtWith }} · Press <kbd class="ftr__kbd">⌘K</kbd>
-          {{ profile.footer.commandHint }}</span
-        ><span class="ftr__narrow">
-          · <a class="ftr__link" href="/privacy">Privacy</a> ·
-          <a class="ftr__link" href="#main" (click)="backToTop($event)">{{
-            profile.footer.backToTop
-          }}</a></span
-        >
-      </p>
-      <nav class="ftr__links" aria-label="Footer">
-        <a class="ftr__link" href="/privacy">Privacy</a>
-        <a class="ftr__link" [href]="site.githubUrl" rel="me noopener">GitHub</a>
-        <a class="ftr__link" [href]="site.linkedinUrl" rel="me noopener">LinkedIn</a>
-        <a class="ftr__link" href="#main" (click)="backToTop($event)">{{
+@if (slim()) {
+  <footer class="ftr ftr--slim">
+    <div class="ftr__slim">
+      <span>© {{ year }} {{ site.name }}</span>
+      <nav class="ftr__slim-links" aria-label="Footer">
+        <a class="ftr__link" href="/privacy">Privacy</a><span aria-hidden="true"> · </span
+        ><a class="ftr__link" [href]="site.githubUrl" rel="me noopener">GitHub</a
+        ><span aria-hidden="true"> · </span
+        ><a class="ftr__link" [href]="site.linkedinUrl" rel="me noopener">LinkedIn</a
+        ><span aria-hidden="true"> · </span
+        ><a class="ftr__link" href="#main" (click)="backToTop($event)">{{
           profile.footer.backToTop
         }}</a>
       </nav>
     </div>
-  </div>
-</footer>
+  </footer>
+} @else {
+  <footer class="ftr">
+    <div class="ftr__inner">
+      <p class="ftr__now glass">
+        <span><span class="ftr__acc">NOW</span> · Building {{ profile.now.building }}</span>
+        <span
+          ><span class="ftr__sep" aria-hidden="true"> · </span>Learning
+          {{ profile.now.learning }}</span
+        >
+        <span class="ftr__reading">Reading {{ profile.now.reading }}</span>
+      </p>
+      <div class="ftr__name" aria-hidden="true" [attr.data-text]="site.name"></div>
+      <div class="ftr__bottom">
+        <p class="ftr__copy">
+          © {{ year }} {{ site.name
+          }}<span class="ftr__wide">
+            · {{ profile.footer.builtWith }} · Press <kbd class="ftr__kbd">⌘K</kbd>
+            {{ profile.footer.commandHint }}</span
+          ><span class="ftr__narrow">
+            · <a class="ftr__link" href="/privacy">Privacy</a> ·
+            <a class="ftr__link" href="#main" (click)="backToTop($event)">{{
+              profile.footer.backToTop
+            }}</a></span
+          >
+        </p>
+        <nav class="ftr__links" aria-label="Footer">
+          <a class="ftr__link" href="/privacy">Privacy</a>
+          <a class="ftr__link" [href]="site.githubUrl" rel="me noopener">GitHub</a>
+          <a class="ftr__link" [href]="site.linkedinUrl" rel="me noopener">LinkedIn</a>
+          <a class="ftr__link" href="#main" (click)="backToTop($event)">{{
+            profile.footer.backToTop
+          }}</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+}

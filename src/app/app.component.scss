@@ -40,6 +40,11 @@ main {
   pointer-events: none;
 }
 
+// The ProjectPage board has no glow.
+:host:has(.pp__intro) .glow {
+  display: none;
+}
+
 .glow__orb {
   position: absolute;
   top: -160px;
@@ -55,4 +60,8 @@ main {
     width: 720px;
     height: 720px;
   }
+}
+
+.footer-pending {
+  min-height: 400px;
 }

@@ -216,6 +216,13 @@ The boards are the final word on per-section sizes (for example About h2 = 52 px
   - Hero rise: board keyframes use 0.9 s; the approved motion spec says 800 ms / 80 ms stagger → use 800 ms.
   - Theme default: style guide says "Dark = default"; FR-4 says follow the system. Use FR-4, falling back to dark.
   - Header "Search ⌘K" links to the command-menu board → it opens the ⌘K menu.
+  - How I work step states (owner, 2026-12-02, week-2 #13): keep the AA-safe dim opacities and light the steps by colour and weight — upcoming: number/name/text `--muted`; active: number `--acc`, name `--text` 600, text `--soft`; passed: number `--muted`, name `--text`, text `--muted`. Discrete colour switches on the scroll timeline are an approved exception to rule 4. Design tests check these per-state styles, not the board's opacities.
+  - Project page shell: the **global header** (search + theme toggle; FR-4, FR-39) instead of the board's simplified header, and the board's **slim footer** ("© 2026 [Your Name]" · Privacy · GitHub · LinkedIn) plus "Back to top ↑" (FR-21). The header difference is masked in design tests.
+  - `/work` has no board: composed from approved parts only — global header, the Work section header row (label + **h1** at the h2's size), filters and Grid/List toggle, all projects (featured first), the project page's "Need something like this?" CTA band, global footer. Mobile: cards, no Load more.
+  - Desktop **Grid view** is not drawn: built from the HomeMobile card (media frame, "▶ SNEAK PEEK" pill, TYPE · YEAR, name + ↗, one-line result) in 3 columns (2 at 768–1279).
+  - Home List preview: the board's "FOLLOWS CURSOR" caption is a design annotation, not UI; not rendered.
+  - HomeMobile labels the third card "[Project 3] · LANDING PAGE"; the desktop board and the plan make [Project 3] a web app. Desktop/plan win.
+  - Placeholder projects carry no metrics (rule 6), so the board's bracketed proof badges, `LH [nn]` values and results numbers are not rendered; design tests mask those regions and check their styles on fixture content.
 - **Avatar:** code-drawn SVG (owner decision, 2026-12-01) built from the board SVG, **not Rive**. Keep it in `src/app/avatar/` behind one component API (`state`, `theme`, `lookAt`) so a Rive file can replace it later. Week 1: static + CSS blink/wave/float exactly as the board. Week 4: eyes follow cursor, smile on Hire-me hover, looks toward the active section, wave on first load, sunglasses in light mode. Static SVG under reduced motion. It never blocks LCP.
 
 ## 8. Content model

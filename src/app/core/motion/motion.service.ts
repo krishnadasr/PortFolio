@@ -164,6 +164,17 @@ export class MotionService {
     return fn;
   }
 
+  /** Run `fn` every frame on the GSAP ticker (same clock as Lenis); false before GSAP is ready. */
+  onTick(fn: () => void): boolean {
+    if (!this.gsap) return false;
+    this.gsap.ticker.add(fn);
+    return true;
+  }
+
+  offTick(fn: () => void): void {
+    this.gsap?.ticker.remove(fn);
+  }
+
   /** Scroll to a y position or an element (lands just below the header pill). */
   scrollTo(target: number | HTMLElement): void {
     const win = this.doc.defaultView;

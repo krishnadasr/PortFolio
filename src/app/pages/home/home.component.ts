@@ -9,9 +9,10 @@ import { HowIWorkComponent } from '../../sections/how-i-work/how-i-work.componen
 import { RecruitersComponent } from '../../sections/recruiters/recruiters.component';
 import { ServicesComponent } from '../../sections/services/services.component';
 import { KindWordsComponent } from '../../sections/kind-words/kind-words.component';
+import { WorkComponent } from '../../sections/work/work.component';
 
 /** Section ids that later weeks fill in; empty anchors keep nav, scroll-spy and CTAs working now. */
-export const PENDING_SECTIONS = { work: 'work', notes: 'notes', contact: 'contact' } as const;
+export const PENDING_SECTIONS = { notes: 'notes', contact: 'contact' } as const;
 
 @Component({
   selector: 'pf-home',
@@ -23,19 +24,50 @@ export const PENDING_SECTIONS = { work: 'work', notes: 'notes', contact: 'contac
     RecruitersComponent,
     ServicesComponent,
     KindWordsComponent,
+    WorkComponent,
   ],
-  // Section order = the Home board. Not @defer'd: the prerendered HTML must hold every section's
-  // content (SEO, JS off) and the reveal directive needs them hydrated (DECISIONS week-2).
+  // Section order = the Home board. Below the fold each section is @defer'd with incremental hydration
+  // (on by default in Angular 22). Hydrate-triggered blocks are still server-rendered into the
+  // prerendered HTML (SEO, JS off: DECISIONS week-2 #8 holds); only their hydration waits. Sections
+  // with click handlers hydrate on idle and are listed in `eager` below: a click that lands while
+  // a block is hydrating can be dropped, and viewport hydration starts exactly when a visitor gets
+  // there (DECISIONS week-3 #3). Passive sections hydrate on viewport. A placeholder only shows on a
+  // client-side render, which this site never does (plain hrefs).
   template: `
     <pf-hero />
+    <!-- Not deferred: its off-screen pause must be wired from the first frame (cheap). -->
     <pf-marquee />
-    <pf-about />
-    <pf-how-i-work />
-    <div class="pending" [id]="pending.work" tabindex="-1"></div>
-    <pf-recruiters class="only-d" />
-    <pf-services />
+    @defer (on idle; hydrate on idle) {
+      <pf-about />
+    } @placeholder {
+      <div class="pending"></div>
+    }
+    @defer (on viewport; hydrate on viewport) {
+      <pf-how-i-work />
+    } @placeholder {
+      <div class="pending"></div>
+    }
+    @defer (on idle; hydrate on idle) {
+      <pf-work />
+    } @placeholder {
+      <div class="pending"></div>
+    }
+    @defer (on idle; hydrate on idle) {
+      <pf-recruiters class="only-d" />
+    } @placeholder {
+      <div class="pending only-d"></div>
+    }
+    @defer (on idle; hydrate on idle) {
+      <pf-services />
+    } @placeholder {
+      <div class="pending"></div>
+    }
     @if (hasTestimonials) {
-      <pf-kind-words />
+      @defer (on viewport; hydrate on viewport) {
+        <pf-kind-words />
+      } @placeholder {
+        <div class="pending"></div>
+      }
     }
     <div class="pending" [id]="pending.notes" tabindex="-1"></div>
     <div class="pending" [id]="pending.contact" tabindex="-1"></div>
@@ -48,6 +80,12 @@ export const PENDING_SECTIONS = { work: 'work', notes: 'notes', contact: 'contac
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
+  /**
+   * Referenced eagerly so these @defer blocks get no lazy chunk. Angular can drop a click that lands
+   * while a block is still hydrating (worst while its chunk downloads); with the code already loaded
+   * and hydration on idle, it is done long before a visitor scrolls there (DECISIONS week-3 #3).
+   */
+  static readonly eager = [AboutComponent, WorkComponent, RecruitersComponent, ServicesComponent];
   protected readonly pending = PENDING_SECTIONS;
   /** Kind words is absent from the DOM until a real testimonial exists (rule 6, FR-48). */
   protected readonly hasTestimonials = PROFILE.testimonials.length > 0;
