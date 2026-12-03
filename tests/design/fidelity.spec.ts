@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Browser, Page, TestInfo } from '@playwright/test';
 import { PNG } from 'pngjs';
+import { PROFILE } from '../../src/content/profile';
 import { useLocalFonts } from '../../design/tools/shoot-references';
 import { type Match, diffPngs, sampleStyles, styleMismatches } from '../helpers/compare';
 import { FIXTURES_URL, THEMES, expect, freeze, revealAll, test } from '../helpers/fixtures';
@@ -317,6 +318,52 @@ const NOTES_MOBILE: SectionSpec = {
     // HomeMobile draws notes 1 and 3; the build shows the 2 newest (week-4 DECISIONS #7).
     ['[DATE] · 4 MIN', '14 NOV 2026 · 7 MIN'],
     ['[5 SEO basics every small business site needs]', '[Angular SSG: a fast portfolio step by step]'],
+  ],
+};
+
+// Board state: idle form, "A website" chosen, clock frozen at 11:28 PM (CLAUDE.md §7).
+const CONTACT_DESKTOP: SectionSpec = {
+  name: 'contact',
+  ref: '#contact',
+  site: '#contact',
+  texts: [
+    '06 — CONTACT',
+    'Let’s build something that earns.',
+    '11:28 PM',
+    'Book a 15-min call',
+    'Copy email',
+    'LinkedIn',
+    'GitHub',
+    'WhatsApp',
+    'Prefer writing? Send a message.',
+    'Name',
+    'Email',
+    'A website',
+    'A web app',
+    'A landing page',
+    'A full-time hire',
+    'Message',
+    'Send message →',
+  ],
+};
+
+const CONTACT_MOBILE: SectionSpec = {
+  name: 'contact',
+  ref: 'section:has(form)',
+  site: '#contact',
+  texts: [
+    '06 — CONTACT',
+    'Let’s build something that earns.',
+    '11:28 PM',
+    'Book a 15-min call',
+    'Name',
+    'Email',
+    'Message',
+    'Send message →',
+    'Email · copy',
+    'LinkedIn',
+    'GitHub',
+    'WhatsApp',
   ],
 };
 
@@ -673,7 +720,8 @@ for (const theme of THEMES) {
     test('header, hero and footer match the board', async ({ page, browser }, info) => {
       const desktop = info.project.name === 'design-1440';
       const board = `${desktop ? 'Home' : 'HomeMobile'}.${theme}`;
-      await boardState(page, desktop);
+      // The board's nav lists Notes, which production hides until a note is published (rule 6).
+      await boardState(page, desktop, FIXTURES_URL);
       const site = await crop(page);
       const { ref, close } = await openBoard(browser, page, board);
       const failures = await compareSections(page, ref, board, site, desktop ? DESKTOP : MOBILE, info);
@@ -774,21 +822,32 @@ for (const theme of THEMES) {
         await freeze(p);
         await p.goto('/');
         await p.evaluate(() => document.fonts.ready);
-        await workBoardContent(p);
         await p.addStyleTag({ content: 'header.hdr { visibility: hidden !important; }' });
-        await p.evaluate(() => {
-          const w = document.getElementById('work');
-          if (w) window.scrollTo(0, w.getBoundingClientRect().top + scrollY);
-        });
-        const list = await p.locator('#work .work__list').boundingBox();
-        if (!list) throw new Error('no list');
-        // Board: preview top-left at (44 %, 40 px) of the list; the build puts it at the cursor + (24, −24).
-        const at = { x: list.x + list.width * 0.44 - 24, y: list.y + 64 };
-        await expect(async () => {
-          await p.mouse.move(at.x - 20, at.y);
-          await p.mouse.move(at.x, at.y);
-          await expect(p.locator('pf-work-preview')).toHaveCSS('opacity', '1', { timeout: 500 });
-        }).toPass({ timeout: 10_000 });
+        const toWork = () =>
+          p.evaluate(() => {
+            const w = document.getElementById('work');
+            if (w) window.scrollTo(0, w.getBoundingClientRect().top + scrollY);
+          });
+        // Work hydrates on viewport, and the board's metrics must go in after that (changing the
+        // DOM first would break its hydration). A hover before hydration is not replayed, so each
+        // retry leaves the list and enters row 1 again (a fresh pointerenter).
+        const hoverRow1 = async () => {
+          const list = await p.locator('#work .work__list').boundingBox();
+          if (!list) throw new Error('no list');
+          // Board: preview top-left at (44 %, 40 px) of the list; the build puts it at the cursor + (24, −24).
+          const at = { x: list.x + list.width * 0.44 - 24, y: list.y + 64 };
+          await expect(async () => {
+            await p.mouse.move(at.x, list.y - 40);
+            await p.mouse.move(at.x, at.y);
+            await expect(p.locator('pf-work-preview')).toHaveCSS('opacity', '1', { timeout: 500 });
+          }).toPass({ timeout: 10_000 });
+        };
+        await toWork();
+        await hoverRow1(); // hydrated
+        await p.mouse.move(5, 5);
+        await workBoardContent(p);
+        await toWork();
+        await hoverRow1();
         await p.waitForTimeout(400);
         const box = await p.locator('#work').boundingBox();
         if (!box) throw new Error('no work section');
@@ -841,6 +900,24 @@ for (const theme of THEMES) {
       expect(failures).toEqual([]);
     });
 
+    test('Contact matches the board (idle form, "A website", 11:28 PM)', async ({ page, browser }, info) => {
+      const desktop = info.project.name === 'design-1440';
+      const board = `${desktop ? 'Home' : 'HomeMobile'}.${theme}`;
+      await boardState(page, desktop);
+      await page.locator('#contact').scrollIntoViewIfNeeded();
+      await expect(page.locator('.ct__clock')).toHaveText('11:28 PM');
+      if (desktop) await page.locator('.ct__chip:has(input[value="website"])').click();
+      else await page.locator('#ct-type').selectOption('website');
+      // No focus ring in the capture (the board draws the idle state).
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await page.evaluate(() => window.scrollTo(0, 0));
+      const site = await crop(page);
+      const { ref, close } = await openBoard(browser, page, board);
+      const failures = await compareSections(page, ref, board, site, [desktop ? CONTACT_DESKTOP : CONTACT_MOBILE], info);
+      await close();
+      expect(failures).toEqual([]);
+    });
+
     test('Notes matches the board (fixture notes)', async ({ page, browser }, info) => {
       const desktop = info.project.name === 'design-1440';
       const board = `${desktop ? 'Home' : 'HomeMobile'}.${theme}`;
@@ -853,3 +930,49 @@ for (const theme of THEMES) {
     });
   });
 }
+
+// CommandMenu board (dark, 1440): the panel only. The board's backdrop is a mock page, so the
+// build's backdrop is not compared. Empty query (WEEK-4-PLAN Task 3); the input box is masked
+// (board: "co" typed over the unfiltered list), and so is row 6, which is "GitHub" on the board
+// and the next GO TO entry in the build (the board's list is cut at six rows).
+test('⌘K menu matches the CommandMenu board (empty query, input masked)', async ({ page, browser }, info) => {
+  test.skip(info.project.name !== 'design-1440', 'the board is drawn at 1440 only');
+  await freeze(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator('.hdr__search').click();
+  await expect(page.locator('pf-command-menu dialog')).toBeVisible();
+  const { ref, close } = await openBoard(browser, page, 'CommandMenu');
+  const [refSel, siteSel] = ['[role="dialog"]', '.cm__panel'];
+  const shoot = async (p: Page, sel: string) => {
+    const box = await p.locator(sel).boundingBox();
+    expect(box, sel).toBeTruthy();
+    return { png: PNG.sync.read(await p.screenshot({ clip: box ?? undefined, animations: 'disabled', caret: 'hide' })), box };
+  };
+  const [r, s] = [await shoot(ref, refSel), await shoot(page, siteSel)];
+  expect(Math.round(s.box?.height ?? 0), 'panel height').toBe(Math.round(r.box?.height ?? 0));
+  const masks: [string, string][] = [
+    [`${refSel} input`, `${siteSel} input`],
+    [`${refSel} > div:nth-child(2) > div:nth-child(8)`, `${siteSel} [role="group"]:nth-child(2) [role="option"]:nth-child(4)`],
+  ];
+  for (const [rm, sm] of masks) {
+    const [rb, sb] = [await boxIn(ref, refSel, rm), await boxIn(page, siteSel, sm)];
+    expect(rb && sb, `mask ${rm} / ${sm}`).toBeTruthy();
+    if (rb) blank(r.png, rb);
+    if (sb) blank(s.png, sb);
+  }
+  mkdirSync(OUT, { recursive: true });
+  const { ratio, diff, sideBySide } = diffPngs(r.png, s.png);
+  writeFileSync(join(OUT, 'CommandMenu.diff.png'), PNG.sync.write(diff));
+  writeFileSync(join(OUT, 'CommandMenu.compare.png'), PNG.sync.write(sideBySide));
+  info.annotations.push({ type: ratio > WARN ? 'warn' : 'diff', description: `CommandMenu: ${(ratio * 100).toFixed(2)} %` });
+  const texts: (string | [string, string])[] = ['ESC', 'ACTIONS', 'GO TO', '☏', '◐', 'T', 'G C', 'G W', '↵', '◐ Switch to light theme', '→ Contact', '↑↓ MOVE · ↵ OPEN',
+    // The size claim is the real chunk size (WEEK-4-PLAN: above 3.5 KB the label shows it; DECISIONS #36).
+    ['LOADS ONLY WHEN OPENED · ~3 KB', `LOADS ONLY WHEN OPENED · ~${PROFILE.commandMenu.sizeKb} KB`]];
+  const pick = (i: 0 | 1) => texts.map((t) => (Array.isArray(t) ? t[i] : t));
+  const failures = styleMismatches(await sampleStyles(ref, refSel, pick(0)), await sampleStyles(page, siteSel, pick(1)));
+  await close();
+  if (ratio > FAIL) failures.push(`pixel diff ${(ratio * 100).toFixed(2)} % > 3 %`);
+  expect(failures).toEqual([]);
+});

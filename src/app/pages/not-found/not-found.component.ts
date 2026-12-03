@@ -1,21 +1,29 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { PROFILE } from '@content/profile';
 import { SITE } from '@content/site.config';
 import { SeoService } from '@core/seo.service';
+import { AvatarComponent } from '../../avatar/avatar.component';
 
-/** FR-23 stub; the full page (Utility board, avatar confused pose) ships in Week 4. */
+/** FR-23, Utility board: the avatar in its confused pose, served as the prerendered 404.html. */
 @Component({
   selector: 'pf-not-found',
+  imports: [AvatarComponent],
   template: `
     <article class="page page--center">
-      <h1>404</h1>
-      <p>This page doesn’t exist. Let’s get you back.</p>
-      <a class="btn-p page__cta" href="/">Back to home</a>
+      <div class="page__avatar">
+        <pf-avatar state="confused" [labelDark]="copy.avatarDark" [labelLight]="copy.avatarLight" />
+      </div>
+      <h1>{{ copy.title }}</h1>
+      <p>{{ copy.text }}</p>
+      <a class="btn-p page__cta" href="/">{{ copy.cta }}</a>
     </article>
   `,
   styleUrl: '../page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotFoundComponent {
+  protected readonly copy = PROFILE.notFound;
+
   constructor() {
     inject(SeoService).set({
       title: `Page not found — ${SITE.name}`,

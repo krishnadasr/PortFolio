@@ -224,6 +224,11 @@ The boards are the final word on per-section sizes (for example About h2 = 52 px
   - HomeMobile labels the third card "[Project 3] · LANDING PAGE"; the desktop board and the plan make [Project 3] a web app. Desktop/plan win.
   - Placeholder projects carry no metrics (rule 6), so the board's bracketed proof badges, `LH [nn]` values and results numbers are not rendered; design tests mask those regions and check their styles on fixture content.
   - Boards draw `a:hover { color: #F5B544 }` in both themes (≈ 1.7:1 on light). Hovered text uses `--acc` (week-3 DECISIONS #24); fills and hairlines stay `--amber`.
+  - Week 4 (DECISIONS week-4):
+    - Contact: "I'm looking for" starts empty; the board's "A website" is a frozen state the design test selects. Light-theme `--error-text`/`--ok-text` are darker for AA. Inputs add the site-wide 2 px focus ring to the board's amber hairline and glow.
+    - ⌘K: the size label shows the measured chunk size ("~5 KB"; the board says ~3 KB). Shortcuts are capital letters on an empty input only (WCAG 2.1.4). "Download resume" sits in LINKS.
+    - The avatar smile is an opacity crossfade between mouth paths, not a path morph (rule 4). The sunglasses crossfade 200 ms on theme change. The arm waves only on the desktop dark variant, as drawn.
+    - Utility pages use the wireframe's hierarchy (404 h1 56, Privacy h1 40 / h2 20 / body 16, 640 px column) in Ink & Amber tokens. The privacy text is built from `SITE.services`.
 - **Avatar:** code-drawn SVG (owner decision, 2026-12-01) built from the board SVG, **not Rive**. Keep it in `src/app/avatar/` behind one component API (`state`, `theme`, `lookAt`) so a Rive file can replace it later. Week 1: static + CSS blink/wave/float exactly as the board. Week 4: eyes follow cursor, smile on Hire-me hover, looks toward the active section, wave on first load, sunglasses in light mode. Static SVG under reduced motion. It never blocks LCP.
 
 ## 8. Content model
