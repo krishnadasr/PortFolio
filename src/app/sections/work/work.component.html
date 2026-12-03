@@ -66,7 +66,7 @@
           <pf-frame #featFrame class="feat__media" [project]="p" variant="featured" />
           <div class="feat__text">
             <span class="feat__meta">{{ meta(p, true) }}</span>
-            <h3 class="feat__title">
+            <h3 class="feat__title" [attr.aria-level]="page() ? 2 : null">
               <a class="card__link" [href]="'/work/' + p.slug">{{ p.title }}</a>
             </h3>
             <p class="feat__pitch">{{ p.pitch ?? p.result }}</p>
@@ -127,7 +127,7 @@
           >
             <pf-frame #cardFrame [project]="p" variant="card" [bar]="bar(i)" [inView]="true" />
             <span class="card__meta">{{ meta(p, p.featured) }}</span>
-            <h3 class="card__name">
+            <h3 class="card__name" [attr.aria-level]="page() ? 2 : null">
               <a class="card__link" [href]="'/work/' + p.slug">{{ p.title }}</a><span
                 class="card__go"
                 aria-hidden="true"

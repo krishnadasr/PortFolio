@@ -53,6 +53,7 @@ for (const theme of THEMES) {
       if (info.project.name !== 'desktop-1440') return;
       await page.getByRole('button', { name: 'Grid' }).click();
       await expect(page.locator('#work .work__list')).toBeHidden();
+      await page.mouse.move(0, 0); // resting Grid, not the card the click left under the pointer
       await expect(page.locator('#work')).toHaveScreenshot(`work-grid-${theme}.png`);
     });
 
