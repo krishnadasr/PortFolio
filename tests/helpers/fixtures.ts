@@ -119,18 +119,34 @@ export async function revealAll(page: Page): Promise<void> {
   const reduced = await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (!reduced)
     await page.waitForFunction(() => document.documentElement.dataset['motion'] === 'ready');
-  await page.evaluate(async () => {
-    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) {
-      window.scrollTo(0, y);
-      await wait(60);
+  const pass = () =>
+    page.evaluate(async () => {
+      const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+      for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) {
+        window.scrollTo(0, y);
+        await wait(60);
+      }
+      window.scrollTo(0, 0);
+    });
+  const allShown = () =>
+    page.waitForFunction(
+      () =>
+        [...document.querySelectorAll<HTMLElement>('[pfreveal], [pfreveal] > *')].every(
+          (e) => e.style.opacity === '' && e.style.transform === '',
+        ),
+      undefined,
+      { timeout: 5000 },
+    );
+  // Sections that hydrate on viewport (Work, Contact) can finish after a fast pass has gone back to
+  // the top; their reveal then (rightly) waits to be scrolled to. Scroll through again, up to 3 times.
+  for (let i = 0; ; i++) {
+    await pass();
+    try {
+      await allShown();
+      break;
+    } catch (e) {
+      if (i === 2) throw e;
     }
-    window.scrollTo(0, 0);
-  });
-  await page.waitForFunction(() =>
-    [...document.querySelectorAll<HTMLElement>('[pfreveal], [pfreveal] > *')].every(
-      (e) => e.style.opacity === '' && e.style.transform === '',
-    ),
-  );
+  }
   await page.waitForFunction(() => scrollY === 0);
 }

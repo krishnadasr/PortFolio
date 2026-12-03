@@ -144,7 +144,11 @@ export class CommandMenuComponent {
     const r = c.run;
     if (r.kind === 'theme') {
       this.close();
-      this.theme.toggle();
+      // Next frame: starting the theme's View Transition while the modal dialog leaves the top
+      // layer crashed WebKit (2 in 10 runs, week-4 DECISIONS #59).
+      const win = this.doc.defaultView;
+      if (win) win.requestAnimationFrame(() => this.theme.toggle());
+      else this.theme.toggle();
       return;
     }
     if (r.kind === 'copy-email') {
