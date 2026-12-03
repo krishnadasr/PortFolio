@@ -33,6 +33,9 @@ export const PENDING_SECTIONS = { notes: 'notes', contact: 'contact' } as const;
   // a block is hydrating can be dropped, and viewport hydration starts exactly when a visitor gets
   // there (DECISIONS week-3 #3). Passive sections hydrate on viewport. A placeholder only shows on a
   // client-side render, which this site never does (plain hrefs).
+  // Work hydrates on viewport (week-4 DECISIONS #3): a click made before that is replayed, including
+  // the case Angular 22.3 drops (replayStrandedEvents), and the saved Grid/List state is applied
+  // to the toggle by the inline script in index.html before hydration.
   template: `
     <pf-hero />
     <!-- Not deferred: its off-screen pause must be wired from the first frame (cheap). -->
@@ -47,7 +50,7 @@ export const PENDING_SECTIONS = { notes: 'notes', contact: 'contact' } as const;
     } @placeholder {
       <div class="pending"></div>
     }
-    @defer (on idle; hydrate on idle) {
+    @defer (on viewport; hydrate on viewport) {
       <pf-work />
     } @placeholder {
       <div class="pending"></div>
@@ -85,7 +88,7 @@ export class HomeComponent {
    * while a block is still hydrating (worst while its chunk downloads); with the code already loaded
    * and hydration on idle, it is done long before a visitor scrolls there (DECISIONS week-3 #3).
    */
-  static readonly eager = [AboutComponent, WorkComponent, RecruitersComponent, ServicesComponent];
+  static readonly eager = [AboutComponent, RecruitersComponent, ServicesComponent];
   protected readonly pending = PENDING_SECTIONS;
   /** Kind words is absent from the DOM until a real testimonial exists (rule 6, FR-48). */
   protected readonly hasTestimonials = PROFILE.testimonials.length > 0;

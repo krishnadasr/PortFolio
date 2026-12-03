@@ -188,3 +188,16 @@ test('unknown paths get the 404 page', async ({ request, page, consoleProblems }
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('404');
   allowConsole(consoleProblems, /status of 404/); // the document itself is the 404 response
 });
+
+// WEEK-4-PLAN Task 0.5: the Utility board draws no ambient glow.
+for (const path of ['/privacy', '/404', '/does-not-exist']) {
+  test(`${path}: no ambient glow`, async ({ page, consoleProblems }) => {
+    await page.goto(path);
+    await expect(page.locator('.glow')).toBeHidden();
+    allowConsole(consoleProblems, /status of 404/); // unknown URL: the document is the 404 response
+  });
+}
+test('/: the ambient glow shows', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.glow')).toBeVisible();
+});

@@ -18,8 +18,15 @@
           }
           // Work section Grid/List choice, before first paint (no layout shift).
           var v = localStorage.getItem('work-view');
-          if (v === 'grid' || v === 'list')
+          if (v === 'grid' || v === 'list') {
             document.documentElement.setAttribute('data-work-view', v);
+            // The toggle state too, so it is right before the Work section hydrates.
+            document.addEventListener('DOMContentLoaded', function () {
+              var b = document.querySelectorAll('.work__view[data-view]');
+              for (var i = 0; i < b.length; i++)
+                b[i].setAttribute('aria-pressed', String(b[i].getAttribute('data-view') === v));
+            });
+          }
         } catch (e) {}
         document.documentElement.setAttribute('data-theme', t);
       })();

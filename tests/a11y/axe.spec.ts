@@ -1,5 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
-import { THEMES, expect, freeze, open, revealAll, settle, test } from '../helpers/fixtures';
+import {
+  FIXTURES_URL,
+  THEMES,
+  expect,
+  freeze,
+  open,
+  revealAll,
+  settle,
+  test,
+} from '../helpers/fixtures';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
 
@@ -27,6 +36,21 @@ for (const theme of THEMES) {
       await settle(page);
       const r = await new AxeBuilder({ page }).withTags(TAGS).analyze();
       expect(r.violations.map((v) => v.id)).toEqual([]);
+    });
+
+    test('gallery lightbox open: zero axe violations', async ({ page }) => {
+      await open(page, `${FIXTURES_URL}/work/project-name`);
+      const first = page.locator('.gal__card').first();
+      await first.scrollIntoViewIfNeeded();
+      await expect(async () => {
+        await first.click({ timeout: 1000 });
+        await expect(page.locator('dialog.lb')).toBeVisible({ timeout: 500 });
+      }).toPass({ timeout: 10_000 });
+      await settle(page);
+      const r = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+      expect(
+        r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
+      ).toEqual([]);
     });
 
     test('every interactive element shows a visible focus ring', async ({ page, browserName }) => {

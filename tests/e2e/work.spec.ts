@@ -167,6 +167,96 @@ test.describe('Grid/List view', () => {
   });
 });
 
+// WEEK-4-PLAN Task 0: Work hydrates on viewport; event replay must deliver clicks made before it.
+test.describe('no lost clicks: filter + Grid clicked before Work hydrates', () => {
+  interface Log {
+    dcl: number;
+    clicks: { t: number; dehydrated: boolean }[];
+  }
+  test.beforeEach(async ({ page }, info) => {
+    test.skip(!listView(page, info.project.name), 'Grid toggle: fine pointer ≥ 1024 px');
+    await page.addInitScript(() => {
+      const log: Log = { dcl: 0, clicks: [] };
+      (window as unknown as { __log: Log }).__log = log;
+      document.addEventListener('DOMContentLoaded', () => (log.dcl = performance.now()));
+      // jsaction is on server-rendered elements until their @defer block hydrates.
+      document.addEventListener(
+        'click',
+        (e) =>
+          log.clicks.push({
+            t: performance.now(),
+            dehydrated: !!(e.target as Element).closest?.('[jsaction]'),
+          }),
+        true,
+      );
+    });
+  });
+
+  async function expectApplied(page: Page): Promise<Log> {
+    await page.waitForFunction(
+      () => (window as unknown as { __log: Log }).__log.clicks.length >= 2,
+    );
+    const log = await page.evaluate(() => (window as unknown as { __log: Log }).__log);
+    expect(log.clicks).toHaveLength(2);
+    await expect(work(page).locator('[aria-live]')).toHaveText('2 projects');
+    await expect(chip(page, 'Web apps')).toHaveAttribute('aria-pressed', 'true');
+    const grid = work(page).getByRole('button', { name: 'Grid' });
+    await expect(grid).toHaveAttribute('aria-pressed', 'true');
+    await expect(work(page).locator('.work__list')).toBeHidden();
+    return log;
+  }
+
+  test('clicks 20 ms after DOMContentLoaded are replayed', async ({ page }) => {
+    await page.addInitScript(() =>
+      document.addEventListener('DOMContentLoaded', () => {
+        // Same listener as the DCL stamp: Angular's hydration microtasks run between listeners.
+        (window as unknown as { __log: Log }).__log.dcl = performance.now();
+        // A separate task, as real input is (BLOCKERS week-4 #1: WebKit, < 10 ms after DCL).
+        setTimeout(() => {
+          const w = document.getElementById('work');
+          [...(w?.querySelectorAll<HTMLElement>('.work__chip') ?? [])]
+            .find((c) => c.textContent?.trim() === 'Web apps')
+            ?.click();
+          [...(w?.querySelectorAll<HTMLElement>('.work__views button') ?? [])]
+            .find((c) => c.textContent?.trim() === 'Grid')
+            ?.click();
+          // Bring Work into view only now: that is what starts its (viewport) hydration.
+          w?.scrollIntoView({ behavior: 'instant' });
+        }, 20);
+      }),
+    );
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const log = await expectApplied(page);
+    expect(
+      log.clicks.every((c) => c.dehydrated),
+      'both clicks landed before hydration',
+    ).toBe(true);
+    // Scheduled at DCL + 20 ms; when they actually run depends on how long hydration holds the
+    // main thread on the test machine, so the delay is recorded, and "before hydration" is asserted.
+    test.info().annotations.push({
+      type: 'ms after DCL',
+      description: (Math.max(...log.clicks.map((c) => c.t)) - log.dcl).toFixed(0),
+    });
+  });
+
+  test('real mouse clicks right after DOMContentLoaded are replayed', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    // Raw mouse input, exactly once, no retries and no actionability wait (the reveal animation
+    // would hold locator.click() until well after hydration).
+    const tap = async (l: Locator) => {
+      await l.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const b = await l.boundingBox();
+      if (b) await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+    };
+    await tap(chip(page, 'Web apps'));
+    await tap(work(page).getByRole('button', { name: 'Grid' }));
+    const log = await expectApplied(page);
+    test.info().annotations.push({
+      type: 'clicks before hydration',
+      description: String(log.clicks.filter((c) => c.dehydrated).length),
+    });
+  });
+});
 test.describe('List view hover preview', () => {
   test('follows the cursor, rotated −3°, inside the list, hidden on leave', async ({
     page,
