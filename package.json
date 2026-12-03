@@ -10,7 +10,7 @@
     "serve:dist": "node scripts/serve-dist.mjs",
     "lint": "eslint . && stylelint \"src/**/*.scss\" && prettier --check .",
     "format": "prettier --write . && stylelint \"src/**/*.scss\" --fix",
-    "test": "ng test --no-watch --coverage && vitest run --config vitest.scripts.config.ts --coverage",
+    "test": "npm run content && ng test --no-watch --coverage && vitest run --config vitest.scripts.config.ts --coverage",
     "e2e": "playwright test tests/e2e tests/ui tests/a11y tests/motion",
     "test:visual": "playwright test tests/visual",
     "design:refs": "node design/tools/render-boards.mjs && tsx design/tools/shoot-references.ts",
