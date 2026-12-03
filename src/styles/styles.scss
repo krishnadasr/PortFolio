@@ -26,8 +26,9 @@ a {
   text-decoration: none;
 }
 
+// Board: a:hover #F5B544. Text uses --acc, so light theme keeps AA contrast (same in dark).
 a:hover {
-  color: var(--amber);
+  color: var(--acc);
 }
 
 button {

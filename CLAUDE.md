@@ -223,6 +223,7 @@ The boards are the final word on per-section sizes (for example About h2 = 52 px
   - Home List preview: the board's "FOLLOWS CURSOR" caption is a design annotation, not UI; not rendered.
   - HomeMobile labels the third card "[Project 3] · LANDING PAGE"; the desktop board and the plan make [Project 3] a web app. Desktop/plan win.
   - Placeholder projects carry no metrics (rule 6), so the board's bracketed proof badges, `LH [nn]` values and results numbers are not rendered; design tests mask those regions and check their styles on fixture content.
+  - Boards draw `a:hover { color: #F5B544 }` in both themes (≈ 1.7:1 on light). Hovered text uses `--acc` (week-3 DECISIONS #24); fills and hairlines stay `--amber`.
 - **Avatar:** code-drawn SVG (owner decision, 2026-12-01) built from the board SVG, **not Rive**. Keep it in `src/app/avatar/` behind one component API (`state`, `theme`, `lookAt`) so a Rive file can replace it later. Week 1: static + CSS blink/wave/float exactly as the board. Week 4: eyes follow cursor, smile on Hire-me hover, looks toward the active section, wave on first load, sunglasses in light mode. Static SVG under reduced motion. It never blocks LCP.
 
 ## 8. Content model

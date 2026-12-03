@@ -68,6 +68,8 @@ describe('WorkComponent', () => {
     expect(el.querySelector('h1')?.textContent?.trim()).toBe('Projects I’ve shipped');
     expect(el.querySelectorAll('.card.is-more')).toHaveLength(0);
     expect(el.querySelector('.work__more, .work__all')).toBeNull();
+    // Project names are level 2 under the page h1 (no skipped level).
+    expect(el.querySelector('.card__name')?.getAttribute('aria-level')).toBe('2');
   });
 
   it('saves the view on <html> and in localStorage, and restores it', async () => {
