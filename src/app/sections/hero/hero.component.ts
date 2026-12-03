@@ -5,11 +5,12 @@ import { AvatarComponent } from '../../avatar/avatar.component';
 import { MagneticDirective } from '@shared/directives/magnetic.directive';
 import { pauseOffscreen } from '@shared/offscreen/offscreen';
 import { SpeedProofComponent } from './speed-proof.component';
+import { SmileDirective } from '../../avatar/smile.directive';
 
 /** Hero (FR-5–9, 34, ANIM-1, 4, 6). Never deferred: it is the first screen. */
 @Component({
   selector: 'pf-hero',
-  imports: [AvatarComponent, MagneticDirective, SpeedProofComponent],
+  imports: [AvatarComponent, MagneticDirective, SmileDirective, SpeedProofComponent],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

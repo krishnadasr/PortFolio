@@ -40,8 +40,8 @@ main {
   pointer-events: none;
 }
 
-// The ProjectPage board has no glow.
-:host:has(.pp__intro) .glow {
+// The ProjectPage and Utility (404, Privacy) boards have no glow.
+:host:has(.pp__intro, pf-privacy, pf-not-found) .glow {
   display: none;
 }
 

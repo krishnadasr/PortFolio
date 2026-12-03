@@ -8,6 +8,9 @@ export const FROZEN_TIME = '2026-12-01T23:28:00+05:30';
 export const FROZEN_LOAD_MS = 600;
 /** `npm run build:fixtures` served by the second Playwright web server (test-only content). */
 export const FIXTURES_URL = 'http://localhost:4301';
+/** Turnstile stand-in: renders nothing and returns Cloudflare's documented test token. */
+export const TURNSTILE_STUB =
+  'window.turnstile={render(el,o){setTimeout(()=>o.callback("XXXX.DUMMY.TOKEN.XXXX"),50);return "w1"},reset(){}}';
 
 interface Fixtures {
   /** Theme stored in localStorage before every navigation; null leaves storage alone. */
@@ -20,6 +23,11 @@ export const test = base.extend<Fixtures>({
   theme: ['dark', { option: true }],
   consoleProblems: async ({}, use) => use([]),
   page: async ({ page, theme, consoleProblems }, use) => {
+    // Tests never reach a third party: Turnstile (loaded when Contact comes near) is a stub that
+    // passes at once with Cloudflare's dummy token. Suites that inspect it route it themselves.
+    await page.route(/challenges\.cloudflare\.com/, (r) =>
+      r.fulfill({ contentType: 'text/javascript', body: TURNSTILE_STUB }),
+    );
     if (theme) {
       await page.addInitScript((t) => {
         try {
@@ -111,18 +119,34 @@ export async function revealAll(page: Page): Promise<void> {
   const reduced = await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (!reduced)
     await page.waitForFunction(() => document.documentElement.dataset['motion'] === 'ready');
-  await page.evaluate(async () => {
-    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) {
-      window.scrollTo(0, y);
-      await wait(60);
+  const pass = () =>
+    page.evaluate(async () => {
+      const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+      for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) {
+        window.scrollTo(0, y);
+        await wait(60);
+      }
+      window.scrollTo(0, 0);
+    });
+  const allShown = () =>
+    page.waitForFunction(
+      () =>
+        [...document.querySelectorAll<HTMLElement>('[pfreveal], [pfreveal] > *')].every(
+          (e) => e.style.opacity === '' && e.style.transform === '',
+        ),
+      undefined,
+      { timeout: 5000 },
+    );
+  // Sections that hydrate on viewport (Work, Contact) can finish after a fast pass has gone back to
+  // the top; their reveal then (rightly) waits to be scrolled to. Scroll through again, up to 3 times.
+  for (let i = 0; ; i++) {
+    await pass();
+    try {
+      await allShown();
+      break;
+    } catch (e) {
+      if (i === 2) throw e;
     }
-    window.scrollTo(0, 0);
-  });
-  await page.waitForFunction(() =>
-    [...document.querySelectorAll<HTMLElement>('[pfreveal], [pfreveal] > *')].every(
-      (e) => e.style.opacity === '' && e.style.transform === '',
-    ),
-  );
+  }
   await page.waitForFunction(() => scrollY === 0);
 }

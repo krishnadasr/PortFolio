@@ -2,7 +2,7 @@
 # inline scripts. `npm run build` fails if a hash here no longer matches (scripts/postbuild.ts);
 # print the current ones with `npx tsx scripts/csp-hash.ts`.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-0F4QRMUyaQZSB0b2fGa3blpMCEd0r068UzQc8HdwEvw=' 'sha256-VM2mZqyEQZoLzoTrp5EigFvzQ0+f1wSeBuoOn95WHCg=' 'sha256-VvjSuXS8BYEJcq+ZzRBAL6FxwukRP7mkl4UHHB9iX5A=' 'sha256-LMY6wYoFV9I4wWzxaq1N/dTpl4iurQktw706UCHK3vM=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-+KxdU5HxjtK9efrXbUdmPdRIVwe1UGH2a741EtHr0Ko=' 'sha256-VM2mZqyEQZoLzoTrp5EigFvzQ0+f1wSeBuoOn95WHCg=' 'sha256-bzlvw+Pu0YhY97N6hHjJbz8XEJc3pWWVVj9QJQ/IDGM=' 'sha256-LMY6wYoFV9I4wWzxaq1N/dTpl4iurQktw706UCHK3vM=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

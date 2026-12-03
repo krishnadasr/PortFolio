@@ -1,38 +1,84 @@
 // Content → src/generated/*.json (CLAUDE.md §8). Projects: content/projects/*.md (production) and
 // tests/fixtures/content/projects/*.md (the `fixtures` build swaps projects.json for
-// projects.fixtures.json). Any validation error fails the build; warnings are printed.
-// Share images (FR-49) for every route → public/og/. Notes arrive in Week 4.
-import { mkdirSync, writeFileSync } from 'node:fs';
+// projects.fixtures.json). Notes (FR-47) the same way from content/notes and
+// tests/fixtures/content/notes. Any validation error fails the build; warnings are printed.
+// Share images (FR-49) for every route → public/og/; the notes RSS feed → public/notes/rss.xml.
+// Fixture-only files (RSS, note share images) → tests/fixtures/.generated/, an asset of the
+// `fixtures` build only.
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { PROFILE } from '../src/content/profile';
+import { SITE } from '../src/content/site.config';
+import { loadNotes, rss } from './notes';
 import { checkMedia, loadProjects, placeholderProjects } from './projects';
 import { writeShareImages } from './share-images';
 
 const sets = [
-  { dir: 'content/projects', media: 'public/media', out: 'src/generated/projects.json' },
   {
-    dir: 'tests/fixtures/content/projects',
+    name: 'production',
+    projects: 'content/projects',
+    notes: 'content/notes',
+    media: 'public/media',
+    suffix: '',
+    out: 'public',
+  },
+  {
+    name: 'fixtures',
+    projects: 'tests/fixtures/content/projects',
+    notes: 'tests/fixtures/content/notes',
     media: 'tests/fixtures/content/media',
-    out: 'src/generated/projects.fixtures.json',
+    suffix: '.fixtures',
+    out: 'tests/fixtures/.generated',
   },
 ];
 
+const write = (file: string, text: string) => {
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, text);
+};
+
 mkdirSync('src/generated', { recursive: true });
+rmSync('tests/fixtures/.generated', { recursive: true, force: true });
 const errors: string[] = [];
 for (const set of sets) {
-  const { projects, errors: e } = await loadProjects(set.dir);
+  const { projects, errors: e } = await loadProjects(set.projects);
   const media = checkMedia(projects, set.media);
   errors.push(...e, ...media.errors);
   for (const w of media.warnings) console.warn(`⚠ ${w}`);
-  writeFileSync(set.out, `${JSON.stringify(projects, null, 2)}\n`);
-  console.log(`content: ${projects.length} projects → ${set.out}`);
-  if (set.dir === 'content/projects') {
-    console.log(`content: ${await writeShareImages(projects)} share images → public/og/`);
+  write(`src/generated/projects${set.suffix}.json`, `${JSON.stringify(projects, null, 2)}\n`);
+
+  const notes = await loadNotes(set.notes);
+  errors.push(...notes.errors);
+  write(`src/generated/notes${set.suffix}.json`, `${JSON.stringify(notes.notes, null, 2)}\n`);
+  write(`src/generated/note-bodies${set.suffix}.json`, `${JSON.stringify(notes.bodies)}\n`);
+  // Rule 6: no notes → no feed (and no stale one from an earlier build).
+  const feed = join(set.out, 'notes', 'rss.xml');
+  rmSync(feed, { force: true });
+  if (notes.notes.length)
+    write(
+      feed,
+      rss(`https://${SITE.domain}`, SITE.name, PROFILE.notes.pageDescription, notes.notes),
+    );
+  console.log(
+    `content (${set.name}): ${projects.length} projects, ${notes.notes.length} notes${notes.notes.length ? ' + RSS' : ''}`,
+  );
+
+  if (set.name === 'production') {
+    rmSync('public/og/notes', { recursive: true, force: true });
+    rmSync('public/og/notes.png', { force: true });
+    console.log(
+      `content: ${await writeShareImages(projects, 'public', notes.notes)} share images → public/og/`,
+    );
     // Rule 6: placeholders are a warning until launch week; STRICT_CONTENT=1 (Week 6) makes it an error.
     const ph = placeholderProjects(projects);
     const msg = `placeholder projects (replace before launch): ${ph.join(', ')}`;
     if (ph.length && process.env['STRICT_CONTENT'] === '1') errors.push(msg);
     else if (ph.length) console.warn(`⚠ ${msg}`);
+  } else {
+    // Fixture projects reuse the production cards (same slugs); notes need their own.
+    const n = await writeShareImages(projects, set.out, notes.notes, (r) => r.startsWith('/notes'));
+    console.log(`content: ${n} fixture share images → ${set.out}/og/`);
   }
 }
-writeFileSync('src/generated/notes.json', '[]\n');
 for (const e of errors) console.error(`✗ ${e}`);
 if (errors.length) process.exit(1);

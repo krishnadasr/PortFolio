@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { THEMES, expect, open, test } from '../helpers/fixtures';
 
 for (const theme of THEMES) {
@@ -87,16 +88,41 @@ test.describe('reduced motion', () => {
   });
 });
 
+// Rule 4: every ambient loop whose element is off-screen is paused (hero, marquee, contact dot).
+const offscreenLoops = (page: Page) =>
+  page.evaluate(() =>
+    document
+      .getAnimations()
+      .filter((a) => a.effect?.getComputedTiming().iterations === Infinity)
+      .flatMap((a) => {
+        const el = (a.effect as KeyframeEffect | null)?.target;
+        if (!el) return [];
+        // Loops pause per section (pauseOffscreen on the section's host).
+        const r = (el.closest('section') ?? el).getBoundingClientRect();
+        const off = r.bottom < 0 || r.top > innerHeight;
+        return off ? [`${el.getAttribute('class') ?? el.tagName}: ${a.playState}`] : [];
+      }),
+  );
+
 test('ambient loops pause while the hero is off-screen', async ({ page }) => {
   await open(page);
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expect(page.locator('pf-hero')).toHaveClass(/is-offscreen/);
-  const states = await page.evaluate(() =>
-    document
-      .getAnimations()
-      .filter((a) => a.effect?.getComputedTiming().iterations === Infinity)
-      .map((a) => a.playState),
-  );
-  expect(states.length).toBeGreaterThan(0);
-  expect(new Set(states)).toEqual(new Set(['paused']));
+  await expect
+    .poll(async () => (await offscreenLoops(page)).filter((s) => !s.endsWith('paused')))
+    .toEqual([]);
+  expect((await offscreenLoops(page)).length).toBeGreaterThan(0);
+});
+
+test('the contact live dot pauses while Contact is off-screen', async ({ page }) => {
+  await open(page);
+  await page.locator('#contact').scrollIntoViewIfNeeded();
+  // Hydrated (the clock fills in afterNextRender), so pauseOffscreen is watching.
+  await expect(page.locator('.ct__clock')).not.toBeEmpty();
+  await expect(page.locator('pf-contact')).not.toHaveClass(/is-offscreen/);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(page.locator('pf-contact')).toHaveClass(/is-offscreen/);
+  await expect
+    .poll(async () => (await offscreenLoops(page)).filter((s) => !s.endsWith('paused')))
+    .toEqual([]);
 });

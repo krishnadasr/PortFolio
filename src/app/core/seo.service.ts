@@ -9,6 +9,8 @@ export interface PageSeo {
   path: string;
   jsonLd?: object[];
   noindex?: boolean;
+  /** RSS feed path, advertised as <link rel="alternate"> (notes pages). */
+  feed?: string;
 }
 
 export function absoluteUrl(path: string): string {
@@ -48,6 +50,15 @@ export class SeoService {
     if (page.noindex) this.meta.updateTag({ name: 'robots', content: 'noindex' });
     else this.meta.removeTag('name="robots"');
     this.link('canonical', url);
+    this.doc.head.querySelector('link[rel="alternate"][type="application/rss+xml"]')?.remove();
+    if (page.feed) {
+      const l = this.doc.createElement('link');
+      l.rel = 'alternate';
+      l.type = 'application/rss+xml';
+      l.title = `Notes — ${SITE.name}`;
+      l.href = absoluteUrl(page.feed);
+      this.doc.head.appendChild(l);
+    }
     this.doc.head.querySelectorAll('script[data-seo]').forEach((s) => s.remove());
     for (const data of page.jsonLd ?? []) {
       const s = this.doc.createElement('script');

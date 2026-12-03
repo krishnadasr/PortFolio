@@ -14,7 +14,7 @@
     </button>
   </div>
   <nav class="mm__nav" aria-label="Menu">
-    @for (item of profile.nav; track item.id; let i = $index) {
+    @for (item of nav; track item.id; let i = $index) {
       <a
         class="mm__link"
         [href]="'/#' + item.id"

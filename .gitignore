@@ -34,3 +34,8 @@ npm-debug.log
 
 # Raw project drops from the owner (never committed)
 /content/projects/_inbox/
+
+# Fixture-only generated files (npm run content): notes RSS, note share images
+/tests/fixtures/.generated/
+/public/notes/
+.dev.vars

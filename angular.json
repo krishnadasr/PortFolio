@@ -92,6 +92,14 @@
                 {
                   "replace": "src/generated/projects.json",
                   "with": "src/generated/projects.fixtures.json"
+                },
+                {
+                  "replace": "src/generated/notes.json",
+                  "with": "src/generated/notes.fixtures.json"
+                },
+                {
+                  "replace": "src/generated/note-bodies.json",
+                  "with": "src/generated/note-bodies.fixtures.json"
                 }
               ],
               "outputPath": "dist/fixtures",
@@ -104,6 +112,11 @@
                   "glob": "**/*",
                   "input": "tests/fixtures/content/media",
                   "output": "media"
+                },
+                {
+                  "glob": "**/*",
+                  "input": "tests/fixtures/.generated",
+                  "output": "/"
                 }
               ]
             }

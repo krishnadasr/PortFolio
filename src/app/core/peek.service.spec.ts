@@ -62,7 +62,12 @@ describe('PeekService', () => {
       observe = vi.fn();
       unobserve = vi.fn();
     }
+    const io = globalThis.IntersectionObserver;
     Object.defineProperty(window, 'IntersectionObserver', { value: FakeIO, configurable: true });
+    // The fake has no disconnect(); leaking it breaks @defer (on viewport) cleanup in later specs.
+    onTestFinished(() => {
+      Object.defineProperty(window, 'IntersectionObserver', { value: io, configurable: true });
+    });
     const s = TestBed.inject(PeekService);
     s.autoplay.set(true);
     s.touch.set(true);

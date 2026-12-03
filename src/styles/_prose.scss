@@ -1,0 +1,86 @@
+@use 'mixins' as *;
+
+// Note bodies (FR-47): build-time Markdown HTML set with [innerHTML], so these rules are global.
+// Reading column body 18 / 1.75 in --soft; h2 at the ProjectPage story size; code in Geist Mono on
+// --s1, radius 14, with shiki's light/dark token colours chosen by data-theme (no client JS).
+.prose {
+  font-size: rem(18);
+  line-height: 1.75;
+  color: var(--soft);
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  p,
+  ul,
+  ol,
+  pre,
+  blockquote {
+    margin: 0 0 1.25em;
+  }
+
+  h2 {
+    margin: 1.8em 0 0.6em;
+    font-size: fluid(32, 44);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    color: var(--text);
+  }
+
+  h3 {
+    margin: 1.6em 0 0.5em;
+    font-size: rem(24);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  a {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: var(--acc);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+
+  :not(pre) > code {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--s1);
+  }
+
+  pre {
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--s1);
+
+    // Wrap instead of a sideways scroll: nothing leaves a 360 px viewport, no scroll region to focus.
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: rem(15);
+    line-height: 1.6;
+  }
+
+  .shiki span {
+    color: var(--shiki-dark);
+  }
+}
+
+[data-theme='light'] .prose .shiki span {
+  color: var(--shiki-light);
+}

@@ -5,6 +5,7 @@ import { filter, map } from 'rxjs';
 import { PROFILE } from '@content/profile';
 import { SITE } from '@content/site.config';
 import { MotionService } from '@core/motion/motion.service';
+import { CommandMenuService } from '@core/command-menu.service';
 
 @Component({
   selector: 'pf-footer',
@@ -25,10 +26,12 @@ export class FooterComponent {
     ),
     { initialValue: this.router.url },
   );
-  /** Project pages use the ProjectPage board's slim footer (+ "Back to top", FR-21). */
-  protected readonly slim = computed(() => /^\/work\/[^/?#]+/.test(this.url()));
+  /** Project and note pages use the ProjectPage board's slim footer (+ "Back to top", FR-21). */
+  protected readonly slim = computed(() => /^\/(work|notes)\/[^/?#]+/.test(this.url()));
   private readonly doc = inject(DOCUMENT);
   private readonly motion = inject(MotionService);
+  /** The "⌘K" hint opens the menu too (FR-39). */
+  protected readonly commandMenu = inject(CommandMenuService);
 
   /** Smooth scroll to top (Lenis or native; instant under reduced motion), focus moves to main. */
   protected backToTop(e: Event): void {

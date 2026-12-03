@@ -10,9 +10,9 @@ import { RecruitersComponent } from '../../sections/recruiters/recruiters.compon
 import { ServicesComponent } from '../../sections/services/services.component';
 import { KindWordsComponent } from '../../sections/kind-words/kind-words.component';
 import { WorkComponent } from '../../sections/work/work.component';
-
-/** Section ids that later weeks fill in; empty anchors keep nav, scroll-spy and CTAs working now. */
-export const PENDING_SECTIONS = { notes: 'notes', contact: 'contact' } as const;
+import { NotesComponent } from '../../sections/notes/notes.component';
+import { ContactComponent } from '../../sections/contact/contact.component';
+import { HAS_NOTES } from '@content/notes';
 
 @Component({
   selector: 'pf-home',
@@ -25,6 +25,8 @@ export const PENDING_SECTIONS = { notes: 'notes', contact: 'contact' } as const;
     ServicesComponent,
     KindWordsComponent,
     WorkComponent,
+    NotesComponent,
+    ContactComponent,
   ],
   // Section order = the Home board. Below the fold each section is @defer'd with incremental hydration
   // (on by default in Angular 22). Hydrate-triggered blocks are still server-rendered into the
@@ -33,6 +35,9 @@ export const PENDING_SECTIONS = { notes: 'notes', contact: 'contact' } as const;
   // a block is hydrating can be dropped, and viewport hydration starts exactly when a visitor gets
   // there (DECISIONS week-3 #3). Passive sections hydrate on viewport. A placeholder only shows on a
   // client-side render, which this site never does (plain hrefs).
+  // Work hydrates on viewport (week-4 DECISIONS #3): a click made before that is replayed, including
+  // the case Angular 22.3 drops (replayStrandedEvents), and the saved Grid/List state is applied
+  // to the toggle by the inline script in index.html before hydration.
   template: `
     <pf-hero />
     <!-- Not deferred: its off-screen pause must be wired from the first frame (cheap). -->
@@ -47,7 +52,7 @@ export const PENDING_SECTIONS = { notes: 'notes', contact: 'contact' } as const;
     } @placeholder {
       <div class="pending"></div>
     }
-    @defer (on idle; hydrate on idle) {
+    @defer (on viewport; hydrate on viewport) {
       <pf-work />
     } @placeholder {
       <div class="pending"></div>
@@ -69,8 +74,19 @@ export const PENDING_SECTIONS = { notes: 'notes', contact: 'contact' } as const;
         <div class="pending"></div>
       }
     }
-    <div class="pending" [id]="pending.notes" tabindex="-1"></div>
-    <div class="pending" [id]="pending.contact" tabindex="-1"></div>
+    @if (hasNotes) {
+      @defer (on viewport; hydrate on viewport) {
+        <pf-notes />
+      } @placeholder {
+        <div class="pending"></div>
+      }
+    }
+    <!-- Contact hydrates on viewport; a click or submit made during hydration is replayed (Work's fix). -->
+    @defer (on viewport; hydrate on viewport) {
+      <pf-contact />
+    } @placeholder {
+      <div class="pending"></div>
+    }
   `,
   styles: `
     .pending {
@@ -85,10 +101,11 @@ export class HomeComponent {
    * while a block is still hydrating (worst while its chunk downloads); with the code already loaded
    * and hydration on idle, it is done long before a visitor scrolls there (DECISIONS week-3 #3).
    */
-  static readonly eager = [AboutComponent, WorkComponent, RecruitersComponent, ServicesComponent];
-  protected readonly pending = PENDING_SECTIONS;
+  static readonly eager = [AboutComponent, RecruitersComponent, ServicesComponent];
   /** Kind words is absent from the DOM until a real testimonial exists (rule 6, FR-48). */
   protected readonly hasTestimonials = PROFILE.testimonials.length > 0;
+  /** Notes likewise, until a published note exists (rule 6, FR-47). */
+  protected readonly hasNotes = HAS_NOTES;
 
   constructor() {
     inject(SeoService).set({

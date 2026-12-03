@@ -36,6 +36,7 @@
           <button
             type="button"
             class="work__view"
+            data-view="grid"
             [attr.aria-pressed]="view() === 'grid'"
             (click)="setView('grid')"
           >
@@ -44,6 +45,7 @@
           <button
             type="button"
             class="work__view"
+            data-view="list"
             [attr.aria-pressed]="view() === 'list'"
             (click)="setView('list')"
           >

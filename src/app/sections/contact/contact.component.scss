@@ -1,0 +1,403 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as *;
+@use 'glass' as *;
+
+// 06 Contact. Mobile = HomeMobile board; from lg = Home board (two columns, glass form).
+.ct {
+  background: var(--s1);
+  border-top: 1px solid var(--line);
+}
+
+.ct__wrap {
+  padding: 56px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ct__side {
+  display: contents;
+}
+
+.ct__label {
+  font-size: rem(11);
+}
+
+.ct__title {
+  margin: 0;
+  font-size: fluid(44, 72);
+  line-height: 0.98;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+.ct__acc {
+  color: var(--acc);
+}
+
+// Local-time pill: the clock is empty until the first browser frame; its slot is reserved so the
+// text after it does not move when it fills ("11:28 PM" width, tabular figures).
+.ct__time {
+  align-self: flex-start;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--r-pill);
+  font-size: rem(13);
+}
+
+.ct__clock {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+
+  &:empty {
+    display: inline-block;
+    width: 4.3em;
+  }
+}
+
+.ct__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--amber);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.ct__ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ct__book {
+  height: 56px;
+  padding: 0;
+  border-radius: var(--r-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.ct__copy {
+  height: 56px;
+  padding: 0 24px;
+  border-radius: var(--r-pill);
+  color: var(--text);
+  font: 600 rem(15) var(--font-sans);
+  cursor: pointer;
+}
+
+.ct__email {
+  margin: 0;
+  font-family: var(--font-mono);
+  user-select: all;
+}
+
+.ct__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.ct__row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--acc);
+  }
+}
+
+.ct__arrow {
+  color: var(--acc);
+}
+
+// ── Form ────────────────────────────────────────────────────────────────
+.ct__form {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-stat);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ct__intro {
+  margin: 0;
+  font-size: rem(15);
+  color: var(--muted);
+}
+
+.ct__live:empty {
+  display: none;
+}
+
+.ct__summary,
+.ct__banner {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--error);
+  color: var(--error-text);
+  font-size: rem(14);
+
+  a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}
+
+.ct__banner {
+  margin-top: 8px;
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.ct__pair {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ct__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ct__field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: rem(13);
+  color: var(--muted);
+}
+
+.ct__legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.ct__input {
+  height: 52px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--s1);
+  color: var(--text);
+  padding: 0 14px;
+  font: rem(15) var(--font-sans);
+
+  // HomeMobile draws the inputs empty; the Home board shows placeholders.
+  &::placeholder {
+    color: transparent;
+  }
+
+  // Board: amber hairline + soft glow; plus the site-wide 2 px ring, since the 18 % glow alone is
+  // too faint on light surfaces (WCAG 2.4.7, rule 5; DECISIONS week-4).
+  &:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--error);
+  }
+}
+
+select.ct__input {
+  padding: 0 12px;
+}
+
+.ct__area {
+  height: auto;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.ct__err {
+  font-size: rem(13);
+  color: var(--error-text);
+}
+
+.ct__chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ct__chip {
+  box-sizing: border-box; // as the board's <button> chips
+  height: 42px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  display: inline-flex;
+  align-items: center;
+  color: var(--text);
+  font: 500 rem(14) var(--font-sans);
+  cursor: pointer;
+
+  &.is-on {
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    font-weight: 600;
+  }
+
+  &:has(:focus-visible) {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+  }
+}
+
+// Honeypot: not rendered for people; bots reading the HTML still see and fill it.
+.ct__trap {
+  display: none;
+}
+
+.ct__turnstile:empty {
+  display: none;
+}
+
+.ct__send {
+  height: 56px;
+  border-radius: var(--r-pill);
+  font: 600 rem(16) var(--font-sans);
+  cursor: pointer;
+}
+
+.ct__noscript {
+  display: none;
+  margin: 0;
+  font-size: rem(14);
+  color: var(--muted);
+}
+
+@media (scripting: none) {
+  .ct__noscript {
+    display: block;
+  }
+}
+
+.ct__ok {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-line);
+  font-size: rem(14);
+  color: var(--ok-text);
+}
+
+// ── Desktop (Home board) ───────────────────────────────────────────────
+@include bp.up(bp.$lg) {
+  .ct__wrap {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 128px 40px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 56px;
+  }
+
+  .ct__side {
+    grid-column: span 6;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .ct__label {
+    font-size: rem(12);
+  }
+
+  .ct__time {
+    gap: 12px;
+    padding: 12px 18px;
+    font-size: rem(14);
+  }
+
+  .ct__dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .ct__ctas {
+    flex-flow: row wrap;
+  }
+
+  .ct__book {
+    padding: 0 26px;
+  }
+
+  .ct__row {
+    padding: 18px 0;
+    font-size: rem(18);
+  }
+
+  .ct__form {
+    @include glass;
+
+    grid-column: span 6;
+    border-radius: var(--r-feature);
+    padding: 36px;
+    gap: 18px;
+  }
+
+  .ct__pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ct__cell,
+  .ct__field {
+    gap: 8px;
+  }
+
+  .ct__input {
+    &::placeholder {
+      color: var(--muted);
+    }
+
+    border-radius: var(--r-input);
+    background: var(--bg);
+    padding: 0 16px;
+  }
+
+  select.ct__input {
+    padding: 0 14px;
+  }
+
+  .ct__area {
+    padding: 14px 16px;
+  }
+}

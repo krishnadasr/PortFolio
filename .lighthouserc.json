@@ -1,29 +1,116 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "node scripts/serve-dist.mjs",
+      "startServerCommand": "node scripts/serve-lhci.mjs",
       "startServerReadyPattern": "serving",
       "url": [
         "http://localhost:4300/",
         "http://localhost:4300/work",
         "http://localhost:4300/work/project-name",
-        "http://localhost:4300/privacy"
+        "http://localhost:4301/notes",
+        "http://localhost:4300/privacy",
+        "http://localhost:4300/404"
       ],
-      "numberOfRuns": 3,
-      "settings": { "chromeFlags": "--headless=new --no-sandbox" }
+      "settings": {
+        "chromeFlags": "--headless=new --no-sandbox"
+      }
     },
     "assert": {
       "aggregationMethod": "median",
-      "assertions": {
-        "categories:performance": ["error", { "minScore": 0.9 }],
-        "categories:accessibility": ["error", { "minScore": 0.9 }],
-        "categories:best-practices": ["error", { "minScore": 0.9 }],
-        "categories:seo": ["error", { "minScore": 0.9 }],
-        "largest-contentful-paint": ["error", { "maxNumericValue": 2000 }],
-        "cumulative-layout-shift": ["error", { "maxNumericValue": 0.05 }],
-        "total-blocking-time": ["error", { "maxNumericValue": 200 }]
-      }
+      "assertMatrix": [
+        {
+          "matchingUrlPattern": "^(?!.*/404$).*$",
+          "assertions": {
+            "categories:performance": [
+              "error",
+              {
+                "minScore": 0.9
+              }
+            ],
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 0.9
+              }
+            ],
+            "categories:best-practices": [
+              "error",
+              {
+                "minScore": 0.9
+              }
+            ],
+            "categories:seo": [
+              "error",
+              {
+                "minScore": 0.9
+              }
+            ],
+            "largest-contentful-paint": [
+              "error",
+              {
+                "maxNumericValue": 2000
+              }
+            ],
+            "cumulative-layout-shift": [
+              "error",
+              {
+                "maxNumericValue": 0.05
+              }
+            ],
+            "total-blocking-time": [
+              "error",
+              {
+                "maxNumericValue": 200
+              }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": "/404$",
+          "assertions": {
+            "categories:performance": [
+              "error",
+              {
+                "minScore": 0.9
+              }
+            ],
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 0.9
+              }
+            ],
+            "categories:best-practices": [
+              "error",
+              {
+                "minScore": 0.9
+              }
+            ],
+            "largest-contentful-paint": [
+              "error",
+              {
+                "maxNumericValue": 2000
+              }
+            ],
+            "cumulative-layout-shift": [
+              "error",
+              {
+                "maxNumericValue": 0.05
+              }
+            ],
+            "total-blocking-time": [
+              "error",
+              {
+                "maxNumericValue": 200
+              }
+            ]
+          }
+        }
+      ]
     },
-    "upload": { "target": "filesystem", "outputDir": ".lighthouseci" }
+    "upload": {
+      "target": "filesystem",
+      "outputDir": ".lighthouseci"
+    }
   }
 }

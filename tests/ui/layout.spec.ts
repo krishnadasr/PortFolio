@@ -1,4 +1,5 @@
 import {
+  FIXTURES_URL,
   THEMES,
   expect,
   freeze,
@@ -10,7 +11,17 @@ import {
 } from '../helpers/fixtures';
 import { layoutViolations } from '../helpers/layout-guards';
 
-const PAGES = ['/', '/privacy', '/404'];
+// Notes exist only in the fixtures build (rule 6: hidden in production until real notes).
+const PAGES = [
+  '/',
+  '/work',
+  '/work/project-name',
+  '/privacy',
+  '/404',
+  `${FIXTURES_URL}/`,
+  `${FIXTURES_URL}/notes`,
+  `${FIXTURES_URL}/notes/fast-client-site`,
+];
 
 for (const theme of THEMES) {
   test.describe(`layout guards · ${theme}`, () => {

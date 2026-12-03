@@ -4,34 +4,52 @@
   display: contents;
 }
 
-.av {
-  display: block;
+// Both variants share one cell, so a theme change crossfades them (sunglasses in light, FR-36).
+.av-wrap {
+  display: grid;
   width: 84%;
-  height: auto;
-  animation: float 6s ease-in-out infinite;
 
   @include bp.up(bp.$lg) {
     width: 86%;
   }
 }
 
+.av {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: float 6s ease-in-out infinite;
+
+  // The hidden variant leaves the accessibility tree once it has faded (visibility is discrete).
+  transition:
+    opacity 200ms var(--ease),
+    visibility 0s linear 200ms;
+}
+
 // Theme: CSS picks the variant so the prerendered page is right before hydration.
 .av--light,
 :host-context([data-theme='light']) .av--dark {
-  display: none;
+  opacity: 0;
+  visibility: hidden;
 }
 
 :host-context([data-theme='light']) .av--light {
-  display: block;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s, 0s;
 }
 
 :host([data-theme='dark']) {
   .av--dark {
-    display: block;
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s, 0s;
   }
 
   .av--light {
-    display: none;
+    opacity: 0;
+    visibility: hidden;
   }
 }
 
@@ -67,12 +85,14 @@
   fill: var(--av-hair);
 }
 
-.frames {
+.frames,
+.brows {
   stroke: var(--av-hair);
 }
 
 .mouth {
   stroke: var(--av-mouth);
+  transition: opacity 250ms var(--ease);
 }
 
 .glint {
@@ -83,15 +103,76 @@
   stroke: var(--av-shirt);
 }
 
+// Head turn toward the active section (±4°, ≤ 4 px), eased; the transform origin is the neck.
+.head {
+  transform-box: view-box;
+  transform-origin: 160px 222px;
+  transition: transform 600ms var(--ease);
+}
+
+:host([data-look='-1']) .head {
+  transform: rotate(-4deg) translateX(-4px);
+}
+
+:host([data-look='1']) .head {
+  transform: rotate(4deg) translateX(4px);
+}
+
+// Expressions: the mouths crossfade (opacity only, rule 4).
+.mouth--smile,
+.mouth--confused {
+  opacity: 0;
+}
+
+:host([data-state='smile']) {
+  .mouth--idle {
+    opacity: 0;
+  }
+
+  .mouth--smile {
+    opacity: 1;
+  }
+}
+
+// Confused pose (404, FR-23): static, only drawn in that state.
+.brows {
+  display: none;
+}
+
+:host([data-state='confused']) {
+  .head {
+    transform: rotate(-8deg) translateX(-4px);
+  }
+
+  .brows {
+    display: inline;
+  }
+
+  .mouth--idle {
+    opacity: 0;
+  }
+
+  .mouth--confused {
+    opacity: 1;
+  }
+
+  .wave {
+    display: none;
+  }
+}
+
 .blink {
   animation: blink 4.5s infinite;
   transform-box: fill-box;
   transform-origin: center;
 }
 
+// One wave after the hero rise (800 ms + 4 × 80 ms stagger), then the board's idle loop.
 .wave {
   display: none;
-  animation: wave 4s ease-in-out infinite;
+  animation:
+    wave-hello 1.2s var(--ease) 1120ms 1,
+    wave 4s ease-in-out 2320ms infinite;
   transform-box: fill-box;
   transform-origin: 20% 90%;
 
@@ -110,6 +191,25 @@
 
   95% {
     transform: scaleY(0.1);
+  }
+}
+
+@keyframes wave-hello {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+
+  25% {
+    transform: rotate(18deg);
+  }
+
+  50% {
+    transform: rotate(-8deg);
+  }
+
+  75% {
+    transform: rotate(14deg);
   }
 }
 

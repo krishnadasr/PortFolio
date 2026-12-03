@@ -64,8 +64,9 @@ export class FrameComponent implements Peekable {
     afterNextRender(() => {
       this.ready.set(true);
       if (this.inView() && this.peek()) destroyRef.onDestroy(this.peeks.observe(this.host, this));
+      // Browser only: on the server nothing plays, and the SSR DOM has no HTMLMediaElement.pause().
+      destroyRef.onDestroy(() => this.peeks.release(this));
     });
-    destroyRef.onDestroy(() => this.peeks.release(this));
   }
 
   /** Hover (desktop): plays only when autoplay is allowed. */

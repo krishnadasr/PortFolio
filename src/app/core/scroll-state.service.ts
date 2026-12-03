@@ -31,7 +31,9 @@ export class ScrollStateService {
     };
     win.addEventListener('scroll', onScroll, { passive: true });
     win.addEventListener('resize', onScroll, { passive: true });
-    this.update();
+    // First read in the next frame: a synchronous getBoundingClientRect here forced a full layout
+    // mid-hydration (≈ 245 ms at 4× CPU, the largest long task on /; week-4 Task 0).
+    onScroll();
   }
 
   private readonly platformId = inject(PLATFORM_ID);
