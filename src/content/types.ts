@@ -217,6 +217,80 @@ export interface Profile {
     notes: string;
   };
   mobileMenu: { contactLine: string; themeLabel: string };
+  /** 06 Contact (FR-16–20): board copy, plus self-written errors and states (CONTENT-REVIEW). */
+  contact: {
+    label: string;
+    heading: string;
+    headingAcc: string;
+    timeIntro: string;
+    timeIn: string;
+    replyLong: string;
+    replyShort: string;
+    book: string;
+    copyEmail: string;
+    copied: string;
+    copiedAnnounce: string;
+    emailRow: string;
+    intro: string;
+    name: string;
+    namePlaceholder: string;
+    email: string;
+    lookingFor: string;
+    /** Labels for LOOKING_FOR values, board order. */
+    types: Record<'website' | 'web-app' | 'landing-page' | 'hire', string>;
+    choose: string;
+    budget: string;
+    /** Budget options: the owner's ranges; none yet, so only the board's placeholder shows. */
+    budgetPlaceholder: string;
+    budgets: string[];
+    message: string;
+    messagePlaceholder: string;
+    send: string;
+    sending: string;
+    honeypot: string;
+    errors: {
+      name: string;
+      /** Followed by SAMPLE_EMAIL.hint. */
+      email: string;
+      type: string;
+      messageShort: string;
+      messageLong: string;
+      budget: string;
+      /** "{fields}" = the invalid fields' labels. */
+      summary: string;
+    };
+    success: string;
+    failure: string;
+    noScript: string;
+  };
+  /** ⌘K command menu (FR-39): board copy plus self-written labels (CONTENT-REVIEW). */
+  commandMenu: {
+    label: string;
+    placeholder: string;
+    esc: string;
+    groups: Record<'actions' | 'goto' | 'projects' | 'notes' | 'links', string>;
+    copyEmail: string;
+    book: string;
+    themeTo: { light: string; dark: string };
+    resume: string;
+    allWork: string;
+    copied: string;
+    keys: string;
+    loads: string;
+    /** "~{n} KB": the menu chunk's gzipped size, checked by tests/e2e/command-menu.spec.ts. */
+    sizeKb: number;
+    /** "{q}" = the query. */
+    noResults: string;
+  };
+  /** FR-44: the console greeting (self-written, reviewed: false). */
+  greeting: { hello: string; stack: string; repo: string; available: string };
+  /** Utility board (FR-22, FR-23). Privacy paragraphs take {form}, {analytics}, {email} from SITE. */
+  notFound: { title: string; text: string; cta: string; avatarDark: string; avatarLight: string };
+  privacy: {
+    updated: string;
+    title: string;
+    sections: { heading: string; text: string }[];
+  };
 }
 
 export type ProjectType = 'website' | 'web-app' | 'landing-page' | 'e-commerce';
@@ -316,6 +390,8 @@ export interface SiteConfig {
   name: string;
   domain: string;
   city: string;
+  /** HomeMobile's shorter city in the local-time pill. */
+  cityShort: string;
   timezone: string;
   email: string;
   calLink: string;
@@ -324,4 +400,6 @@ export interface SiteConfig {
   whatsappUrl?: string;
   resumeUrl: string;
   turnstileSiteKey: string;
+  /** Services the privacy policy names (FR-22): switching one updates the policy text. */
+  services: { form: string; analytics: string };
 }

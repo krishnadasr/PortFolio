@@ -1,0 +1,265 @@
+<section id="contact" class="ct" aria-labelledby="ct-title" tabindex="-1">
+  <div class="ct__wrap">
+    <div class="ct__side">
+      <span class="label ct__label">{{ copy.label }}</span>
+      <h2 id="ct-title" class="ct__title" pfReveal>
+        {{ copy.heading }} <span class="ct__acc">{{ copy.headingAcc }}</span>
+      </h2>
+      <p class="ct__time glass">
+        <span class="ct__dot" aria-hidden="true"></span>
+        <!-- Board: three flex items, so the gap sits either side of the time. -->
+        <span>{{ copy.timeIntro }}</span>
+        <strong class="ct__clock">{{ time() }}</strong>
+        <span
+          >{{ copy.timeIn }} <span class="only-d">{{ site.city }} · {{ copy.replyLong }}</span
+          ><span class="only-m">{{ site.cityShort }} · {{ copy.replyShort }}</span></span
+        >
+      </p>
+      <div class="ct__ctas">
+        <a class="ct__book btn-p" [href]="site.calLink" target="_blank" rel="noopener">
+          <svg
+            class="only-d"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="18" height="16" rx="3" />
+            <path d="M3 10h18M8 3v4M16 3v4" />
+          </svg>
+          {{ copy.book }}
+        </a>
+        <button type="button" class="ct__copy glass only-d" (click)="copyEmail()">
+          {{ copied() === 'copied' ? copy.copied : copy.copyEmail }}
+        </button>
+      </div>
+      @if (copied() === 'failed') {
+        <p class="ct__email">{{ site.email }}</p>
+      }
+      <ul class="ct__links only-d" role="list">
+        @for (l of links; track l.label) {
+          <li>
+            <a class="ct__row" [href]="l.href" target="_blank" rel="me noopener"
+              ><span>{{ l.label }}</span
+              ><span class="ct__arrow" aria-hidden="true">↗</span></a
+            >
+          </li>
+        }
+      </ul>
+    </div>
+
+    <form
+      #form
+      class="ct__form"
+      method="post"
+      action="/api/contact"
+      novalidate
+      [attr.aria-busy]="state() === 'sending'"
+      (submit)="submit($event)"
+    >
+      @if (state() === 'sent') {
+        <div #ok class="ct__ok" role="status" tabindex="-1">
+          <span aria-hidden="true">✓</span> {{ copy.success }}
+        </div>
+      } @else {
+        <p class="ct__intro only-d">{{ copy.intro }}</p>
+        <div class="ct__live" role="alert">
+          @if (summary()) {
+            <p class="ct__summary">{{ summary() }}</p>
+          }
+          @if (state() === 'error') {
+            <p class="ct__banner">
+              {{ copy.failure }} <a [href]="'mailto:' + site.email">{{ site.email }}</a>
+            </p>
+          }
+        </div>
+        <div class="ct__pair">
+          <div class="ct__cell">
+            <label class="ct__field" for="ct-name"
+              >{{ copy.name }}
+              <input
+                id="ct-name"
+                class="ct__input"
+                name="name"
+                data-field="name"
+                autocomplete="name"
+                required
+                [attr.placeholder]="copy.namePlaceholder"
+                [value]="values().name"
+                [attr.aria-invalid]="shown().name ? 'true' : null"
+                [attr.aria-describedby]="shown().name ? 'ct-name-err' : null"
+                (input)="update('name', $any($event.target).value)"
+                (blur)="blur('name')"
+              />
+            </label>
+            @if (shown().name) {
+              <span id="ct-name-err" class="ct__err">{{ errorText('name', shown()) }}</span>
+            }
+          </div>
+          <div class="ct__cell">
+            <label class="ct__field" for="ct-email"
+              >{{ copy.email }}
+              <input
+                id="ct-email"
+                class="ct__input"
+                name="email"
+                type="email"
+                data-field="email"
+                autocomplete="email"
+                required
+                [attr.placeholder]="sample.placeholder"
+                [value]="values().email"
+                [attr.aria-invalid]="shown().email ? 'true' : null"
+                [attr.aria-describedby]="shown().email ? 'ct-email-err' : null"
+                (input)="update('email', $any($event.target).value)"
+                (blur)="blur('email')"
+              />
+            </label>
+            @if (shown().email) {
+              <span id="ct-email-err" class="ct__err">{{ errorText('email', shown()) }}</span>
+            }
+          </div>
+        </div>
+
+        <!-- Desktop: chip radio group (board). Mobile: a select (HomeMobile board). -->
+        <fieldset
+          class="ct__field ct__types only-d"
+          [attr.aria-invalid]="shown().type ? 'true' : null"
+          [attr.aria-describedby]="shown().type ? 'ct-type-err-d' : null"
+        >
+          <legend class="ct__legend">{{ copy.lookingFor }}</legend>
+          <div class="ct__chips">
+            @for (t of types; track t; let first = $first) {
+              <label
+                class="ct__chip"
+                [class.is-on]="values().type === t"
+                [class.glass]="values().type !== t"
+              >
+                <input
+                  class="sr-only"
+                  type="radio"
+                  name="type"
+                  [value]="t"
+                  [attr.data-field]="first ? 'type' : null"
+                  [checked]="values().type === t"
+                  (change)="update('type', t)"
+                  (blur)="blur('type')"
+                />{{ copy.types[t] }}
+              </label>
+            }
+          </div>
+          @if (shown().type) {
+            <span id="ct-type-err-d" class="ct__err">{{ errorText('type', shown()) }}</span>
+          }
+        </fieldset>
+        <div class="ct__cell only-m">
+          <label class="ct__field" for="ct-type"
+            >{{ copy.lookingFor }}
+            <select
+              id="ct-type"
+              class="ct__input"
+              name="type"
+              data-field="type"
+              required
+              [attr.aria-invalid]="shown().type ? 'true' : null"
+              [attr.aria-describedby]="shown().type ? 'ct-type-err-m' : null"
+              (change)="update('type', $any($event.target).value)"
+              (blur)="blur('type')"
+            >
+              <option value="" [selected]="!values().type">{{ copy.choose }}</option>
+              @for (t of types; track t) {
+                <option [value]="t" [selected]="values().type === t">{{ copy.types[t] }}</option>
+              }
+            </select>
+          </label>
+          @if (shown().type) {
+            <span id="ct-type-err-m" class="ct__err">{{ errorText('type', shown()) }}</span>
+          }
+        </div>
+
+        @if (values().type !== 'hire') {
+          <label class="ct__field only-d" for="ct-budget"
+            >{{ copy.budget }}
+            <select
+              id="ct-budget"
+              class="ct__input"
+              name="budget"
+              data-field="budget"
+              (change)="update('budget', $any($event.target).value)"
+            >
+              <option value="">{{ copy.budgetPlaceholder }}</option>
+              @for (b of copy.budgets; track b) {
+                <option [value]="b">{{ b }}</option>
+              }
+            </select>
+          </label>
+        }
+
+        <div class="ct__cell">
+          <label class="ct__field" for="ct-message"
+            >{{ copy.message }}
+            <textarea
+              id="ct-message"
+              class="ct__input ct__area"
+              name="message"
+              rows="4"
+              data-field="message"
+              required
+              [attr.placeholder]="copy.messagePlaceholder"
+              [value]="values().message"
+              [attr.aria-invalid]="shown().message ? 'true' : null"
+              [attr.aria-describedby]="shown().message ? 'ct-message-err' : null"
+              (input)="update('message', $any($event.target).value)"
+              (blur)="blur('message')"
+            ></textarea>
+          </label>
+          @if (shown().message) {
+            <span id="ct-message-err" class="ct__err">{{ errorText('message', shown()) }}</span>
+          }
+        </div>
+
+        <!-- Spam traps: a field people never see, and the time the form was ready. -->
+        <div class="ct__trap" aria-hidden="true">
+          <label for="ct-company">{{ copy.honeypot }}</label>
+          <input id="ct-company" name="company" tabindex="-1" autocomplete="off" />
+        </div>
+        <input type="hidden" name="t" [value]="startedAt() || ''" />
+        <div #turnstile class="ct__turnstile"></div>
+
+        <button type="submit" class="ct__send btn-p" [disabled]="state() === 'sending'">
+          {{ state() === 'sending' ? copy.sending : copy.send }}
+        </button>
+        <!-- Shown only with scripting off (no <noscript>: its content cannot be hydrated). -->
+        <p class="ct__noscript">
+          {{ copy.noScript }} <a [href]="'mailto:' + site.email">{{ site.email }}</a>
+        </p>
+      }
+    </form>
+
+    <ul class="ct__links ct__links--m only-m" role="list">
+      <li>
+        <button type="button" class="ct__row" (click)="copyEmail()">
+          <span>{{ copied() === 'copied' ? copy.copied : copy.emailRow }}</span><span
+            class="ct__arrow"
+            aria-hidden="true"
+            >↗</span
+          >
+        </button>
+      </li>
+      @for (l of links; track l.label) {
+        <li>
+          <a class="ct__row" [href]="l.href" target="_blank" rel="me noopener"
+            ><span>{{ l.label }}</span
+            ><span class="ct__arrow" aria-hidden="true">↗</span></a
+          >
+        </li>
+      }
+    </ul>
+    <span class="sr-only" aria-live="polite">{{
+      copied() === 'copied' ? copy.copiedAnnounce : ''
+    }}</span>
+  </div>
+</section>

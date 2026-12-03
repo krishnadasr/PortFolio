@@ -11,10 +11,8 @@ import { ServicesComponent } from '../../sections/services/services.component';
 import { KindWordsComponent } from '../../sections/kind-words/kind-words.component';
 import { WorkComponent } from '../../sections/work/work.component';
 import { NotesComponent } from '../../sections/notes/notes.component';
+import { ContactComponent } from '../../sections/contact/contact.component';
 import { HAS_NOTES } from '@content/notes';
-
-/** Section ids that later weeks fill in; empty anchors keep nav, scroll-spy and CTAs working now. */
-export const PENDING_SECTIONS = { contact: 'contact' } as const;
 
 @Component({
   selector: 'pf-home',
@@ -28,6 +26,7 @@ export const PENDING_SECTIONS = { contact: 'contact' } as const;
     KindWordsComponent,
     WorkComponent,
     NotesComponent,
+    ContactComponent,
   ],
   // Section order = the Home board. Below the fold each section is @defer'd with incremental hydration
   // (on by default in Angular 22). Hydrate-triggered blocks are still server-rendered into the
@@ -82,7 +81,12 @@ export const PENDING_SECTIONS = { contact: 'contact' } as const;
         <div class="pending"></div>
       }
     }
-    <div class="pending" [id]="pending.contact" tabindex="-1"></div>
+    <!-- Contact hydrates on viewport; a click or submit made during hydration is replayed (Work's fix). -->
+    @defer (on viewport; hydrate on viewport) {
+      <pf-contact />
+    } @placeholder {
+      <div class="pending"></div>
+    }
   `,
   styles: `
     .pending {
@@ -98,7 +102,6 @@ export class HomeComponent {
    * and hydration on idle, it is done long before a visitor scrolls there (DECISIONS week-3 #3).
    */
   static readonly eager = [AboutComponent, RecruitersComponent, ServicesComponent];
-  protected readonly pending = PENDING_SECTIONS;
   /** Kind words is absent from the DOM until a real testimonial exists (rule 6, FR-48). */
   protected readonly hasTestimonials = PROFILE.testimonials.length > 0;
   /** Notes likewise, until a published note exists (rule 6, FR-47). */
