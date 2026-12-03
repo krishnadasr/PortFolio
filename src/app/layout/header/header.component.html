@@ -5,7 +5,7 @@
       <strong class="hdr__name">{{ site.name }}</strong>
     </a>
     <nav class="hdr__nav" aria-label="Primary">
-      @for (item of profile.nav; track item.id) {
+      @for (item of nav; track item.id) {
         <a
           class="hdr__link"
           [href]="'/#' + item.id"

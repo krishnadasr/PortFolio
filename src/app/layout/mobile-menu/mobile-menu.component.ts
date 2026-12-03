@@ -10,6 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { PROFILE } from '@content/profile';
+import { NAV } from '@content/notes';
 import { SITE } from '@content/site.config';
 import { ICON } from '@shared/icons/icons';
 
@@ -35,6 +36,7 @@ export class MobileMenuComponent {
   readonly closed = output<void>();
   readonly toggleTheme = output<MouseEvent>();
   protected readonly profile = PROFILE;
+  protected readonly nav = NAV;
   protected readonly site = SITE;
   protected readonly icon = ICON;
   private readonly doc = inject(DOCUMENT);

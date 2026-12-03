@@ -25,8 +25,8 @@ export class FooterComponent {
     ),
     { initialValue: this.router.url },
   );
-  /** Project pages use the ProjectPage board's slim footer (+ "Back to top", FR-21). */
-  protected readonly slim = computed(() => /^\/work\/[^/?#]+/.test(this.url()));
+  /** Project and note pages use the ProjectPage board's slim footer (+ "Back to top", FR-21). */
+  protected readonly slim = computed(() => /^\/(work|notes)\/[^/?#]+/.test(this.url()));
   private readonly doc = inject(DOCUMENT);
   private readonly motion = inject(MotionService);
 

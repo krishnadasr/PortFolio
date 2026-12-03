@@ -287,6 +287,39 @@ const KIND_MOBILE: SectionSpec = {
   ],
 };
 
+// Fixture notes carry the board titles and reading times; the board's "[DATE]" is a real date here.
+const NOTES_DESKTOP: SectionSpec = {
+  name: 'notes',
+  ref: '#notes',
+  site: '#notes',
+  texts: [
+    '05 — NOTES',
+    'Writing on speed, SEO and sites that sell',
+    'All notes →',
+    ['[DATE] · 5 MIN', '28 NOV 2026 · 5 MIN'],
+    '[How I got a client site to load in under 1 second]',
+    ['[DATE] · 7 MIN', '14 NOV 2026 · 7 MIN'],
+    '[Angular SSG: a fast portfolio step by step]',
+    ['[DATE] · 4 MIN', '30 OCT 2026 · 4 MIN'],
+    '[5 SEO basics every small business site needs]',
+  ],
+};
+
+const NOTES_MOBILE: SectionSpec = {
+  name: 'notes',
+  ref: 'section:has(> a > span + strong)',
+  site: '#notes',
+  texts: [
+    '05 — NOTES',
+    'Writing on speed, SEO and sites that sell',
+    ['[DATE] · 5 MIN', '28 NOV 2026 · 5 MIN'],
+    '[How I got a client site to load in under 1 second]',
+    // HomeMobile draws notes 1 and 3; the build shows the 2 newest (week-4 DECISIONS #7).
+    ['[DATE] · 4 MIN', '14 NOV 2026 · 7 MIN'],
+    ['[5 SEO basics every small business site needs]', '[Angular SSG: a fast portfolio step by step]'],
+  ],
+};
+
 const WORK_DESKTOP: SectionSpec = {
   name: 'work',
   ref: '#work',
@@ -804,6 +837,17 @@ for (const theme of THEMES) {
       const site = await crop(page);
       const { ref, close } = await openBoard(browser, page, board);
       const failures = await compareSections(page, ref, board, site, [desktop ? KIND_DESKTOP : KIND_MOBILE], info);
+      await close();
+      expect(failures).toEqual([]);
+    });
+
+    test('Notes matches the board (fixture notes)', async ({ page, browser }, info) => {
+      const desktop = info.project.name === 'design-1440';
+      const board = `${desktop ? 'Home' : 'HomeMobile'}.${theme}`;
+      await boardState(page, desktop, FIXTURES_URL);
+      const site = await crop(page);
+      const { ref, close } = await openBoard(browser, page, board);
+      const failures = await compareSections(page, ref, board, site, [desktop ? NOTES_DESKTOP : NOTES_MOBILE], info);
       await close();
       expect(failures).toEqual([]);
     });

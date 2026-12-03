@@ -31,4 +31,16 @@ describe('SeoService', () => {
     expect(ld).toHaveLength(1);
     expect(ld[0]?.textContent).toContain('WebSite');
   });
+
+  it('advertises an RSS feed only on pages that pass one', () => {
+    const doc = TestBed.inject(DOCUMENT);
+    const seo = TestBed.inject(SeoService);
+    const feed = () => doc.querySelectorAll('link[rel="alternate"][type="application/rss+xml"]');
+    seo.set({ title: 'N', description: 'D', path: '/notes', feed: '/notes/rss.xml' });
+    seo.set({ title: 'N', description: 'D', path: '/notes', feed: '/notes/rss.xml' });
+    expect(feed()).toHaveLength(1);
+    expect(feed()[0]?.getAttribute('href')).toBe(absoluteUrl('/notes/rss.xml'));
+    seo.set({ title: 'H', description: 'D', path: '/' });
+    expect(feed()).toHaveLength(0);
+  });
 });

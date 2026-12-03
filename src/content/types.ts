@@ -187,6 +187,19 @@ export interface Profile {
     /** /work page meta description. */
     pageDescription: string;
   };
+  /** 05 Notes (FR-47); the section, /notes and every link to them exist only with a published note. */
+  notes: {
+    label: string;
+    heading: string;
+    all: string;
+    read: string;
+    allNotes: string;
+    newer: string;
+    older: string;
+    regions: { more: string };
+    /** /notes meta description and the RSS channel description. */
+    pageDescription: string;
+  };
   /** Hidden (absent from the DOM) until real ones exist (rule 6, FR-48). */
   testimonials: Testimonial[];
   logos: string[];
@@ -200,6 +213,8 @@ export interface Profile {
     work: string;
     privacy: string;
     notFound: string;
+    note: string;
+    notes: string;
   };
   mobileMenu: { contactLine: string; themeLabel: string };
 }
@@ -277,16 +292,25 @@ export interface Project {
   next: string;
 }
 
+/** One note (FR-47): content/notes/<slug>.md → src/generated/notes.json (newest first). */
 export interface Note {
   title: string;
   slug: string;
+  /** ISO date, YYYY-MM-DD. */
   date: string;
+  /** max(1, ceil(words / 220)). */
   readingMinutes: number;
   summary: string;
+  tags: string[];
   published: boolean;
   reviewed: boolean;
-  body: string;
+  /** Neighbours by date (newer, older), null at either end. */
+  newer: string | null;
+  older: string | null;
 }
+
+/** A note's rendered body (Markdown → HTML, code highlighted at build time). */
+export type NoteBodies = Record<string, string>;
 
 export interface SiteConfig {
   name: string;

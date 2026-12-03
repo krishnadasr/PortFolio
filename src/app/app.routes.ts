@@ -1,4 +1,20 @@
 import { Routes } from '@angular/router';
+import { HAS_NOTES } from '@content/notes';
+
+/** Rule 6: /notes and its posts exist only with a published note (FR-47). */
+const notes: Routes = HAS_NOTES
+  ? [
+      {
+        path: 'notes',
+        loadComponent: () =>
+          import('./pages/notes-list/notes-list.component').then((m) => m.NotesListComponent),
+      },
+      {
+        path: 'notes/:slug',
+        loadComponent: () => import('./pages/note/note.component').then((m) => m.NoteComponent),
+      },
+    ]
+  : [];
 
 export const routes: Routes = [
   {
@@ -15,6 +31,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/project/project.component').then((m) => m.ProjectComponent),
   },
+  ...notes,
   {
     path: 'privacy',
     loadComponent: () =>

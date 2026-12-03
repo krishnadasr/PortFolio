@@ -10,6 +10,7 @@ import {
   Injector,
 } from '@angular/core';
 import { PROFILE } from '@content/profile';
+import { NAV } from '@content/notes';
 import { SITE } from '@content/site.config';
 import { ThemeService } from '@core/theme.service';
 import { ScrollStateService } from '@core/scroll-state.service';
@@ -25,6 +26,7 @@ import { MobileMenuComponent } from '../mobile-menu/mobile-menu.component';
 })
 export class HeaderComponent {
   protected readonly profile = PROFILE;
+  protected readonly nav = NAV;
   protected readonly site = SITE;
   protected readonly icon = ICON;
   protected readonly theme = inject(ThemeService);
@@ -36,7 +38,7 @@ export class HeaderComponent {
   readonly openCommandMenu = output<void>();
 
   constructor() {
-    afterNextRender(() => this.scroll.track(this.profile.nav.map((n) => n.id)));
+    afterNextRender(() => this.scroll.track(this.nav.map((n) => n.id)));
   }
 
   protected toggleTheme(event: MouseEvent): void {

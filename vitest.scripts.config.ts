@@ -6,7 +6,12 @@ export default defineConfig({
     include: ['scripts/**/*.spec.ts'],
     environment: 'node',
     coverage: {
-      include: ['scripts/lib.ts', 'scripts/projects.ts', 'scripts/share-images.ts'],
+      include: [
+        'scripts/lib.ts',
+        'scripts/projects.ts',
+        'scripts/share-images.ts',
+        'scripts/notes.ts',
+      ],
       reporter: ['text-summary'],
       reportsDirectory: 'coverage/scripts',
       thresholds: { lines: 90 },

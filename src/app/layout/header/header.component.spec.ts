@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { HeaderComponent } from './header.component';
 import { ThemeService } from '@core/theme.service';
+import { HAS_NOTES } from '@content/notes';
 
 describe('HeaderComponent', () => {
   beforeAll(() => {
@@ -18,13 +19,10 @@ describe('HeaderComponent', () => {
     f.componentInstance.openCommandMenu.subscribe(open);
     await f.whenStable();
     const el = f.nativeElement as HTMLElement;
-    expect([...el.querySelectorAll('.hdr__link')].map((a) => a.textContent?.trim())).toEqual([
-      'About',
-      'Work',
-      'Services',
-      'Notes',
-      'Contact',
-    ]);
+    expect([...el.querySelectorAll('.hdr__link')].map((a) => a.textContent?.trim())).toEqual(
+      // Rule 6: "Notes" only once a note is published.
+      ['About', 'Work', 'Services', ...(HAS_NOTES ? ['Notes'] : []), 'Contact'],
+    );
     (el.querySelector('.hdr__search') as HTMLButtonElement).click();
     expect(open).toHaveBeenCalled();
   });

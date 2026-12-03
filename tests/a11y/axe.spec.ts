@@ -15,7 +15,16 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
 for (const theme of THEMES) {
   test.describe(theme, () => {
     test.use({ theme });
-    for (const path of ['/', '/privacy', '/404']) {
+    for (const path of [
+      '/',
+      '/work',
+      '/work/project-name',
+      '/privacy',
+      '/404',
+      `${FIXTURES_URL}/`,
+      `${FIXTURES_URL}/notes`,
+      `${FIXTURES_URL}/notes/fast-client-site`,
+    ]) {
       test(`${path}: zero axe violations`, async ({ page }) => {
         await freeze(page, { clock: false });
         await open(page, path);

@@ -1,0 +1,32 @@
+@if (note(); as n) {
+  <article class="pp np">
+    <section id="np-intro" class="pp__intro">
+      <a class="pp__back r1" href="/notes">{{ copy.allNotes }}</a>
+      <span class="pp__meta r1">{{ meta(n.date, n.readingMinutes) }}</span>
+      <h1 class="pp__title r2">{{ n.title }}</h1>
+      <p class="pp__summary r3">{{ n.summary }}</p>
+    </section>
+    <div class="np__col">
+      <div class="np__body prose" [innerHTML]="html()"></div>
+    </div>
+    @if (newer() || older()) {
+      <nav id="np-nav" class="pp__nav" [attr.aria-label]="copy.regions.more">
+        @if (newer(); as nw) {
+          <a class="pp__step card-hover" [href]="'/notes/' + nw.slug">
+            <span class="pp__dir">{{ copy.newer }}</span>
+            <strong class="pp__step-name">{{ nw.title }}</strong>
+          </a>
+        } @else {
+          <span></span>
+        }
+        @if (older(); as ol) {
+          <a class="pp__step pp__step--next card-hover" [href]="'/notes/' + ol.slug">
+            <span class="pp__dir">{{ copy.older }}</span>
+            <strong class="pp__step-name">{{ ol.title }}</strong>
+          </a>
+        }
+      </nav>
+    }
+  </article>
+  <pf-cta-band />
+}

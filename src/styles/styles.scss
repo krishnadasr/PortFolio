@@ -4,6 +4,7 @@
 @use 'motion';
 @use 'glass' as *;
 @use 'breakpoints' as bp;
+@use 'prose';
 
 // No global border-box: the boards are drawn content-box (a 56 px glass button renders 58 px with
 // its hairline), so components keep the browser default and opt in where the board does.

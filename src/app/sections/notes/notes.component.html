@@ -1,0 +1,38 @@
+<section id="notes" class="nt" [class.nt--page]="page()" aria-labelledby="nt-title">
+  <div class="nt__wrap">
+    <div class="nt__head">
+      <div class="nt__titles">
+        <span class="label nt__label">{{ copy.label }}</span>
+        @if (page()) {
+          <h1 id="nt-title" class="nt__title" tabindex="-1">{{ copy.heading }}</h1>
+        } @else {
+          <h2 id="nt-title" class="nt__title" tabindex="-1" pfReveal>{{ copy.heading }}</h2>
+        }
+      </div>
+      @if (!page()) {
+        <a class="nt__all only-d" href="/notes"
+          >{{ copy.all }} <span class="nt__arrow" aria-hidden="true">→</span></a
+        >
+      }
+    </div>
+    <div class="nt__cards" pfReveal pfRevealStagger>
+      @for (n of shown(); track n.slug; let i = $index) {
+        <a
+          class="nt__card card-hover"
+          [class.only-d]="!page() && i === 2"
+          [href]="'/notes/' + n.slug"
+        >
+          <span class="nt__meta">{{ meta(n.date, n.readingMinutes) }}</span>
+          <span class="nt__body">
+            @if (page()) {
+              <h2 class="nt__name">{{ n.title }}</h2>
+            } @else {
+              <strong class="nt__name">{{ n.title }}</strong>
+            }
+            <span class="nt__read only-d" aria-hidden="true">{{ copy.read }} →</span>
+          </span>
+        </a>
+      }
+    </div>
+  </div>
+</section>

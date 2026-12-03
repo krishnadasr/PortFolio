@@ -77,3 +77,5 @@ Every placeholder and every piece of copy Claude wrote. Placeholders stay until 
 | Lightbox | "Screenshot viewer", "Close", "Previous screenshot", "Next screenshot", counter "{i} of {n}" |
 | Project facts keys | "ROLE", "TIMELINE", "TYPE", "STACK" (board) — values are placeholders |
 | Share images | label "WEB DEVELOPER"; subtitles: home "Fast, revenue-ready websites and web apps that earn.", /work "Websites, web apps, landing pages and shops.", /privacy "What this site collects, and why.", 404 "This page moved or never existed." |
+| Notes (week 4) | "← NEWER", "OLDER →" (post page), region name "More notes"; `/notes` meta description "Notes on fast websites, SEO and building sites that sell."; RSS channel title "Notes — {name}"; share image label "NOTE", `/notes` subtitle "Writing on speed, SEO and sites that sell." (board h2) |
+| Fixture notes | `tests/fixtures/content/notes/*.md`: board titles, placeholder summaries and bodies (`reviewed: false`, tests only, never shipped) |

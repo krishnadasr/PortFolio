@@ -1,0 +1,145 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as *;
+
+// Mobile (HomeMobile board).
+.nt {
+  border-top: 1px solid var(--line);
+}
+
+.nt__wrap {
+  padding: 56px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nt__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nt__label {
+  display: block;
+  font-size: rem(11);
+}
+
+.nt__title {
+  margin: 0;
+  font-size: rem(32);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.nt__cards {
+  display: grid;
+  gap: 16px;
+}
+
+.nt__card {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+  background: var(--s1);
+  color: var(--text);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nt__meta {
+  color: var(--muted);
+
+  @include mono(11);
+}
+
+.nt__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nt__name {
+  font-size: rem(19);
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.nt__read,
+.nt__arrow {
+  color: var(--acc);
+  font-weight: 600;
+}
+
+// Desktop (Home board).
+@include bp.up(bp.$lg) {
+  // Board: the section itself is the box (1240 px content + 40 px padding, no full-width hairline).
+  .nt {
+    border-top: 0;
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 128px 40px;
+  }
+
+  .nt__wrap {
+    padding: 0;
+    gap: 40px;
+  }
+
+  .nt__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+
+  .nt__label {
+    font-size: rem(12);
+  }
+
+  .nt__title {
+    font-size: rem(52);
+    line-height: 1;
+  }
+
+  .nt__all {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .nt__cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .nt__card {
+    border-radius: 24px;
+    padding: 28px;
+    gap: 40px;
+    min-height: 220px;
+    justify-content: space-between;
+  }
+
+  .nt__meta {
+    letter-spacing: 0.08em;
+
+    @include mono(12);
+  }
+
+  .nt__name {
+    font-size: rem(24);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+}
+
+// /notes: no top hairline under the floating header; card titles are h2 (page outline).
+.nt--page {
+  border-top: 0;
+}
+
+h2.nt__name {
+  margin: 0;
+}
