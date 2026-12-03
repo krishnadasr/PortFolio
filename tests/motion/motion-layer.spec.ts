@@ -10,8 +10,9 @@ async function kindOf(req: Request): Promise<Kind | null> {
   if (!req.url().endsWith('.js')) return null;
   const body = (await (await req.response())?.text()) ?? '';
   if (/lenis-smooth|lenis-stopped/.test(body)) return 'lenis';
-  // Only GSAP's own chunks carry its name; the main bundle merely imports them.
-  if (/GSAP|GreenSock/.test(body)) return 'gsap';
+  // GSAP's internals (`_gsap`, GreenSock globals); the word "GSAP" alone also appears in the
+  // FR-44 greeting copy in the main bundle.
+  if (/_gsap|GreenSock/.test(body)) return 'gsap';
   return null;
 }
 

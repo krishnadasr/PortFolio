@@ -125,12 +125,13 @@ for (const theme of THEMES) {
       await expect(page.locator('#main')).toBeFocused();
     });
 
-    test('⌘K button is visible and does nothing yet (menu ships in Week 4)', async ({ page }) => {
+    // Week 4 (FR-39): the Search button now opens the ⌘K menu (tests/e2e/command-menu.spec.ts).
+    test('⌘K button is visible and opens the command menu', async ({ page }) => {
       await open(page);
       const search = page.getByRole('button', { name: /Search/ });
       await expect(search).toBeVisible();
       await search.click();
-      await expect(page.getByRole('dialog')).toHaveCount(0);
+      await expect(page.locator('pf-command-menu dialog')).toBeVisible();
     });
   });
 }

@@ -47,6 +47,17 @@ for (const theme of THEMES) {
       expect(r.violations.map((v) => v.id)).toEqual([]);
     });
 
+    test('⌘K menu open: zero axe violations', async ({ page }) => {
+      await open(page);
+      await page.locator('.hdr__search').click();
+      await expect(page.locator('pf-command-menu dialog')).toBeVisible();
+      await settle(page);
+      const r = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+      expect(
+        r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
+      ).toEqual([]);
+    });
+
     test('gallery lightbox open: zero axe violations', async ({ page }) => {
       await open(page, `${FIXTURES_URL}/work/project-name`);
       const first = page.locator('.gal__card').first();

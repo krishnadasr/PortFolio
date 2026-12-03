@@ -21,7 +21,9 @@
         class="hdr__search glass"
         aria-label="Search — open command menu"
         aria-keyshortcuts="Meta+K Control+K"
-        (click)="openCommandMenu.emit()"
+        (click)="commandMenu.open($any($event.currentTarget))"
+        (mouseenter)="commandMenu.prefetch()"
+        (focus)="commandMenu.prefetch()"
       >
         <svg
           class="hdr__search-icon"
@@ -53,7 +55,7 @@
           <path [attr.d]="icon.moon" />
         </svg>
       </button>
-      <a class="hdr__hire btn-p" href="/#contact">Hire me</a>
+      <a class="hdr__hire btn-p" href="/#contact" pfSmile>Hire me</a>
       <button
         #burger
         type="button"

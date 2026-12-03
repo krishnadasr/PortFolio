@@ -58,6 +58,21 @@
   display: none;
 }
 
+// The ⌘K hint opens the menu: a bare button around the original key cap, so the line box is unchanged.
+.ftr__cmd {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+
+  &:hover .ftr__kbd {
+    color: var(--acc);
+  }
+}
+
 .ftr__kbd {
   font-family: var(--font-mono);
   padding: 2px 6px;
