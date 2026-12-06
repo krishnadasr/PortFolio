@@ -1,5 +1,14 @@
-import { ChangeDetectionStrategy, Component, afterNextRender, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  afterNextRender,
+  inject,
+  isDevMode,
+} from '@angular/core';
 import { MotionService } from '@core/motion/motion.service';
+import { CommandMenuService } from '@core/command-menu.service';
+import { greet } from '@core/greeting';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './layout/header/header.component';
 import { FooterComponent } from './layout/footer/footer.component';
@@ -16,6 +25,16 @@ export class App {
   static readonly eager = [FooterComponent];
   constructor() {
     const motion = inject(MotionService);
-    afterNextRender(() => motion.start());
+    const menu = inject(CommandMenuService);
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      motion.start();
+      destroyRef.onDestroy(menu.listen());
+      // FR-44: production only, after idle; afterNextRender never runs during SSR.
+      if (!isDevMode()) {
+        if ('requestIdleCallback' in window) window.requestIdleCallback(() => greet());
+        else setTimeout(() => greet(), 1);
+      }
+    });
   }
 }

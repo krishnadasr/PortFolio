@@ -16,9 +16,10 @@
     "design:refs": "node design/tools/render-boards.mjs && tsx design/tools/shoot-references.ts",
     "test:design": "playwright test tests/design --project=design-390 --project=design-1440",
     "lhci": "node scripts/lhci.mjs",
+    "lhci:local": "node scripts/lhci.mjs --local",
     "check:bundle": "tsx scripts/check-bundle.ts",
     "check:seo": "tsx scripts/check-seo.ts",
-    "check:all": "npm run lint && npm test && npm run build && npm run build:fixtures && npm run e2e && npm run test:visual && npm run test:design && npm run lhci && npm run check:bundle && npm run check:seo",
+    "check:all": "npm run lint && npm test && npm run build && npm run build:fixtures && npm run e2e && npm run test:visual && npm run test:design && npm run lhci:local && npm run check:bundle && npm run check:seo",
     "prepare": "husky"
   },
   "private": true,

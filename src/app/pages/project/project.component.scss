@@ -232,8 +232,18 @@
   }
 }
 
+// Walkthrough straight into the story: 8 px of the gap moves into the story, so its 44 px / 1.05
+// headings keep their glyph box inside their section (layout guard) and nothing moves.
 .pp__walk + .pp__story {
-  padding-top: 0;
+  padding-top: 8px;
+}
+
+.pp__walk:has(+ .pp__story) {
+  padding-bottom: 56px;
+
+  @include bp.up(bp.$lg) {
+    padding-bottom: 104px;
+  }
 }
 
 .pp__row {

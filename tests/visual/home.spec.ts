@@ -66,6 +66,12 @@ for (const theme of THEMES) {
 
     test('full page', async ({ page }, info) => {
       test.skip(!FULL_PAGE_PROJECTS.includes(info.project.name), 'full page at the test widths');
+      // Contact hydrates on viewport; capture its frozen clock (§9.4), not the empty prerendered slot.
+      await page.locator('#contact').scrollIntoViewIfNeeded();
+      await expect(page.locator('.ct__clock')).toHaveText('11:28 PM');
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForFunction(() => scrollY === 0);
+      await settle(page);
       await expect(page).toHaveScreenshot(`page-${theme}.png`, { fullPage: true });
     });
   });

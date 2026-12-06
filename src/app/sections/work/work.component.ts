@@ -15,6 +15,7 @@ import { PROFILE } from '@content/profile';
 import { PROJECTS, TYPE_LABEL } from '@content/projects';
 import type { Project, ProjectType } from '@content/types';
 import { proofBadges, stackLine } from '@core/media';
+import { replayStrandedEvents } from '@core/hydration-replay';
 import { FrameComponent } from '@shared/frame/frame.component';
 import { RevealDirective } from '@shared/directives/reveal.directive';
 import { WorkPreviewComponent } from './work-preview.component';
@@ -89,6 +90,8 @@ export class WorkComponent {
       const saved = this.storage()?.getItem(VIEW_KEY);
       if (saved === 'grid' || saved === 'list') this.view.set(saved);
     });
+    // After the saved view is restored, so a click made before hydration wins.
+    replayStrandedEvents(this.host);
   }
 
   protected setFilter(f: WorkFilter): void {

@@ -8,7 +8,7 @@ import satori from 'satori';
 import { OG_SIZE, ogPath } from '../src/content/og';
 import { PROFILE } from '../src/content/profile';
 import { SITE } from '../src/content/site.config';
-import type { Project } from '../src/content/types';
+import type { Note, Project } from '../src/content/types';
 
 export const OG = OG_SIZE;
 /** Board: title 92 px / 0.95; long titles are clamped to 3 lines (no overflow). */
@@ -189,8 +189,13 @@ export async function renderCard(card: ShareCard): Promise<{ svg: string; png: B
   return { svg, png };
 }
 
-/** Every route's card: home, /work, /privacy, 404 and each project. */
-export function routeCards(projects: Project[]): Record<string, ShareCard> {
+/** A note's card: label "NOTE", title and summary on the ShareImage layout. */
+export function noteCard(n: Note): ShareCard {
+  return { label: PROFILE.share.note, title: n.title, subtitle: n.summary, badges: [] };
+}
+
+/** Every route's card: home, /work, /privacy, 404, each project, and /notes + each note if any. */
+export function routeCards(projects: Project[], notes: Note[] = []): Record<string, ShareCard> {
   const site = (title: string, subtitle: string): ShareCard => ({
     label: PROFILE.share.label,
     title,
@@ -203,11 +208,20 @@ export function routeCards(projects: Project[]): Record<string, ShareCard> {
     '/privacy': site('Privacy policy', PROFILE.share.privacy),
     '/404': site('Page not found', PROFILE.share.notFound),
     ...Object.fromEntries(projects.map((p) => [`/work/${p.slug}`, projectCard(p)])),
+    ...(notes.length ? { '/notes': site(PROFILE.notes.heading, PROFILE.share.notes) } : {}),
+    ...Object.fromEntries(notes.map((n) => [`/notes/${n.slug}`, noteCard(n)])),
   };
 }
 
-export async function writeShareImages(projects: Project[], outDir = 'public'): Promise<number> {
-  const cards = routeCards(projects);
+export async function writeShareImages(
+  projects: Project[],
+  outDir = 'public',
+  notes: Note[] = [],
+  only?: (route: string) => boolean,
+): Promise<number> {
+  const cards = Object.fromEntries(
+    Object.entries(routeCards(projects, notes)).filter(([r]) => !only || only(r)),
+  );
   for (const [route, card] of Object.entries(cards)) {
     const file = join(outDir, ogPath(route));
     mkdirSync(dirname(file), { recursive: true });

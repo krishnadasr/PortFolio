@@ -13,7 +13,7 @@ Every placeholder and every piece of copy Claude wrote. Placeholders stay until 
 | `SITE.calLink` | `https://cal.com/[you]` | owner |
 | `SITE.githubUrl` / `linkedinUrl` | `https://github.com/[you]`, `https://www.linkedin.com/in/[you]` | owner |
 | `SITE.resumeUrl` | `/resume.pdf` (file not present yet) | owner |
-| `SITE.turnstileSiteKey` | `[TURNSTILE_SITE_KEY]` | owner, Week 5 |
+| `SITE.turnstileSiteKey` | Cloudflare test key `1x00000000000000000000AA` (always passes) | owner, Week 5 |
 | `PROFILE.now` | `[X]`, `[Y]`, `[Z]` | Home board footer |
 | `PROFILE.facts` | `[Frontend / Angular role]`, `[Immediately / 30 days]`, `[City]` | Home board |
 | `PROFILE.services` | `[Business websites]`, `[5–8 pages]`, `[2–4 weeks]`, `[₹ XX,XXX]`, other service names | Home board |
@@ -77,3 +77,12 @@ Every placeholder and every piece of copy Claude wrote. Placeholders stay until 
 | Lightbox | "Screenshot viewer", "Close", "Previous screenshot", "Next screenshot", counter "{i} of {n}" |
 | Project facts keys | "ROLE", "TIMELINE", "TYPE", "STACK" (board) — values are placeholders |
 | Share images | label "WEB DEVELOPER"; subtitles: home "Fast, revenue-ready websites and web apps that earn.", /work "Websites, web apps, landing pages and shops.", /privacy "What this site collects, and why.", 404 "This page moved or never existed." |
+| Notes (week 4) | "← NEWER", "OLDER →" (post page), region name "More notes"; `/notes` meta description "Notes on fast websites, SEO and building sites that sell."; RSS channel title "Notes — {name}"; share image label "NOTE", `/notes` subtitle "Writing on speed, SEO and sites that sell." (board h2) |
+| Fixture notes | `tests/fixtures/content/notes/*.md`: board titles, placeholder summaries and bodies (`reviewed: false`, tests only, never shipped) |
+| Contact (week 4) | errors: "Enter your name (2–80 characters).", "Choose what you’re looking for.", "Tell me a bit more: at least 20 characters.", "Keep it under 2000 characters.", "Keep the budget under 60 characters.", summary "Please fix: {fields}."; "Choose one" (mobile select); "Copied ✓" / "Email address copied"; honeypot label "Leave this empty"; no-JS line "The form needs JavaScript for its spam check. Email me directly:". Board/plan copy used verbatim: "Thanks — I’ll reply within [24] hours.", "Something went wrong. Email me directly:", "Sending…", "Enter a full email, like name@example.com" |
+| Contact placeholders | `[24]` reply hours, `[Budget range]` (no ranges yet), `SITE.cityShort` `[City]`, `SITE.whatsappUrl` `https://wa.me/[number]`, `SITE.turnstileSiteKey` = Cloudflare test key |
+| ⌘K menu (week 4) | board copy verbatim: "Type a command", "ESC", "ACTIONS", "GO TO", "Copy email", "Book a 15-min call", "Switch to light/dark theme", "↑↓ MOVE · ↵ OPEN", "LOADS ONLY WHEN OPENED · ~3 KB". Written: group titles "PROJECTS", "NOTES", "LINKS"; "Download resume", "All projects", "No results for “{q}”", "Email address copied"; keywords per command (`commands.ts`) |
+| Console greeting (FR-44) | "Hi, fellow developer 👋" / "Built with Angular (zoneless, prerendered), SCSS and a little GSAP. No UI kit." / "The code is on GitHub:" / "Open to freelance projects and full-time roles. Say hello:" — `reviewed: false` |
+| Privacy (FR-22, week 4) | board copy verbatim, filled from `SITE.services` (`[FORM SERVICE]`, `[PROVIDER]`) and `SITE.email`; "Last updated: [DATE]". Needs the owner's providers and a legal check; add Cloudflare Turnstile (spam check) to the form paragraph. `reviewed: false` |
+| 404 (FR-23, week 4) | board copy verbatim; avatar alt text written: "Illustration of {name}, head tilted, looking puzzled" / "… in sunglasses, head tilted, looking puzzled". `reviewed: false` |
+| Avatar likeness (week 4) | `src/app/avatar/avatar.config.ts`: board colours and shapes until the owner's reference photo arrives (skin, hair, brows, glasses, facial hair, shirt) |

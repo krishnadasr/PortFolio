@@ -40,7 +40,10 @@ createServer(async (req, res) => {
     ? ((await file(target)) ?? (await file(`${target}.html`)))
     : null;
   const status = found ? 200 : 404;
-  const body = await readFile(found ?? join(root, '404.html'));
+  // The fixtures build has no 404.html (postbuild writes it for production only): use the prerendered
+  // /404 route, so a miss such as Lighthouse's /robots.txt can't reject and kill the server.
+  const notFound = (await file(join(root, '404.html'))) ?? (await file(join(root, '404')));
+  const body = found || notFound ? await readFile(found ?? notFound) : 'Not found';
   const ext = found ? extname(found) : '.html';
   const gz =
     /gzip/.test(String(req.headers['accept-encoding'] ?? '')) &&

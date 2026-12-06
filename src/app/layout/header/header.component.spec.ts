@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { HeaderComponent } from './header.component';
 import { ThemeService } from '@core/theme.service';
+import { HAS_NOTES } from '@content/notes';
+import { CommandMenuService } from '@core/command-menu.service';
 
 describe('HeaderComponent', () => {
   beforeAll(() => {
@@ -12,21 +14,22 @@ describe('HeaderComponent', () => {
     };
   });
 
-  it('renders nav from content and emits openCommandMenu', async () => {
+  it('renders nav from content and opens the command menu from Search', async () => {
     const f = TestBed.createComponent(HeaderComponent);
-    const open = vi.fn();
-    f.componentInstance.openCommandMenu.subscribe(open);
+    const menu = TestBed.inject(CommandMenuService);
+    const open = vi.spyOn(menu, 'open').mockResolvedValue();
+    const prefetch = vi.spyOn(menu, 'prefetch').mockImplementation(() => undefined);
     await f.whenStable();
     const el = f.nativeElement as HTMLElement;
-    expect([...el.querySelectorAll('.hdr__link')].map((a) => a.textContent?.trim())).toEqual([
-      'About',
-      'Work',
-      'Services',
-      'Notes',
-      'Contact',
-    ]);
-    (el.querySelector('.hdr__search') as HTMLButtonElement).click();
-    expect(open).toHaveBeenCalled();
+    expect([...el.querySelectorAll('.hdr__link')].map((a) => a.textContent?.trim())).toEqual(
+      // Rule 6: "Notes" only once a note is published.
+      ['About', 'Work', 'Services', ...(HAS_NOTES ? ['Notes'] : []), 'Contact'],
+    );
+    const search = el.querySelector('.hdr__search') as HTMLButtonElement;
+    search.dispatchEvent(new MouseEvent('mouseenter'));
+    expect(prefetch).toHaveBeenCalled();
+    search.click();
+    expect(open).toHaveBeenCalledWith(search);
   });
 
   it('toggles the theme from the toggle centre and opens/closes the menu', async () => {

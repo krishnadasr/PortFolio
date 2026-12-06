@@ -1,0 +1,80 @@
+<dialog
+  #dialog
+  class="cm"
+  tabindex="-1"
+  aria-modal="true"
+  [attr.aria-label]="copy.label"
+  (close)="closed()"
+  (keydown)="key($event)"
+  (click)="backdrop($event)"
+>
+  <div class="cm__panel">
+    <div class="cm__search">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20l-3.5-3.5" />
+      </svg>
+      <input
+        #input
+        class="cm__input"
+        type="text"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="cm-list"
+        aria-autocomplete="list"
+        autocomplete="off"
+        spellcheck="false"
+        [attr.aria-label]="copy.placeholder"
+        [attr.placeholder]="copy.placeholder"
+        [attr.aria-activedescendant]="active() ? 'cm-' + active()?.id : null"
+        (input)="typed($any($event.target).value)"
+      />
+      <kbd class="cm__esc">{{ copy.esc }}</kbd>
+    </div>
+    <div id="cm-list" class="cm__list" role="listbox" [attr.aria-label]="copy.label">
+      @for (grp of groups(); track grp.g) {
+        <div role="group" [attr.aria-labelledby]="'cm-g-' + grp.g">
+          <div class="cm__group" [id]="'cm-g-' + grp.g" aria-hidden="true">
+            {{ copy.groups[grp.g] }}
+          </div>
+          @for (c of grp.items; track c.id) {
+            <!-- Combobox pattern: options are never focused; the input owns the keys (↑ ↓ ↵). -->
+            <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+            <div
+              class="cm__row"
+              role="option"
+              [id]="'cm-' + c.id"
+              [class.is-active]="c === active()"
+              [attr.aria-selected]="c === active()"
+              (mousemove)="point(indexOf(c))"
+              (click)="run(c)"
+            >
+              <span class="cm__left"
+                ><span class="cm__icon" aria-hidden="true">{{ c.icon }}</span
+                >{{ c.label }}</span
+              >
+              <span class="cm__hint" aria-hidden="true">{{
+                c === active() ? '↵' : (c.hint ?? '')
+              }}</span>
+            </div>
+          }
+        </div>
+      }
+    </div>
+    @if (!results().length) {
+      <p class="cm__empty" role="status">{{ empty() }}</p>
+    }
+    <div class="cm__foot" aria-hidden="true">
+      <span>{{ copy.keys }}</span><span>{{ copy.loads }} · ~{{ copy.sizeKb }} KB</span>
+    </div>
+  </div>
+</dialog>
+<span class="sr-only" aria-live="polite">{{ announce() }}</span>

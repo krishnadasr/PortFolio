@@ -10,6 +10,7 @@ describe('ScrollStateService', () => {
     Object.defineProperty(window, 'scrollY', { value: 120, configurable: true });
     const s = TestBed.inject(ScrollStateService);
     s.track(['about', 'missing']);
+    await new Promise((r) => requestAnimationFrame(() => r(null)));
     expect(s.scrolled()).toBe(true);
     expect(s.active()).toBe('about');
     el.getBoundingClientRect = () => ({ top: 700, bottom: 1500 }) as DOMRect;

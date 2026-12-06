@@ -1,0 +1,154 @@
+@use 'mixins' as *;
+
+// CommandMenu board: dimmed + blurred page, a 640 px glass panel 150 px from the top.
+.cm {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+
+  &::backdrop {
+    background: var(--cm-backdrop);
+    backdrop-filter: blur(6px);
+  }
+}
+
+.cm__panel {
+  position: absolute;
+  top: 150px;
+  left: 50%;
+  translate: -50% 0;
+  width: min(640px, calc(100% - 32px));
+  border-radius: var(--r-panel);
+  background: var(--cm-bg);
+  border: 1px solid var(--g-line);
+  backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: var(--cm-shadow);
+  overflow: hidden;
+
+  @media (width < 768px) {
+    top: 72px;
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--s2);
+    backdrop-filter: none;
+  }
+}
+
+.cm__search {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--cm-line);
+  color: var(--muted);
+}
+
+.cm__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: rem(18) var(--font-sans);
+  outline: none; // the caret marks focus; the dialog holds nothing else focusable
+
+  &::placeholder {
+    color: var(--muted);
+  }
+}
+
+.cm__esc {
+  padding: 4px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--g-line);
+  color: var(--muted);
+
+  @include mono(11);
+}
+
+// Board: two groups of three rows fill the panel; longer lists scroll inside it.
+.cm__list {
+  box-sizing: border-box; // 404 px includes the 10 px padding, as on the board
+  max-height: min(404px, calc(100dvh - 300px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+}
+
+.cm__group {
+  padding: 10px 12px 6px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+
+  @include mono(11);
+}
+
+.cm__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: var(--r-input);
+  cursor: pointer;
+
+  &.is-active {
+    background: var(--cm-sel);
+
+    .cm__icon {
+      color: var(--acc);
+    }
+  }
+}
+
+.cm__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: rem(15);
+}
+
+.cm__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--cm-icon-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+
+  @include mono(13);
+}
+
+.cm__hint {
+  color: var(--muted);
+
+  @include mono(11);
+}
+
+.cm__empty {
+  margin: 0;
+  padding: 24px 22px;
+  color: var(--muted);
+  font-size: rem(15);
+}
+
+.cm__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 22px;
+  border-top: 1px solid var(--cm-line);
+  color: var(--muted);
+
+  @include mono(11);
+}

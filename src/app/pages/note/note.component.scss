@@ -1,0 +1,13 @@
+@use 'breakpoints' as bp;
+
+// The reading column (~680 px) under the ProjectPage intro; the body type is the global .prose.
+.np__col {
+  max-width: calc(680px + 2 * 20px);
+  margin: 0 auto;
+  padding: 0 20px 64px;
+
+  @include bp.up(bp.$lg) {
+    max-width: calc(680px + 2 * var(--gutter));
+    padding: 16px var(--gutter) 112px;
+  }
+}

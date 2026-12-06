@@ -38,7 +38,6 @@ jobs:
       - run: npm run e2e
       - run: npm run test:visual
       - run: npm run test:design
-      - run: npm run lhci
       - run: npm run check:bundle
       - run: npm run check:seo
 
@@ -50,5 +49,28 @@ jobs:
           path: |
             playwright-report/
             test-results/
-            .lighthouseci/
+          retention-days: 14
+
+  # The Lighthouse gate (week-4 Task 0): a clean Linux runner, 5 runs, median, budgets from .lighthouserc.json.
+  # Local Lighthouse is informative only (npm run lhci:local), because local TBT swings with machine load.
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run build:fixtures
+      - run: npm run lhci
+      - name: Upload Lighthouse results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: .lighthouseci/
           retention-days: 14

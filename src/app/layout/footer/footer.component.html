@@ -30,7 +30,14 @@
         <p class="ftr__copy">
           © {{ year }} {{ site.name
           }}<span class="ftr__wide">
-            · {{ profile.footer.builtWith }} · Press <kbd class="ftr__kbd">⌘K</kbd>
+            · {{ profile.footer.builtWith }} · Press
+            <button
+              type="button"
+              class="ftr__cmd"
+              (click)="commandMenu.open($any($event.currentTarget))"
+            >
+              <kbd class="ftr__kbd">⌘K</kbd>
+            </button>
             {{ profile.footer.commandHint }}</span
           ><span class="ftr__narrow">
             · <a class="ftr__link" href="/privacy">Privacy</a> ·
