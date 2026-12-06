@@ -80,6 +80,9 @@ export async function freeze(page: Page, opts: { clock?: boolean } = {}): Promis
 
 /** Navigate and wait until fonts are loaded and the hero has settled. */
 export async function open(page: Page, path = '/'): Promise<void> {
+  // Leaving a page mid-prefetch makes Firefox report the aborted @defer chunks as console warnings
+  // from the old document; let a page that is already open finish loading first.
+  if (page.url() !== 'about:blank') await page.waitForLoadState('networkidle');
   await page.goto(path);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForLoadState('load');
