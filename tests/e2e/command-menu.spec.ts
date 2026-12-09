@@ -47,6 +47,20 @@ test('lazy: no menu chunk until opened; its gzipped size matches the footer labe
   ).toBeLessThanOrEqual(0.5);
 });
 
+test('footer hints never break mid-phrase (each is one line at every width)', async ({ page }) => {
+  await open(page);
+  await openFromSearch(page);
+  const lines = await page.locator('.cm__foot > span').evaluateAll((els) =>
+    els.map((e) => {
+      // Rendered text lines = distinct line tops of the text's client rects.
+      const range = document.createRange();
+      range.selectNodeContents(e);
+      return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+    }),
+  );
+  expect(lines).toEqual([1, 1]);
+});
+
 test('empty query lists ACTIONS, GO TO, PROJECTS, LINKS in order', async ({ page }) => {
   await open(page);
   await openFromSearch(page);

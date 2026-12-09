@@ -144,11 +144,17 @@
 
 .cm__foot {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px;
+  gap: 4px 12px;
   padding: 12px 22px;
   border-top: 1px solid var(--cm-line);
   color: var(--muted);
 
   @include mono(11);
+
+  // Phone widths: each hint stays whole and the second drops to its own line.
+  > span {
+    white-space: nowrap;
+  }
 }
