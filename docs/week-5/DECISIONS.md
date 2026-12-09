@@ -81,3 +81,11 @@ Each entry: what, why, how to undo.
 40. **`docs/PLACEHOLDERS.md` has no timestamp**, so it only changes when the content does. Today: 51 block launch, 7 nice to have. `content:check` runs in `check:fast` (exit 0), after `content`. `--strict` is for Week 6 and launch.
 41. **`content:check` is separate from `STRICT_CONTENT=1`** (week-3), which only fails the content build on placeholder projects. Both stay. The new check is the broader one, and the launch checklist links its output.
 42. **CLAUDE.md §1 rule 2 and §4** now name `content/owner.yml` and the two new commands.
+
+## Task 7 — Avatar likeness
+
+43. **Skipped:** `docs/avatar/LIKENESS.md` doesn't exist (no photo notes yet), so the avatar is unchanged and nothing goes on the re-baseline list. It stays on the Week 6 list (ROADMAP "Moved to Week 6").
+
+## Task 8 — Handover
+
+44. **The CI concurrency group now includes the event name** (`ci-<event>-<ref>`). With `cancel-in-progress` per branch, the push that carries this report would have cancelled the on-demand `full` run started just before it. Now pushes only cancel earlier push runs.
