@@ -162,6 +162,9 @@ providers:
   # Cloudflare Web Analytics token (Web Analytics → your site → "JS snippet": the "token" value).
   # Cookie-free page views. Empty = no analytics beacon at all.
   cloudflareAnalyticsToken: ''
+  # Only if your walkthrough videos live on another host (e.g. https://videos.example.net):
+  # it is added to the Content-Security-Policy. Empty = videos are served from this site.
+  videoHost: ''
 
 # ── Optional: proof ──────────────────────────────────────────────────────────────────────────
 

@@ -86,6 +86,7 @@ const schema = z.strictObject({
     'must be a bare domain like example.com (no https://, no www.)',
   ),
   providers: z.strictObject({
+    videoHost: optHttps,
     form: text,
     analytics: text,
     turnstileSiteKey: text,
@@ -149,6 +150,7 @@ export function toOwner(y: OwnerYml): Owner {
       turnstileSiteKey: y.providers.turnstileSiteKey,
       services: { form: y.providers.form, analytics: y.providers.analytics },
       analyticsToken: y.providers.cloudflareAnalyticsToken,
+      videoHost: y.providers.videoHost,
     }),
     profile: {
       nameLines: y.nameLines,

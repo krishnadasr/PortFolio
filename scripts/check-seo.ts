@@ -1,19 +1,11 @@
 // Parses every prerendered HTML file for the SEO rules in CLAUDE.md §9.9.
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { DIST, routeOf, seoErrors } from './lib';
-
-function htmlFiles(dir: string): string[] {
-  return readdirSync(dir).flatMap((f) => {
-    const p = join(dir, f);
-    if (statSync(p).isDirectory()) return htmlFiles(p);
-    return f === 'index.html' ? [p] : [];
-  });
-}
+import { DIST, pageFiles, routeOf, seoErrors } from './lib';
 
 const read = (f: string) =>
   existsSync(join(DIST, f)) ? readFileSync(join(DIST, f), 'utf8') : null;
-const pages = htmlFiles(DIST).map((f) => ({
+const pages = pageFiles(DIST).map((f) => ({
   route: routeOf(relative(DIST, f)),
   html: readFileSync(f, 'utf8'),
 }));

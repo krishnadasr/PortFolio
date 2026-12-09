@@ -404,6 +404,8 @@ export interface SiteConfig {
   services: { form: string; analytics: string };
   /** Cloudflare Web Analytics beacon token (public). Absent → the beacon is not loaded. */
   analyticsToken?: string;
+  /** Origin that hosts walkthrough videos, if not this site (added to CSP media-src). */
+  videoHost?: string;
 }
 
 /**

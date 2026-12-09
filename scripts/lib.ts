@@ -1,4 +1,6 @@
 // Pure helpers shared by the build/check scripts (unit-tested in lib.spec.ts).
+import { readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 
@@ -115,4 +117,53 @@ export function placeholderTestimonials(
   list: readonly { name: string; source: string }[],
 ): string[] {
   return list.filter((t) => t.source === 'placeholder').map((t) => t.name);
+}
+
+/** Every prerendered page in a dist folder: `index.html` files and flattened `<route>.html` files. */
+export function pageFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    if (statSync(p).isDirectory()) return pageFiles(p);
+    return f.endsWith('.html') && f !== 'index.csr.html' ? [p] : [];
+  });
+}
+
+/**
+ * Cloudflare Pages serves `x/index.html` at `/x/` and redirects `/x` there; it serves `x.html` at
+ * `/x` and redirects `/x/` there. The canonical URLs have no trailing slash, so every page but the
+ * root moves to `<route>.html` ("privacy/index.html" → "privacy.html"). Null: leave it.
+ */
+export function flatPath(rel: string): string | null {
+  const r = rel.replace(/\\/g, '/');
+  return r !== 'index.html' && r.endsWith('/index.html')
+    ? r.replace(/\/index\.html$/, '.html')
+    : null;
+}
+
+/** `_redirects` lines sending the trailing-slash form of each route to the canonical one. */
+export function slashRedirects(routes: string[]): string {
+  return routes
+    .filter((r) => r !== '/')
+    .map((r) => `${r}/ ${r} 301`)
+    .join('\n');
+}
+
+/** CSP `media-src` plus an external video host (owner.yml `providers.videoHost`), if any. */
+export function withMediaHost(headers: string, host?: string): string {
+  return host
+    ? headers.replace("media-src 'self'", `media-src 'self' ${new URL(host).origin}`)
+    : headers;
+}
+
+/** RFC 9116 security.txt, valid for one year from `now`. */
+export function securityTxt(origin: string, email: string, now: Date): string {
+  const expires = new Date(now);
+  expires.setUTCFullYear(expires.getUTCFullYear() + 1);
+  return [
+    `Contact: mailto:${email}`,
+    `Expires: ${expires.toISOString().replace(/\.\d{3}Z$/, 'Z')}`,
+    'Preferred-Languages: en',
+    `Canonical: ${origin}/.well-known/security.txt`,
+    '',
+  ].join('\n');
 }
