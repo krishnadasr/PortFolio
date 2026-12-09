@@ -1,0 +1,15 @@
+/* Typecheck for the Node side: build/check scripts, Pages Functions and Playwright tests (npm run typecheck). */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": [
+    "scripts/**/*.ts",
+    "functions/**/*.ts",
+    "tests/**/*.ts",
+    "design/tools/**/*.ts",
+    "*.config.ts"
+  ]
+}

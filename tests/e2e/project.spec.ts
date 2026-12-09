@@ -235,7 +235,7 @@ test.describe('gallery lightbox', () => {
           el.dispatchEvent(new TouchEvent('touchstart', { touches: [t(a)], bubbles: true }));
           el.dispatchEvent(new TouchEvent('touchend', { changedTouches: [t(b)], bubbles: true }));
         },
-        [from, to],
+        [from, to] as const,
       );
     await swipe(300, 100);
     await expect(caption(page)).toContainText('2 of 3');

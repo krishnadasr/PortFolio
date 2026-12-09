@@ -28,13 +28,14 @@ Current phase: **Develop** (6-week build, launch-ready at the end of Week 6).
 The owner reviews **once per week**, at the PR. Do not stop between tasks and do not ask questions in the terminal.
 
 - Branch: `week-N` from `main`. If last week's PR is not merged yet, branch from `week-(N-1)` and say so in the report.
+- **Testing cadence (owner decision, 2026-12-09).** **Weeks 5 onward, per task: fast checks only** — `npm run check:fast` (lint, content, typecheck, Vitest for the whole app and scripts, production build with prerender, and the Playwright smoke run in `tests/smoke/`: `desktop-1440` + `mobile-390`, dark theme, every route loads with no console errors, no horizontal overflow and its key landmarks; target < 5 min), plus unit tests for all new logic. **Week 6: the full suite** (`check:all`: every project, both themes, visual, design fidelity, axe, CI Lighthouse) and fixing everything it finds. Rule 8 still holds: nothing is deleted, skipped in code or weakened; the heavy suites simply don't run per task. **No screenshot baseline is updated before Week 6**: a change that intentionally alters a page's look goes in `docs/week-6/REBASELINE-LIST.md` (page, what changed, why). New e2e specs for Week 5 features are written in Week 6. The steps below describe the full cadence that Week 6 returns to.
 - For every task: **build → unit tests → UI/layout tests → visual + design-fidelity tests → look at the screenshots yourself → fix → commit.** A task is done only when its definition of done (section 12) passes.
 - **Fix loop:** when a check fails, find the root cause and fix it, then re-run. After **3 honest attempts** on the same failure, log it in `docs/week-N/BLOCKERS.md` (what, evidence, what you tried, what would unblock it) and continue with independent tasks.
 - **Judgement calls** go in `docs/week-N/DECISIONS.md`: what, why, how to undo. Keep going.
 - **Look at your own work.** Playwright saves screenshots; open them (you can read PNGs) and compare against `design/reference/png/` for every new or changed section at 390 and 1440 px in both themes before you call the task done.
 - **Never:** push to or merge into `main`; merge any PR; deploy; force-push; `git reset --hard`; `rm -rf`; add a runtime dependency not listed in section 3; commit secrets or `.env`; change a test expectation to match a bug; weaken the CSP.
 - Content you write yourself (alt text, meta descriptions, empty states) gets `reviewed: false` in its data or an entry in `docs/CONTENT-REVIEW.md`.
-- **End of every week:** `npm run check:all` green → `docs/week-N/REPORT.md` → push `week-N` → `gh pr create` (title `Week N: <theme>`), body = the report. Do not merge.
+- **End of every week:** `npm run check:all` green (Week 5: `check:fast` green and the full CI workflow started with `gh workflow run ci.yml --ref week-N`, not awaited) → `docs/week-N/REPORT.md` → push `week-N` → `gh pr create` (title `Week N: <theme>`), body = the report. Do not merge.
 
 ### Weekly report (`docs/week-N/REPORT.md`)
 1. Summary (5 lines max) and what was built, with FR IDs.
@@ -85,7 +86,10 @@ Before using an API, check the Angular 22 docs (angular.dev) — your memory may
 | `npm run lhci` | Lighthouse CI, mobile, against `serve:dist` |
 | `npm run check:bundle` | Fails if initial JS > 150 KB gzipped |
 | `npm run check:seo` | Parses every prerendered HTML file for SEO rules |
-| `npm run check:all` | All of the above in order; must be green before any PR |
+| `npm run typecheck` | `tsc` over the app, the app specs and the Node side (scripts, functions, tests) |
+| `npm run test:smoke` | Playwright smoke run (`tests/smoke/`, desktop-1440 + mobile-390, dark) against `serve:dist` |
+| `npm run check:fast` | Per-task gate from Week 5: lint → content → typecheck → unit → build → smoke (< 5 min) |
+| `npm run check:all` | All of the above in order; must be green before any PR (Week 5: before the Week 6 launch PRs) |
 
 ## 5. Folder structure
 
@@ -239,7 +243,10 @@ Projects (`content/projects/<slug>.md`) front matter: `title, slug, type (websit
 
 Rules: hide any block whose data is missing (results, proof badges, testimonials, notes); never render an empty card. Fixture content for tests lives in `tests/fixtures/content/`, never in `content/`.
 
-## 9. Testing strategy (all automated, run every task)
+## 9. Testing strategy (all automated)
+
+**9.0 Cadence (owner decision, 2026-12-09).** From Week 5, each task runs `npm run check:fast` only (section 2). The suites below (9.1–9.9) all stay in the repo, unchanged, and run in full in Week 6 and on CI on demand: the CI workflow has a `fast` job (`check:fast`) on every push and PR, and `full` + `lighthouse` jobs on `workflow_dispatch` and on PRs labelled `full-test`.
+
 
 Tests run against the **prerendered build** served by `npm run serve:dist` (Playwright `webServer`). Playwright projects:
 
@@ -314,6 +321,8 @@ Each suite runs in **both themes** (fixture sets `localStorage` theme before loa
 - Contact form: client + server validation, Turnstile verified server-side in the Pages Function, honeypot field, rate limit, only the fields the form needs.
 
 ## 12. Definition of done (every task)
+
+**From Week 5 (owner decision, 2026-12-09):** a task is done when `npm run check:fast` is green, its new logic has unit tests, any intended visual change is listed in `docs/week-6/REBASELINE-LIST.md`, and it is committed. The full list below applies again in Week 6, when the heavy suites run.
 
 - [ ] Matches the board: section order, copy, sizes, spacing, colours, states, hover/focus, both themes, mobile and desktop.
 - [ ] All interactions and animations from the board and the interactions note work, and stop under reduced motion.

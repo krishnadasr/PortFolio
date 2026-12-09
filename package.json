@@ -20,7 +20,10 @@
     "check:bundle": "tsx scripts/check-bundle.ts",
     "check:seo": "tsx scripts/check-seo.ts",
     "check:all": "npm run lint && npm test && npm run build && npm run build:fixtures && npm run e2e && npm run test:visual && npm run test:design && npm run lhci:local && npm run check:bundle && npm run check:seo",
-    "prepare": "husky"
+    "prepare": "husky",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.spec.json --noEmit && tsc -p tsconfig.tools.json",
+    "test:smoke": "playwright test --config playwright.smoke.config.ts",
+    "check:fast": "npm run lint && npm run content && npm run typecheck && npm test && npm run build && npm run test:smoke"
   },
   "private": true,
   "type": "module",
