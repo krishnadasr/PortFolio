@@ -1,29 +1,19 @@
+import { OWNER } from '../generated/owner';
 import { SITE } from './site.config';
 import { LOGOS, TESTIMONIALS } from './testimonials';
 import type { Profile } from './types';
 
+/** The owner's own content (content/owner.yml); everything else here is board UI copy. */
+const O = OWNER.profile;
+
 /** All home-page copy, verbatim from the approved boards (Home + HomeMobile). */
 export const PROFILE: Profile = {
   name: SITE.name,
-  nameLines: ['[Your', 'Name]'],
-  monogram: 'YN',
-  availability: {
-    text: 'Open to freelance projects & full-time roles',
-    short: 'Open to freelance & full-time',
-  },
-  roleLine: [
-    { text: 'Web developer building ' },
-    { text: 'fast, revenue-ready websites', tone: 'text' },
-    { text: ' and web apps', desktopOnly: true },
-    { text: ' that ' },
-    { text: 'earn.', tone: 'acc' },
-  ],
-  roleLineShort: [
-    { text: 'Web developer building ' },
-    { text: 'fast, revenue-ready websites', tone: 'text' },
-    { text: ' that ' },
-    { text: 'earn.', tone: 'acc' },
-  ],
+  nameLines: O.nameLines,
+  monogram: O.monogram,
+  availability: O.availability,
+  roleLine: O.roleLine,
+  roleLineShort: O.roleLineShort,
   ctaPrimary: 'Hire me for a project',
   ctaSecondary: 'I’m hiring',
   speedProof: {
@@ -48,16 +38,7 @@ export const PROFILE: Profile = {
   ],
   marquee: {
     label: 'Skills',
-    words: [
-      'ANGULAR',
-      'TYPESCRIPT',
-      'SCSS',
-      'NODE.JS',
-      'SEO',
-      'CORE WEB VITALS',
-      'ACCESSIBILITY',
-      'PERFORMANCE',
-    ],
+    words: O.marqueeWords,
   },
   about: {
     label: '01 — ABOUT',
@@ -66,22 +47,8 @@ export const PROFILE: Profile = {
       muted: 'load fast, rank well and',
       tail: ' turn visitors into customers.',
     },
-    bio: {
-      text: [
-        '[Bio paragraph 1 — your background and what you love about building for the web.]',
-        '[Bio paragraph 2 — how you work: clear plans, design first, honest timelines.]',
-      ],
-      short: '[Bio paragraph — background and how you work.]',
-    },
-    stats: [
-      {
-        value: '[X]',
-        plus: true,
-        label: { text: 'Years building for the web', short: 'Years on the web' },
-      },
-      { value: '[X]', label: { text: 'Websites and web apps shipped', short: 'Sites shipped' } },
-      { value: '[9X]', label: { text: 'Average Lighthouse score' }, desktopOnly: true },
-    ],
+    bio: O.bio,
+    stats: O.stats,
   },
   howIWork: {
     label: 'HOW I WORK',
@@ -130,18 +97,7 @@ export const PROFILE: Profile = {
     copied: 'Copied ✓',
     announce: 'Email copied',
   },
-  facts: [
-    {
-      k: { text: 'LOOKING FOR' },
-      v: { text: '[Frontend / Angular role]', short: '[Angular role]' },
-    },
-    { k: { text: 'AVAILABLE' }, v: { text: '[Immediately / 30 days]', short: '[Immediately]' } },
-    { k: { text: 'LOCATION' }, v: { text: '[City] · Remote OK', short: '[City] · Remote' } },
-    {
-      k: { text: 'CORE STACK', short: 'STACK' },
-      v: { text: 'Angular · TypeScript · SCSS', short: 'Angular · TS · SCSS' },
-    },
-  ],
+  facts: O.facts,
   servicesSection: {
     label: '03 — SERVICES',
     heading: 'What I can build for you',
@@ -150,45 +106,8 @@ export const PROFILE: Profile = {
     price: { text: 'STARTING FROM', short: 'FROM' },
     cta: 'Start this project',
   },
-  services: [
-    {
-      n: '01',
-      name: { text: '[Business websites]' },
-      line: '[One-line outcome: a fast site that brings you enquiries.]',
-      includes: ['[5–8 pages]', 'SEO setup', 'Analytics', 'Contact form', '30 days support'],
-      timeline: '[2–4 weeks]',
-      price: '[₹ XX,XXX]',
-    },
-    { n: '02', name: { text: '[Web apps]' }, line: '[Dashboards, portals and tools]' },
-    {
-      n: '03',
-      name: { text: '[SEO-ready content sites]', short: '[SEO-ready sites]' },
-      line: '[Built to rank and earn]',
-    },
-    { n: '04', name: { text: '[Landing pages]' }, line: '[One page, one goal, fast]' },
-  ],
-  skills: [
-    {
-      name: { text: 'Frontend' },
-      items: ['Angular', 'TypeScript', 'Signals/RxJS', 'SCSS', 'HTML/CSS'],
-      short: ['Angular', 'TypeScript', 'Signals', 'SCSS'],
-    },
-    {
-      name: { text: 'Backend' },
-      items: ['Node.js', 'REST APIs', 'Firebase'],
-      short: ['Node.js', 'REST APIs', 'Firebase'],
-    },
-    {
-      name: { text: 'SEO & Performance' },
-      items: ['Core Web Vitals', 'Schema', 'Lighthouse', 'Analytics'],
-      short: ['Core Web Vitals', 'Schema', 'Lighthouse'],
-    },
-    {
-      name: { text: 'Tools & DevOps', short: 'Tools' },
-      items: ['Git', 'Docker', 'Cloudflare', 'Vercel', 'Figma'],
-      short: ['Git', 'Docker', 'Cloudflare', 'Figma'],
-    },
-  ],
+  services: O.services,
+  skills: O.skills,
   kindWords: { label: '04 — KIND WORDS', heading: 'What clients say' },
   notes: {
     label: '05 — NOTES',
@@ -252,7 +171,7 @@ export const PROFILE: Profile = {
   // Hidden until real (rule 6). Tests swap this module for tests/fixtures/content/testimonials.ts.
   testimonials: TESTIMONIALS,
   logos: LOGOS,
-  now: { building: '[X]', learning: '[Y]', reading: '[Z]' },
+  now: O.now,
   share: {
     label: 'WEB DEVELOPER',
     caseStudy: 'CASE STUDY',
@@ -271,8 +190,8 @@ export const PROFILE: Profile = {
     headingAcc: 'earns.',
     timeIntro: 'It’s',
     timeIn: 'in',
-    replyLong: 'I reply within [24] hours',
-    replyShort: 'replies in [24] h',
+    replyLong: O.reply.long,
+    replyShort: O.reply.short,
     book: 'Book a 15-min call',
     copyEmail: 'Copy email',
     copied: 'Copied ✓',
@@ -292,7 +211,7 @@ export const PROFILE: Profile = {
     choose: 'Choose one',
     budget: 'Budget (optional)',
     budgetPlaceholder: '[Budget range]',
-    budgets: [],
+    budgets: O.budgets,
     message: 'Message',
     messagePlaceholder: 'Tell me about your project or role',
     send: 'Send message →',
@@ -307,7 +226,7 @@ export const PROFILE: Profile = {
       budget: 'Keep the budget under 60 characters.',
       summary: 'Please fix: {fields}.',
     },
-    success: 'Thanks — I’ll reply within [24] hours.',
+    success: O.reply.success,
     failure: 'Something went wrong. Email me directly:',
     noScript: 'The form needs JavaScript for its spam check. Email me directly:',
   },

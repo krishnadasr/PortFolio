@@ -12,6 +12,8 @@ export default defineConfig({
         'scripts/share-images.ts',
         'scripts/notes.ts',
         'functions/api/contact.ts',
+        'scripts/owner.ts',
+        'scripts/importer.ts',
       ],
       reporter: ['text-summary'],
       reportsDirectory: 'coverage/scripts',

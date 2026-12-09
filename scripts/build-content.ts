@@ -3,15 +3,24 @@
 // projects.fixtures.json). Notes (FR-47) the same way from content/notes and
 // tests/fixtures/content/notes. Any validation error fails the build; warnings are printed.
 // Share images (FR-49) for every route → public/og/; the notes RSS feed → public/notes/rss.xml.
+// First of all, content/owner.yml → src/generated/owner.ts (scripts/owner.ts): the profile, the
+// site config and everything that imports them load only after it is written.
 // Fixture-only files (RSS, note share images) → tests/fixtures/.generated/, an asset of the
 // `fixtures` build only.
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { PROFILE } from '../src/content/profile';
-import { SITE } from '../src/content/site.config';
-import { loadNotes, rss } from './notes';
-import { checkMedia, loadProjects, placeholderProjects } from './projects';
-import { writeShareImages } from './share-images';
+import { OWNER_FILE, writeOwner } from './owner';
+
+const ownerErrors = writeOwner();
+for (const e of ownerErrors) console.error(`✗ ${e}`);
+if (ownerErrors.length) process.exit(1);
+console.log(`content: ${OWNER_FILE} → src/generated/owner.ts`);
+
+const { PROFILE } = await import('../src/content/profile');
+const { SITE } = await import('../src/content/site.config');
+const { loadNotes, rss } = await import('./notes');
+const { checkMedia, loadProjects, placeholderProjects } = await import('./projects');
+const { writeShareImages } = await import('./share-images');
 
 const sets = [
   {

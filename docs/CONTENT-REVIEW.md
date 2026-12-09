@@ -86,3 +86,9 @@ Every placeholder and every piece of copy Claude wrote. Placeholders stay until 
 | Privacy (FR-22, week 4) | board copy verbatim, filled from `SITE.services` (`[FORM SERVICE]`, `[PROVIDER]`) and `SITE.email`; "Last updated: [DATE]". Needs the owner's providers and a legal check; add Cloudflare Turnstile (spam check) to the form paragraph. `reviewed: false` |
 | 404 (FR-23, week 4) | board copy verbatim; avatar alt text written: "Illustration of {name}, head tilted, looking puzzled" / "… in sunglasses, head tilted, looking puzzled". `reviewed: false` |
 | Avatar likeness (week 4) | `src/app/avatar/avatar.config.ts`: board colours and shapes until the owner's reference photo arrives (skin, hair, brows, glasses, facial hair, shirt) |
+
+## Week 5 (reviewed: false)
+
+- `content/owner.yml`: the comments that explain each field.
+- `content/HOW-TO-ADD-CONTENT.md`: the owner's how-to.
+- Importer placeholders written into new project files: `[Describe screenshot N]` alt text, the case-study headings and the captions stub `[Captions to write before launch]`.

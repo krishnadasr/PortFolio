@@ -23,7 +23,8 @@
     "prepare": "husky",
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.spec.json --noEmit && tsc -p tsconfig.tools.json",
     "test:smoke": "playwright test --config playwright.smoke.config.ts",
-    "check:fast": "npm run lint && npm run content && npm run typecheck && npm test && npm run build && npm run test:smoke"
+    "check:fast": "npm run lint && npm run content && npm run typecheck && npm test && npm run build && npm run test:smoke",
+    "content:import": "tsx scripts/import-projects.ts"
   },
   "private": true,
   "type": "module",
@@ -70,6 +71,7 @@
     "pngjs": "^7.0.0",
     "prettier": "^3.8.1",
     "satori": "^0.64.3",
+    "sharp": "^0.35.6",
     "shiki": "^4.6.0",
     "stylelint": "^18.1.0",
     "stylelint-config-standard-scss": "^18.0.0",
@@ -77,6 +79,7 @@
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.0.0",
+    "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },
   "engines": {

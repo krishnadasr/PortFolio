@@ -1,0 +1,544 @@
+{
+  "SITE": {
+    "name": "[Your Name]",
+    "domain": "example.com",
+    "city": "[City, Kerala]",
+    "cityShort": "[City]",
+    "timezone": "Asia/Kolkata",
+    "email": "[you@email.com]",
+    "calLink": "https://cal.com/[you]",
+    "githubUrl": "https://github.com/[you]",
+    "linkedinUrl": "https://www.linkedin.com/in/[you]",
+    "whatsappUrl": "https://wa.me/[number]",
+    "resumeUrl": "/resume.pdf",
+    "turnstileSiteKey": "1x00000000000000000000AA",
+    "services": {
+      "form": "[FORM SERVICE]",
+      "analytics": "[PROVIDER]"
+    }
+  },
+  "PROFILE": {
+    "name": "[Your Name]",
+    "nameLines": ["[Your", "Name]"],
+    "monogram": "YN",
+    "availability": {
+      "text": "Open to freelance projects & full-time roles",
+      "short": "Open to freelance & full-time"
+    },
+    "roleLine": [
+      {
+        "text": "Web developer building "
+      },
+      {
+        "text": "fast, revenue-ready websites",
+        "tone": "text"
+      },
+      {
+        "text": " and web apps",
+        "desktopOnly": true
+      },
+      {
+        "text": " that "
+      },
+      {
+        "text": "earn.",
+        "tone": "acc"
+      }
+    ],
+    "roleLineShort": [
+      {
+        "text": "Web developer building "
+      },
+      {
+        "text": "fast, revenue-ready websites",
+        "tone": "text"
+      },
+      {
+        "text": " that "
+      },
+      {
+        "text": "earn.",
+        "tone": "acc"
+      }
+    ],
+    "ctaPrimary": "Hire me for a project",
+    "ctaSecondary": "I’m hiring",
+    "speedProof": {
+      "lead": {
+        "text": "THIS PAGE LOADED IN",
+        "short": "LOADED IN"
+      },
+      "tail": {
+        "text": "MEASURED IN YOUR BROWSER",
+        "short": "YOUR BROWSER"
+      }
+    },
+    "avatarLabel": {
+      "dark": "Animated illustration of [Your Name] waving",
+      "light": "Animated illustration of [Your Name] in sunglasses"
+    },
+    "chips": [
+      {
+        "text": "<angular />",
+        "show": true,
+        "loop": "float2",
+        "position": "top-left"
+      },
+      {
+        "text": "Lighthouse ",
+        "accent": "100",
+        "show": true,
+        "loop": "float",
+        "position": "mid-right"
+      },
+      {
+        "text": "LCP 0.9s ✓",
+        "show": true,
+        "loop": "float2",
+        "position": "bottom-left"
+      }
+    ],
+    "nav": [
+      {
+        "label": "About",
+        "id": "about"
+      },
+      {
+        "label": "Work",
+        "id": "work"
+      },
+      {
+        "label": "Services",
+        "id": "services"
+      },
+      {
+        "label": "Notes",
+        "id": "notes"
+      },
+      {
+        "label": "Contact",
+        "id": "contact"
+      }
+    ],
+    "marquee": {
+      "label": "Skills",
+      "words": [
+        "ANGULAR",
+        "TYPESCRIPT",
+        "SCSS",
+        "NODE.JS",
+        "SEO",
+        "CORE WEB VITALS",
+        "ACCESSIBILITY",
+        "PERFORMANCE"
+      ]
+    },
+    "about": {
+      "label": "01 — ABOUT",
+      "heading": {
+        "lead": {
+          "text": "I design and build websites that ",
+          "short": "I build websites that "
+        },
+        "muted": "load fast, rank well and",
+        "tail": " turn visitors into customers."
+      },
+      "bio": {
+        "text": [
+          "[Bio paragraph 1 — your background and what you love about building for the web.]",
+          "[Bio paragraph 2 — how you work: clear plans, design first, honest timelines.]"
+        ],
+        "short": "[Bio paragraph — background and how you work.]"
+      },
+      "stats": [
+        {
+          "value": "[X]",
+          "plus": true,
+          "label": {
+            "text": "Years building for the web",
+            "short": "Years on the web"
+          }
+        },
+        {
+          "value": "[X]",
+          "label": {
+            "text": "Websites and web apps shipped",
+            "short": "Sites shipped"
+          }
+        },
+        {
+          "value": "[9X]",
+          "label": {
+            "text": "Average Lighthouse score"
+          },
+          "desktopOnly": true
+        }
+      ]
+    },
+    "howIWork": {
+      "label": "HOW I WORK",
+      "name": "How I work",
+      "heading": "Five steps. No surprises.",
+      "hint": "LIGHTS UP AS YOU SCROLL",
+      "fallback": "5 STEPS"
+    },
+    "steps": [
+      {
+        "n": "01",
+        "name": "Plan",
+        "text": "Goals, audience and how the site will earn.",
+        "short": "goals and how the site earns"
+      },
+      {
+        "n": "02",
+        "name": "Design",
+        "text": "Wireframes, then a visual design you approve.",
+        "short": "wireframes, then visuals"
+      },
+      {
+        "n": "03",
+        "name": "Build",
+        "text": "Clean Angular code, fast by default.",
+        "short": "clean, fast Angular"
+      },
+      {
+        "n": "04",
+        "name": "Test",
+        "text": "Speed, accessibility and every screen size.",
+        "short": "speed and accessibility"
+      },
+      {
+        "n": "05",
+        "name": "Launch",
+        "text": "Domain, analytics, search and handover.",
+        "short": "live, tracked, handed over"
+      }
+    ],
+    "recruiters": {
+      "label": "FOR RECRUITERS",
+      "heading": "Everything you need in 10 seconds.",
+      "resume": "Download resume ↓",
+      "copyEmail": "Copy email",
+      "copied": "Copied ✓",
+      "announce": "Email copied"
+    },
+    "facts": [
+      {
+        "k": {
+          "text": "LOOKING FOR"
+        },
+        "v": {
+          "text": "[Frontend / Angular role]",
+          "short": "[Angular role]"
+        }
+      },
+      {
+        "k": {
+          "text": "AVAILABLE"
+        },
+        "v": {
+          "text": "[Immediately / 30 days]",
+          "short": "[Immediately]"
+        }
+      },
+      {
+        "k": {
+          "text": "LOCATION"
+        },
+        "v": {
+          "text": "[City] · Remote OK",
+          "short": "[City] · Remote"
+        }
+      },
+      {
+        "k": {
+          "text": "CORE STACK",
+          "short": "STACK"
+        },
+        "v": {
+          "text": "Angular · TypeScript · SCSS",
+          "short": "Angular · TS · SCSS"
+        }
+      }
+    ],
+    "servicesSection": {
+      "label": "03 — SERVICES",
+      "heading": "What I can build for you",
+      "includes": "WHAT YOU GET",
+      "timeline": {
+        "text": "TYPICAL TIMELINE",
+        "short": "TIMELINE"
+      },
+      "price": {
+        "text": "STARTING FROM",
+        "short": "FROM"
+      },
+      "cta": "Start this project"
+    },
+    "services": [
+      {
+        "n": "01",
+        "name": {
+          "text": "[Business websites]"
+        },
+        "line": "[One-line outcome: a fast site that brings you enquiries.]",
+        "includes": ["[5–8 pages]", "SEO setup", "Analytics", "Contact form", "30 days support"],
+        "timeline": "[2–4 weeks]",
+        "price": "[₹ XX,XXX]"
+      },
+      {
+        "n": "02",
+        "name": {
+          "text": "[Web apps]"
+        },
+        "line": "[Dashboards, portals and tools]"
+      },
+      {
+        "n": "03",
+        "name": {
+          "text": "[SEO-ready content sites]",
+          "short": "[SEO-ready sites]"
+        },
+        "line": "[Built to rank and earn]"
+      },
+      {
+        "n": "04",
+        "name": {
+          "text": "[Landing pages]"
+        },
+        "line": "[One page, one goal, fast]"
+      }
+    ],
+    "skills": [
+      {
+        "name": {
+          "text": "Frontend"
+        },
+        "items": ["Angular", "TypeScript", "Signals/RxJS", "SCSS", "HTML/CSS"],
+        "short": ["Angular", "TypeScript", "Signals", "SCSS"]
+      },
+      {
+        "name": {
+          "text": "Backend"
+        },
+        "items": ["Node.js", "REST APIs", "Firebase"],
+        "short": ["Node.js", "REST APIs", "Firebase"]
+      },
+      {
+        "name": {
+          "text": "SEO & Performance"
+        },
+        "items": ["Core Web Vitals", "Schema", "Lighthouse", "Analytics"],
+        "short": ["Core Web Vitals", "Schema", "Lighthouse"]
+      },
+      {
+        "name": {
+          "text": "Tools & DevOps",
+          "short": "Tools"
+        },
+        "items": ["Git", "Docker", "Cloudflare", "Vercel", "Figma"],
+        "short": ["Git", "Docker", "Cloudflare", "Figma"]
+      }
+    ],
+    "kindWords": {
+      "label": "04 — KIND WORDS",
+      "heading": "What clients say"
+    },
+    "notes": {
+      "label": "05 — NOTES",
+      "heading": "Writing on speed, SEO and sites that sell",
+      "all": "All notes",
+      "read": "Read",
+      "allNotes": "← ALL NOTES",
+      "newer": "← NEWER",
+      "older": "OLDER →",
+      "regions": {
+        "more": "More notes"
+      },
+      "pageDescription": "Notes on fast websites, SEO and building sites that sell."
+    },
+    "work": {
+      "label": "02 — SELECTED WORK",
+      "heading": "Projects I’ve shipped",
+      "filtersLabel": "Filter projects by type",
+      "viewLabel": "Project view",
+      "all": "All",
+      "grid": "Grid",
+      "list": "List",
+      "featured": "FEATURED",
+      "readCaseStudy": "Read case study",
+      "viewAll": "View all projects →",
+      "loadMore": "Load more projects",
+      "empty": "No projects of this type yet.",
+      "count": "{n} projects",
+      "playing": "▶ PLAYING",
+      "allWork": "← ALL WORK",
+      "live": "Visit live site ↗",
+      "code": "Code ↗",
+      "walkthrough": "WALKTHROUGH",
+      "playWalkthrough": "Play walkthrough video",
+      "playPreview": "Play preview",
+      "keyFeatures": "Key features",
+      "techStack": "Tech stack",
+      "previous": "← PREVIOUS",
+      "next": "NEXT →",
+      "galleryHint": {
+        "desktop": "DESKTOP SCREENSHOT · CLICK TO ENLARGE",
+        "mobile": "MOBILE VIEW",
+        "detail": "DETAIL"
+      },
+      "facts": {
+        "role": "ROLE",
+        "timeline": "TIMELINE",
+        "type": "TYPE",
+        "stack": "STACK"
+      },
+      "regions": {
+        "results": "Results",
+        "story": "Case study",
+        "more": "More projects",
+        "gallery": "Screenshots"
+      },
+      "lightbox": {
+        "label": "Screenshot viewer",
+        "close": "Close",
+        "prev": "Previous screenshot",
+        "next": "Next screenshot",
+        "counter": "{i} of {n}"
+      },
+      "cta": {
+        "heading": ["Need something", "like this?"],
+        "button": "Start a project →"
+      },
+      "pageDescription": "Websites, web apps, landing pages and shops I have designed and built, with the results."
+    },
+    "testimonials": [],
+    "logos": [],
+    "now": {
+      "building": "[X]",
+      "learning": "[Y]",
+      "reading": "[Z]"
+    },
+    "share": {
+      "label": "WEB DEVELOPER",
+      "caseStudy": "CASE STUDY",
+      "home": "Fast, revenue-ready websites and web apps that earn.",
+      "work": "Websites, web apps, landing pages and shops.",
+      "privacy": "What this site collects, and why.",
+      "notFound": "This page moved or never existed.",
+      "note": "NOTE",
+      "notes": "Writing on speed, SEO and sites that sell."
+    },
+    "footer": {
+      "builtWith": "Built with Angular",
+      "commandHint": "anywhere",
+      "backToTop": "Back to top ↑"
+    },
+    "mobileMenu": {
+      "contactLine": "GitHub · LinkedIn · Email",
+      "themeLabel": "Theme"
+    },
+    "contact": {
+      "label": "06 — CONTACT",
+      "heading": "Let’s build something that",
+      "headingAcc": "earns.",
+      "timeIntro": "It’s",
+      "timeIn": "in",
+      "replyLong": "I reply within [24] hours",
+      "replyShort": "replies in [24] h",
+      "book": "Book a 15-min call",
+      "copyEmail": "Copy email",
+      "copied": "Copied ✓",
+      "copiedAnnounce": "Email address copied",
+      "emailRow": "Email · copy",
+      "intro": "Prefer writing? Send a message.",
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "lookingFor": "I’m looking for",
+      "types": {
+        "website": "A website",
+        "web-app": "A web app",
+        "landing-page": "A landing page",
+        "hire": "A full-time hire"
+      },
+      "choose": "Choose one",
+      "budget": "Budget (optional)",
+      "budgetPlaceholder": "[Budget range]",
+      "budgets": [],
+      "message": "Message",
+      "messagePlaceholder": "Tell me about your project or role",
+      "send": "Send message →",
+      "sending": "Sending…",
+      "honeypot": "Leave this empty",
+      "errors": {
+        "name": "Enter your name (2–80 characters).",
+        "email": "Enter a full email, like",
+        "type": "Choose what you’re looking for.",
+        "messageShort": "Tell me a bit more: at least 20 characters.",
+        "messageLong": "Keep it under 2000 characters.",
+        "budget": "Keep the budget under 60 characters.",
+        "summary": "Please fix: {fields}."
+      },
+      "success": "Thanks — I’ll reply within [24] hours.",
+      "failure": "Something went wrong. Email me directly:",
+      "noScript": "The form needs JavaScript for its spam check. Email me directly:"
+    },
+    "commandMenu": {
+      "label": "Command menu",
+      "placeholder": "Type a command",
+      "esc": "ESC",
+      "groups": {
+        "actions": "ACTIONS",
+        "goto": "GO TO",
+        "projects": "PROJECTS",
+        "notes": "NOTES",
+        "links": "LINKS"
+      },
+      "copyEmail": "Copy email",
+      "book": "Book a 15-min call",
+      "themeTo": {
+        "light": "Switch to light theme",
+        "dark": "Switch to dark theme"
+      },
+      "resume": "Download resume",
+      "allWork": "All projects",
+      "copied": "Email address copied",
+      "keys": "↑↓ MOVE · ↵ OPEN",
+      "loads": "LOADS ONLY WHEN OPENED",
+      "sizeKb": 5,
+      "noResults": "No results for “{q}”"
+    },
+    "greeting": {
+      "hello": "Hi, fellow developer 👋",
+      "stack": "Built with Angular (zoneless, prerendered), SCSS and a little GSAP. No UI kit.",
+      "repo": "The code is on GitHub:",
+      "available": "Open to freelance projects and full-time roles. Say hello:"
+    },
+    "notFound": {
+      "title": "404",
+      "text": "This page doesn’t exist. Let’s get you back.",
+      "cta": "Back to home",
+      "avatarDark": "Illustration of [Your Name], head tilted, looking puzzled",
+      "avatarLight": "Illustration of [Your Name] in sunglasses, head tilted, looking puzzled"
+    },
+    "privacy": {
+      "updated": "Last updated: [DATE]",
+      "title": "Privacy policy",
+      "sections": [
+        {
+          "heading": "What the contact form collects",
+          "text": "[Name, email, project type, budget, message — sent to {form}, used only to reply.]"
+        },
+        {
+          "heading": "Analytics",
+          "text": "[Cookie-free analytics by {analytics}; no personal profiles.]"
+        },
+        {
+          "heading": "Contact",
+          "text": "{email}"
+        }
+      ]
+    }
+  }
+}

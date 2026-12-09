@@ -403,3 +403,32 @@ export interface SiteConfig {
   /** Services the privacy policy names (FR-22): switching one updates the policy text. */
   services: { form: string; analytics: string };
 }
+
+/**
+ * Everything the owner provides, generated from content/owner.yml by `npm run content`
+ * (scripts/owner.ts → src/generated/owner.ts). `site.config.ts` and `profile.ts` re-export it.
+ */
+export interface Owner {
+  site: SiteConfig;
+  profile: Pick<
+    Profile,
+    | 'nameLines'
+    | 'monogram'
+    | 'availability'
+    | 'roleLine'
+    | 'roleLineShort'
+    | 'facts'
+    | 'now'
+    | 'skills'
+    | 'services'
+    | 'testimonials'
+    | 'logos'
+  > & {
+    bio: Profile['about']['bio'];
+    stats: Profile['about']['stats'];
+    marqueeWords: string[];
+    budgets: string[];
+    /** Contact copy that carries the reply time. */
+    reply: { long: string; short: string; success: string };
+  };
+}

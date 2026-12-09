@@ -44,8 +44,8 @@ describe('MagneticDirective', () => {
     expect(x).toBeGreaterThan(0);
     expect(x).toBeLessThanOrEqual(MAGNET_MAX);
     a.dispatchEvent(new PointerEvent('pointerleave'));
-    await new Promise((r) => setTimeout(r, 600));
-    expect(a.style.translate).toBe('');
+    // The spring-back is a rAF lerp: poll for its end state instead of assuming a frame count.
+    await vi.waitFor(() => expect(a.style.translate).toBe(''), { timeout: 2000, interval: 50 });
     f.destroy();
   });
 });
