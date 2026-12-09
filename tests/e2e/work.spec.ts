@@ -49,7 +49,7 @@ async function pick(page: Page, name: string, count: number): Promise<void> {
 test.describe('Task 1 · pipeline output', () => {
   test('one prerendered page per project, no content tooling in browser chunks', async ({}, info) => {
     test.skip(once(info.project.name), 'file check once');
-    for (const slug of SLUGS) expect(existsSync(join(DIST, 'work', slug, 'index.html'))).toBe(true);
+    for (const slug of SLUGS) expect(existsSync(join(DIST, 'work', `${slug}.html`))).toBe(true);
     const js = readdirSync(DIST).filter((f) => f.endsWith('.js'));
     for (const f of js) {
       const src = readFileSync(join(DIST, f), 'utf8');

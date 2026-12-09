@@ -13,6 +13,7 @@ import {
 import { PROFILE } from '@content/profile';
 import type { Project } from '@content/types';
 import { PeekService, type Peekable } from '@core/peek.service';
+import { AnalyticsService } from '@core/analytics.service';
 import { clock, srcset } from '@core/media';
 
 export type FrameVariant = 'featured' | 'card' | 'preview';
@@ -42,6 +43,7 @@ export class FrameComponent implements Peekable {
   readonly inView = input(false);
 
   private readonly peeks = inject(PeekService);
+  private readonly analytics = inject(AnalyticsService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly video = viewChild<ElementRef<HTMLVideoElement>>('video');
   protected readonly playing = signal(false);
@@ -83,6 +85,7 @@ export class FrameComponent implements Peekable {
     const src = v.canPlayType('video/webm; codecs="vp9"') ? peek.webm : peek.mp4;
     if (v.getAttribute('src') !== src) v.src = src; // the List preview reuses one frame per row
     this.playing.set(true);
+    this.analytics.once('peek_play');
     v.play().catch(() => this.playing.set(false));
   }
 

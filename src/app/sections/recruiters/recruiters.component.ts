@@ -11,6 +11,8 @@ import { PROFILE } from '@content/profile';
 import { SITE } from '@content/site.config';
 import { ClipboardService } from '@core/clipboard.service';
 import { RevealDirective } from '@shared/directives/reveal.directive';
+import { TrackDirective } from '@shared/directives/track.directive';
+import { AnalyticsService } from '@core/analytics.service';
 
 /** How long "Copied ✓" stays before the label returns. */
 export const COPIED_MS = 2000;
@@ -21,7 +23,7 @@ export const COPIED_MS = 2000;
  */
 @Component({
   selector: 'pf-recruiters',
-  imports: [RevealDirective],
+  imports: [RevealDirective, TrackDirective],
   templateUrl: './recruiters.component.html',
   styleUrl: './recruiters.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -34,6 +36,7 @@ export class RecruitersComponent {
   /** idle → copied (2 s) → idle; failed shows the address as text. */
   protected readonly state = signal<'idle' | 'copied' | 'failed'>('idle');
   private readonly clipboard = inject(ClipboardService);
+  private readonly analytics = inject(AnalyticsService);
   private timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
@@ -41,6 +44,7 @@ export class RecruitersComponent {
   }
 
   protected async copyEmail(): Promise<void> {
+    this.analytics.track('copy_email');
     const ok = await this.clipboard.copy(SITE.email);
     clearTimeout(this.timer);
     this.state.set(ok ? 'copied' : 'failed');

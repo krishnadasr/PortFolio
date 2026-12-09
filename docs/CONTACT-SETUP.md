@@ -11,7 +11,7 @@ It replies with JSON `{ ok }` and a status of 200, 400, 403 or 502. A browser wi
 ## 1. Turnstile (spam check)
 
 1. In the Cloudflare dashboard, go to **Turnstile → Add widget**. Set the hostname to your domain and the widget mode to **Managed**.
-2. Put the **site key** (public) in `SITE.turnstileSiteKey` (`src/content/site.config.ts`). It ships with Cloudflare's test key, `1x00000000000000000000AA`, which always passes.
+2. Put the **site key** (public) in `providers.turnstileSiteKey` in `content/owner.yml`. It ships with Cloudflare's test key, `1x00000000000000000000AA`, which always passes.
 3. Put the **secret key** in the Pages environment variable `TURNSTILE_SECRET` (type: secret).
 
 Test keys (Cloudflare docs, "Turnstile → Testing"). Test secrets only accept the dummy token `XXXX.DUMMY.TOKEN.XXXX`:
@@ -38,12 +38,7 @@ The message's `reply_to` is the visitor's email, so you can reply straight from 
 
 ## 3. Rate limit (Cloudflare WAF)
 
-Add this under **Security → WAF → Rate limiting rules**:
-- **If** URI Path equals `/api/contact` **and** Request Method equals `POST`;
-- **rate** 5 requests per 10 minutes per IP;
-- **then** Block for 10 minutes.
-
-The free plan allows one rate-limiting rule, and this is the one to use.
+The free plan allows one rate-limiting rule, so a single rule covers `/api/contact` and the analytics endpoint `/api/event` together. The rule and the paid-plan alternative are in `docs/DEPLOY.md` §5 (Week 5).
 
 ## 4. Local run
 

@@ -13,6 +13,7 @@ import { PROFILE } from '@content/profile';
 import { PROJECTS } from '@content/projects';
 import { SITE } from '@content/site.config';
 import { ClipboardService } from '@core/clipboard.service';
+import { AnalyticsService } from '@core/analytics.service';
 import { ThemeService } from '@core/theme.service';
 import { GROUP_ORDER, buildCommands, filterCommands, step, type Command } from './commands';
 
@@ -34,6 +35,7 @@ export class CommandMenuComponent {
   protected readonly copy = PROFILE.commandMenu;
   private readonly theme = inject(ThemeService);
   private readonly clipboard = inject(ClipboardService);
+  private readonly analytics = inject(AnalyticsService);
   private readonly doc = inject(DOCUMENT);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly input = viewChild.required<ElementRef<HTMLInputElement>>('input');
@@ -152,11 +154,14 @@ export class CommandMenuComponent {
       return;
     }
     if (r.kind === 'copy-email') {
+      this.analytics.track('copy_email');
       const ok = await this.clipboard.copy(SITE.email);
       this.announce.set(ok ? this.copy.copied : SITE.email);
       this.close();
       return;
     }
+    if (c.id === 'book') this.analytics.track('book_call_click');
+    if (c.id === 'resume') this.analytics.track('resume_download');
     this.close();
     // A real link, so the site's own link handling (same-page anchors, Lenis) applies.
     const a = this.doc.createElement('a');

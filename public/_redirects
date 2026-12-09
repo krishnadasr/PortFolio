@@ -1,1 +1,6 @@
-# Cloudflare Pages redirects (none yet). Unknown paths fall through to /404.html.
+# Cloudflare Pages redirects (week-5 Task 3; checked by scripts/headers.spec.ts).
+# Canonical URLs have no trailing slash; postbuild appends a `/route/ /route 301` line for every
+# prerendered route, and `/resume` → the resume file named in owner.yml.
+# www → apex is a Bulk Redirect in the Cloudflare dashboard (docs/DEPLOY.md).
+# Unknown paths fall through to /404.html.
+/index.html / 301

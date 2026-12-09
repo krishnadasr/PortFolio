@@ -39,3 +39,12 @@ npm-debug.log
 /tests/fixtures/.generated/
 /public/notes/
 .dev.vars
+
+# Generated icon set + manifest from owner.yml's monogram (npm run content, scripts/icons.ts)
+/public/favicon.ico
+/public/favicon.svg
+/public/favicon-32.png
+/public/apple-touch-icon.png
+/public/icon-192.png
+/public/icon-512.png
+/public/manifest.webmanifest

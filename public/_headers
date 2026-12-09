@@ -1,19 +1,56 @@
-# Cloudflare Pages headers. script-src hashes: inline theme bootstrap + Angular event-replay/beasties
-# inline scripts. `npm run build` fails if a hash here no longer matches (scripts/postbuild.ts);
-# print the current ones with `npx tsx scripts/csp-hash.ts`.
+# Cloudflare Pages headers (week-5 Task 3; checked by scripts/headers.spec.ts).
+# script-src hashes: the inline theme bootstrap (src/index.html) + Angular's event-replay and
+# critical-CSS inline scripts. `npm run build` fails if a hash here no longer matches
+# (scripts/postbuild.ts); print the current ones with `npx tsx scripts/csp-hash.ts`.
+# style-src 'unsafe-inline': Angular adds component <style> tags at runtime, the critical-CSS
+# inliner writes a <style> block, and templates bind style="--i: n" (DECISIONS week-5 #24).
+# media-src gains the walkthrough host from owner.yml (providers.videoHost) at build time.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-+KxdU5HxjtK9efrXbUdmPdRIVwe1UGH2a741EtHr0Ko=' 'sha256-VM2mZqyEQZoLzoTrp5EigFvzQ0+f1wSeBuoOn95WHCg=' 'sha256-bzlvw+Pu0YhY97N6hHjJbz8XEJc3pWWVVj9QJQ/IDGM=' 'sha256-LMY6wYoFV9I4wWzxaq1N/dTpl4iurQktw706UCHK3vM=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
-  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-+KxdU5HxjtK9efrXbUdmPdRIVwe1UGH2a741EtHr0Ko=' 'sha256-VM2mZqyEQZoLzoTrp5EigFvzQ0+f1wSeBuoOn95WHCg=' 'sha256-bzlvw+Pu0YhY97N6hHjJbz8XEJc3pWWVVj9QJQ/IDGM=' 'sha256-LMY6wYoFV9I4wWzxaq1N/dTpl4iurQktw706UCHK3vM=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
   X-Frame-Options: DENY
 
-/fonts/*
-  Cache-Control: public, max-age=31536000, immutable
-
+# Caching. Pages joins repeated headers with a comma, so each path gets Cache-Control from one
+# rule only: none on /* above.
+# Hashed bundles (Angular output, root folder) and fonts: forever.
 /*.js
   Cache-Control: public, max-age=31536000, immutable
 
 /*.css
   Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Project media and share images: 30 days (file names are not hashed).
+/media/*
+  Cache-Control: public, max-age=2592000
+
+/og/*
+  Cache-Control: public, max-age=2592000
+
+# HTML and the feed: always revalidate, so a deploy shows at once.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/work
+  Cache-Control: public, max-age=0, must-revalidate
+
+/work/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/notes
+  Cache-Control: public, max-age=0, must-revalidate
+
+/notes/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/privacy
+  Cache-Control: public, max-age=0, must-revalidate

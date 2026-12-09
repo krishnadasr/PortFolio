@@ -2,6 +2,7 @@ import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { OG_SIZE, ogPath } from '@content/og';
 import { SITE } from '@content/site.config';
+import type { SiteConfig } from '@content/types';
 
 export interface PageSeo {
   title: string;
@@ -11,6 +12,16 @@ export interface PageSeo {
   noindex?: boolean;
   /** RSS feed path, advertised as <link rel="alternate"> (notes pages). */
   feed?: string;
+}
+
+/** Search-engine ownership meta tags (owner.yml `verification`); only the ones that are set. */
+export function verificationTags(
+  v: SiteConfig['verification'],
+): { name: string; content: string }[] {
+  return [
+    { name: 'google-site-verification', content: v?.google ?? '' },
+    { name: 'msvalidate.01', content: v?.bing ?? '' },
+  ].filter((t) => t.content);
 }
 
 export function absoluteUrl(path: string): string {
@@ -47,6 +58,7 @@ export class SeoService {
       const attr = key.startsWith('og:') ? 'property' : 'name';
       this.meta.updateTag({ [attr]: key, content }, `${attr}="${key}"`);
     }
+    for (const t of verificationTags(SITE.verification)) this.meta.updateTag(t, `name="${t.name}"`);
     if (page.noindex) this.meta.updateTag({ name: 'robots', content: 'noindex' });
     else this.meta.removeTag('name="robots"');
     this.link('canonical', url);

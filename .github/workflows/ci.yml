@@ -1,15 +1,45 @@
 name: CI
 
+# Testing cadence (CLAUDE.md §2, owner decision 2026-12-09):
+# - `fast`: npm run check:fast on every push and pull request.
+# - `full` + `lighthouse`: every suite, on demand (Actions → Run workflow, or
+#   `gh workflow run ci.yml --ref <branch>`) and on pull requests labelled `full-test`.
 on:
   push:
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  workflow_dispatch:
 
 concurrency:
-  group: ci-${{ github.ref }}
+  # Per event type: a push must not cancel an on-demand `full` run (workflow_dispatch) on the same branch.
+  group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  check:
+  fast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run check:fast
+      - name: Upload smoke report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  full:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'full-test')
     # Windows: the committed screenshot baselines and design references are rendered on Windows.
     runs-on: windows-latest
     timeout-minutes: 60
@@ -54,6 +84,7 @@ jobs:
   # The Lighthouse gate (week-4 Task 0): a clean Linux runner, 5 runs, median, budgets from .lighthouserc.json.
   # Local Lighthouse is informative only (npm run lhci:local), because local TBT swings with machine load.
   lighthouse:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'full-test')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

@@ -85,7 +85,10 @@ test.describe('desktop, fine pointer', () => {
         .evaluate(
           (el) =>
             new Promise<void>((r) =>
-              el.addEventListener('transitionstart', (e) => e.propertyName === 'opacity' && r()),
+              el.addEventListener(
+                'transitionstart',
+                (e) => (e as TransitionEvent).propertyName === 'opacity' && r(),
+              ),
             ),
         );
       await page.locator('.hdr__theme').click();

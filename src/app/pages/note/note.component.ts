@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  untracked,
+} from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -8,6 +15,7 @@ import { PROFILE } from '@content/profile';
 import { SITE } from '@content/site.config';
 import type { Note, NoteBodies } from '@content/types';
 import { SeoService, absoluteUrl } from '@core/seo.service';
+import { AnalyticsService } from '@core/analytics.service';
 import { CtaBandComponent } from '@shared/cta-band/cta-band.component';
 import bodies from '../../../generated/note-bodies.json';
 
@@ -58,6 +66,11 @@ export class NoteComponent {
   protected readonly older = computed(() => noteBySlug(this.note()?.older ?? ''));
 
   constructor() {
+    // One count per page shown (also when prev/next swaps the slug in place). Browser only.
+    const analytics = inject(AnalyticsService);
+    effect(() => {
+      if (this.note()) untracked(() => analytics.track('note_view'));
+    });
     const n = this.note();
     if (n)
       inject(SeoService).set({

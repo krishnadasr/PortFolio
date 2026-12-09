@@ -179,13 +179,22 @@ No new deviations without a decision. These are this week's approved differences
   - testimonials;
   - the domain.
 
-## 6. Proposed Week 5 scope (ROADMAP week 5, Hardening)
+## 6. Next weeks (updated 2026-12-09: development first, hardening moved to Week 6)
+
+**Owner decision:** Week 5 builds the remaining features. The hardening below moves to Week 6, together with this week's open test items: the `how-i-work` unit test that fails on CI, and the CI Lighthouse table above. The full list is in `docs/ROADMAP.md`, under "Moved to Week 6".
+
+**Week 5 (development only):**
+- analytics beacon + conversion events (CONV-2, CONV-3);
+- `_headers` / `_redirects`;
+- Cloudflare Pages + Pages Function environment docs;
+- the strict placeholder check script.
+
+**Moved to Week 6** (originally proposed for Week 5):
 
 - **First:** keep CI green, and get the Lighthouse medians under budget with headroom (TBT ≤ 150 ms on `/` and a project page).
 - **BLOCKERS #1:** report the Angular event-replay hand-over upstream with the repro. Look for an app-side way to cover a click that never reaches the queue.
 - **BLOCKERS #2:** capture a WebKit crash log and report it.
 - **Security headers:** a final review of the CSP and other headers. Test the Pages Function's rate limit and honeypot on a preview deployment once the owner has set up Cloudflare.
-- **Analytics:** the Cloudflare Web Analytics beacon after idle, plus conversion events.
 - **Avatar likeness:** a pass once the photo arrives.
 - **Accessibility:** an axe scan of the contact form in its error and success states.
 - **Launch checklist:** a first draft (`docs/LAUNCH-CHECKLIST.md`).

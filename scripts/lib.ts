@@ -1,4 +1,6 @@
 // Pure helpers shared by the build/check scripts (unit-tested in lib.spec.ts).
+import { readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 
@@ -28,9 +30,26 @@ export function routeOf(file: string): string {
   return `/${r}`.replace(/\/$/, '') || '/';
 }
 
-export function sitemap(origin: string, routes: string[]): string {
+/** The content files a route is built from (its sitemap `lastmod` is their latest git date). */
+export function routeSources(route: string): string[] {
+  const m = /^\/(work|notes)(?:\/([\w-]+))?$/.exec(route);
+  const dir = m?.[1] === 'work' ? 'content/projects' : 'content/notes';
+  if (m?.[2]) return [`${dir}/${m[2]}.md`];
+  if (m) return [dir];
+  return ['content/owner.yml', 'src/content/profile.ts'];
+}
+
+/** `lastmod`: an ISO date per route (YYYY-MM-DD). Routes without one are listed without it. */
+export function sitemap(
+  origin: string,
+  routes: string[],
+  lastmod: Record<string, string> = {},
+): string {
   const urls = routes
-    .map((r) => `  <url><loc>${origin}${r === '/' ? '/' : r}</loc></url>`)
+    .map((r) => {
+      const mod = lastmod[r] ? `<lastmod>${lastmod[r]}</lastmod>` : '';
+      return `  <url><loc>${origin}${r === '/' ? '/' : r}</loc>${mod}</url>`;
+    })
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
@@ -115,4 +134,53 @@ export function placeholderTestimonials(
   list: readonly { name: string; source: string }[],
 ): string[] {
   return list.filter((t) => t.source === 'placeholder').map((t) => t.name);
+}
+
+/** Every prerendered page in a dist folder: `index.html` files and flattened `<route>.html` files. */
+export function pageFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    if (statSync(p).isDirectory()) return pageFiles(p);
+    return f.endsWith('.html') && f !== 'index.csr.html' ? [p] : [];
+  });
+}
+
+/**
+ * Cloudflare Pages serves `x/index.html` at `/x/` and redirects `/x` there; it serves `x.html` at
+ * `/x` and redirects `/x/` there. The canonical URLs have no trailing slash, so every page but the
+ * root moves to `<route>.html` ("privacy/index.html" → "privacy.html"). Null: leave it.
+ */
+export function flatPath(rel: string): string | null {
+  const r = rel.replace(/\\/g, '/');
+  return r !== 'index.html' && r.endsWith('/index.html')
+    ? r.replace(/\/index\.html$/, '.html')
+    : null;
+}
+
+/** `_redirects` lines sending the trailing-slash form of each route to the canonical one. */
+export function slashRedirects(routes: string[]): string {
+  return routes
+    .filter((r) => r !== '/')
+    .map((r) => `${r}/ ${r} 301`)
+    .join('\n');
+}
+
+/** CSP `media-src` plus an external video host (owner.yml `providers.videoHost`), if any. */
+export function withMediaHost(headers: string, host?: string): string {
+  return host
+    ? headers.replace("media-src 'self'", `media-src 'self' ${new URL(host).origin}`)
+    : headers;
+}
+
+/** RFC 9116 security.txt, valid for one year from `now`. */
+export function securityTxt(origin: string, email: string, now: Date): string {
+  const expires = new Date(now);
+  expires.setUTCFullYear(expires.getUTCFullYear() + 1);
+  return [
+    `Contact: mailto:${email}`,
+    `Expires: ${expires.toISOString().replace(/\.\d{3}Z$/, 'Z')}`,
+    'Preferred-Languages: en',
+    `Canonical: ${origin}/.well-known/security.txt`,
+    '',
+  ].join('\n');
 }

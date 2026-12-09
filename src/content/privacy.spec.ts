@@ -6,7 +6,7 @@ describe('privacySections (FR-22)', () => {
   it('renders the Utility board text from SITE', () => {
     expect(privacySections(PROFILE.privacy, SITE).map((s) => s.text)).toEqual([
       '[Name, email, project type, budget, message — sent to [FORM SERVICE], used only to reply.]',
-      '[Cookie-free analytics by [PROVIDER]; no personal profiles.]',
+      '[Cookie-free analytics by [PROVIDER]; no personal profiles.] A few clicks (like “Hire me” or “Copy email”) are counted anonymously on this site’s own server: only the event name and the page, nothing about you.',
       SITE.email,
     ]);
   });

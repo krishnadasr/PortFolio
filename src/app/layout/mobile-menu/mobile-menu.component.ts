@@ -13,6 +13,7 @@ import { PROFILE } from '@content/profile';
 import { NAV } from '@content/notes';
 import { SITE } from '@content/site.config';
 import { ICON } from '@shared/icons/icons';
+import { TrackDirective } from '@shared/directives/track.directive';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -26,6 +27,7 @@ export function trapIndex(current: number, count: number, back: boolean): number
 /** FR-3 mobile menu: modal dialog, Esc / close / link tap closes, focus trapped and restored, body locked. */
 @Component({
   selector: 'pf-mobile-menu',
+  imports: [TrackDirective],
   templateUrl: './mobile-menu.component.html',
   styleUrl: './mobile-menu.component.scss',
   host: { '(keydown)': 'onKeydown($event)' },

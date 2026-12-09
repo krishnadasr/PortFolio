@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { DOCUMENT } from '@angular/core';
 import { SITE } from '@content/site.config';
-import { SeoService, absoluteUrl } from './seo.service';
+import { SeoService, absoluteUrl, verificationTags } from './seo.service';
 
 describe('SeoService', () => {
   it('builds absolute urls on the configured domain', () => {
@@ -42,5 +42,23 @@ describe('SeoService', () => {
     expect(feed()[0]?.getAttribute('href')).toBe(absoluteUrl('/notes/rss.xml'));
     seo.set({ title: 'H', description: 'D', path: '/' });
     expect(feed()).toHaveLength(0);
+  });
+
+  it('search-engine verification meta only for the tokens that are set (owner.yml)', () => {
+    expect(verificationTags(undefined)).toEqual([]);
+    expect(verificationTags({ google: '', bing: '' })).toEqual([]);
+    expect(verificationTags({ google: 'g123' })).toEqual([
+      { name: 'google-site-verification', content: 'g123' },
+    ]);
+    expect(verificationTags({ google: 'g', bing: 'b' }).map((t) => t.name)).toEqual([
+      'google-site-verification',
+      'msvalidate.01',
+    ]);
+    // The placeholder owner.yml sets none, so no page renders the tags.
+    TestBed.inject(SeoService).set({ title: 'T', description: 'D', path: '/' });
+    const doc = TestBed.inject(DOCUMENT);
+    expect(
+      doc.querySelector('meta[name="google-site-verification"], meta[name="msvalidate.01"]'),
+    ).toBeNull();
   });
 });

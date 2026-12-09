@@ -17,7 +17,7 @@ const videoRequests = (page: Page) => {
 test('every prerendered project page: one h1, title, description, canonical, CreativeWork', async ({}, info) => {
   test.skip(info.project.name !== 'desktop-1440', 'file check once');
   for (const slug of SLUGS) {
-    const html = readFileSync(join(DIST, 'work', slug, 'index.html'), 'utf8');
+    const html = readFileSync(join(DIST, 'work', `${slug}.html`), 'utf8');
     expect(html.match(/<h1[\s>]/g), slug).toHaveLength(1);
     expect(html).toMatch(/<title>\[Project[^<]*\] — \[Your Name\]<\/title>/);
     expect(html).toContain(`<link rel="canonical" href="https://`);
@@ -235,7 +235,7 @@ test.describe('gallery lightbox', () => {
           el.dispatchEvent(new TouchEvent('touchstart', { touches: [t(a)], bubbles: true }));
           el.dispatchEvent(new TouchEvent('touchend', { changedTouches: [t(b)], bubbles: true }));
         },
-        [from, to],
+        [from, to] as const,
       );
     await swipe(300, 100);
     await expect(caption(page)).toContainText('2 of 3');

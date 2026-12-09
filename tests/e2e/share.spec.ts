@@ -1,9 +1,10 @@
-import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PNG } from 'pngjs';
 import { renderCard } from '../../scripts/share-images';
 import { diffPngs } from '../helpers/compare';
 import { expect, test } from '../helpers/fixtures';
+import { pageFiles } from '../../scripts/lib';
 
 // WEEK-3-PLAN Task 5 (FR-49, SEO-3): share images.
 
@@ -12,12 +13,8 @@ const OUT = 'tests/.tmp/design-compare';
 
 test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop-1440', 'file checks once'));
 
-function pages(dir: string): string[] {
-  return readdirSync(dir).flatMap((f) => {
-    const p = join(dir, f);
-    return statSync(p).isDirectory() ? pages(p) : f === 'index.html' ? [p] : [];
-  });
-}
+// Prerendered pages, flattened to `<route>.html` by postbuild (DECISIONS week-5 #23).
+const pages = pageFiles;
 
 test('every prerendered page: og:image = twitter:image, absolute, a 1200×630 PNG in dist', () => {
   const files = pages(DIST);
