@@ -20,7 +20,8 @@ export class ScrollStateService {
       return;
     }
     this.started = true;
-    let queued = false;
+    // Scroll/resize events before the first read (a resize fires at load on phones) are covered by it.
+    let queued = true;
     const onScroll = () => {
       if (queued) return;
       queued = true;
@@ -31,9 +32,15 @@ export class ScrollStateService {
     };
     win.addEventListener('scroll', onScroll, { passive: true });
     win.addEventListener('resize', onScroll, { passive: true });
-    // First read in the next frame: a synchronous getBoundingClientRect here forced a full layout
-    // mid-hydration (≈ 245 ms at 4× CPU, the largest long task on /; week-4 Task 0).
-    onScroll();
+    // First read after the next frame has painted: by then the browser has laid the page out for
+    // that paint, so the read is cheap. Reading synchronously (week-4 Task 0) or in the frame's own
+    // rAF forced the page's first layout into a script task (≈ 200 ms at 4× CPU; DECISIONS #65).
+    win.requestAnimationFrame(() =>
+      win.setTimeout(() => {
+        queued = false;
+        this.update();
+      }),
+    );
   }
 
   private readonly platformId = inject(PLATFORM_ID);
