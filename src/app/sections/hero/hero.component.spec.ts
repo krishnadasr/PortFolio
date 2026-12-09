@@ -16,7 +16,7 @@ describe('HeroComponent', () => {
     expect(el.querySelectorAll('.hero__chip')).toHaveLength(
       PROFILE.chips.filter((c) => c.show).length,
     );
-    expect(el.querySelectorAll('svg[role="img"]')).toHaveLength(2);
+    expect(el.querySelector('pf-avatar img')?.getAttribute('alt')).toBe(PROFILE.avatarLabel);
   });
 
   it('keeps the speed proof hidden until a load time is measured', async () => {

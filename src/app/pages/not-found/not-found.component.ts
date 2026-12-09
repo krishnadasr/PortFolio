@@ -11,7 +11,7 @@ import { AvatarComponent } from '../../avatar/avatar.component';
   template: `
     <article class="page page--center">
       <div class="page__avatar">
-        <pf-avatar state="confused" [labelDark]="copy.avatarDark" [labelLight]="copy.avatarLight" />
+        <pf-avatar state="confused" [label]="copy.avatar" />
       </div>
       <h1>{{ copy.title }}</h1>
       <p>{{ copy.text }}</p>

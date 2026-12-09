@@ -93,3 +93,4 @@ Every placeholder and every piece of copy Claude wrote. Placeholders stay until 
 - `content/HOW-TO-ADD-CONTENT.md`: the owner's how-to.
 - Importer placeholders written into new project files: `[Describe screenshot N]` alt text, the case-study headings and the captions stub `[Captions to write before launch]`.
 - Privacy → Analytics (`PROFILE.privacy`): the new sentence about anonymous event counts (CONV-3).
+- Avatar alt text (`PROFILE.avatarLabel`, `notFound.avatar`): "Illustration of [Your Name] in a black cap, smiling" and the 404 variant (week-5 DECISIONS #45).

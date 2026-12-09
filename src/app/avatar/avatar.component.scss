@@ -4,231 +4,64 @@
   display: contents;
 }
 
-// Both variants share one cell, so a theme change crossfades them (sunglasses in light, FR-36).
+// Image and halo share one grid cell; the card aligns the wrap to its bottom edge.
 .av-wrap {
   display: grid;
   width: 84%;
+  animation: float 6s ease-in-out infinite;
 
   @include bp.up(bp.$lg) {
     width: 86%;
   }
 }
 
+.halo,
 .av {
   grid-area: 1 / 1;
   display: block;
   width: 100%;
   height: auto;
-  animation: float 6s ease-in-out infinite;
-
-  // The hidden variant leaves the accessibility tree once it has faded (visibility is discrete).
-  transition:
-    opacity 200ms var(--ease),
-    visibility 0s linear 200ms;
-}
-
-// Theme: CSS picks the variant so the prerendered page is right before hydration.
-.av--light,
-:host-context([data-theme='light']) .av--dark {
-  opacity: 0;
-  visibility: hidden;
-}
-
-:host-context([data-theme='light']) .av--light {
-  opacity: 1;
-  visibility: visible;
-  transition-delay: 0s, 0s;
-}
-
-:host([data-theme='dark']) {
-  .av--dark {
-    opacity: 1;
-    visibility: visible;
-    transition-delay: 0s, 0s;
-  }
-
-  .av--light {
-    opacity: 0;
-    visibility: hidden;
-  }
 }
 
 .halo {
   fill: var(--av-halo);
+  opacity: 0.12;
 }
 
-.shirt {
-  fill: var(--av-shirt);
+:host-context([data-theme='light']) .halo,
+:host([data-theme='light']) .halo {
+  opacity: 0.22;
 }
 
-.shirt--light {
-  fill: var(--av-shirt-light);
+:host([data-theme='dark']) .halo {
+  opacity: 0.12;
 }
 
-.collar {
-  stroke: var(--av-collar);
+// Head turn, "Hire me" lift and the 404 tilt: individual transform properties, pivoting at the
+// bottom centre (the shoulders), so they combine without overriding each other (rule 4).
+.av {
+  transform-origin: 50% 100%;
+  transition:
+    rotate 600ms var(--ease),
+    translate 600ms var(--ease),
+    scale 250ms var(--ease);
 }
 
-.collar--light {
-  stroke: var(--av-collar-light);
+:host([data-look='-1']) .av {
+  rotate: -4deg;
+  translate: -4px 0;
 }
 
-.neck {
-  fill: var(--av-neck);
+:host([data-look='1']) .av {
+  rotate: 4deg;
+  translate: 4px 0;
 }
 
-.skin {
-  fill: var(--av-skin);
+:host([data-state='smile']) .av {
+  scale: 1.03;
 }
 
-.hair {
-  fill: var(--av-hair);
-}
-
-.frames,
-.brows {
-  stroke: var(--av-hair);
-}
-
-.mouth {
-  stroke: var(--av-mouth);
-  transition: opacity 250ms var(--ease);
-}
-
-.glint {
-  stroke: var(--av-glint);
-}
-
-.arm {
-  stroke: var(--av-shirt);
-}
-
-// Head turn toward the active section (±4°, ≤ 4 px), eased; the transform origin is the neck.
-.head {
-  transform-box: view-box;
-  transform-origin: 160px 222px;
-  transition: transform 600ms var(--ease);
-}
-
-:host([data-look='-1']) .head {
-  transform: rotate(-4deg) translateX(-4px);
-}
-
-:host([data-look='1']) .head {
-  transform: rotate(4deg) translateX(4px);
-}
-
-// Expressions: the mouths crossfade (opacity only, rule 4).
-.mouth--smile,
-.mouth--confused {
-  opacity: 0;
-}
-
-:host([data-state='smile']) {
-  .mouth--idle {
-    opacity: 0;
-  }
-
-  .mouth--smile {
-    opacity: 1;
-  }
-}
-
-// Confused pose (404, FR-23): static, only drawn in that state.
-.brows {
-  display: none;
-}
-
-:host([data-state='confused']) {
-  .head {
-    transform: rotate(-8deg) translateX(-4px);
-  }
-
-  .brows {
-    display: inline;
-  }
-
-  .mouth--idle {
-    opacity: 0;
-  }
-
-  .mouth--confused {
-    opacity: 1;
-  }
-
-  .wave {
-    display: none;
-  }
-}
-
-.blink {
-  animation: blink 4.5s infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-// One wave after the hero rise (800 ms + 4 × 80 ms stagger), then the board's idle loop.
-.wave {
-  display: none;
-  animation:
-    wave-hello 1.2s var(--ease) 1120ms 1,
-    wave 4s ease-in-out 2320ms infinite;
-  transform-box: fill-box;
-  transform-origin: 20% 90%;
-
-  // The mobile board draws no arm; the desktop dark board waves.
-  @include bp.up(bp.$lg) {
-    display: inline;
-  }
-}
-
-@keyframes blink {
-  0%,
-  92%,
-  100% {
-    transform: scaleY(1);
-  }
-
-  95% {
-    transform: scaleY(0.1);
-  }
-}
-
-@keyframes wave-hello {
-  0%,
-  100% {
-    transform: rotate(0);
-  }
-
-  25% {
-    transform: rotate(18deg);
-  }
-
-  50% {
-    transform: rotate(-8deg);
-  }
-
-  75% {
-    transform: rotate(14deg);
-  }
-}
-
-@keyframes wave {
-  0%,
-  55%,
-  100% {
-    transform: rotate(0);
-  }
-
-  65% {
-    transform: rotate(16deg);
-  }
-
-  75% {
-    transform: rotate(-6deg);
-  }
-
-  85% {
-    transform: rotate(12deg);
-  }
+:host([data-state='confused']) .av {
+  rotate: -8deg;
+  translate: -4px 0;
 }

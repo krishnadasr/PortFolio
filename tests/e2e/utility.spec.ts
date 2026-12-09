@@ -13,8 +13,9 @@ test('unknown URL: the 404 page, one h1, noindex, the confused avatar', async ({
   await expect(page.locator('h1')).toHaveText('404');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   await expect(page.locator('pf-avatar')).toHaveAttribute('data-state', 'confused');
-  await expect(page.locator('pf-avatar .brows').filter({ visible: true })).toHaveCount(1);
-  await expect(page.locator('pf-avatar .wave')).toBeHidden();
+  await expect
+    .poll(() => page.locator('pf-avatar img').evaluate((i) => getComputedStyle(i).rotate))
+    .toBe('-8deg');
   await expect(page.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/');
   allowConsole(consoleProblems, /status of 404/); // the 404 document is a 404 response
 });

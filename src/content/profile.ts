@@ -20,10 +20,7 @@ export const PROFILE: Profile = {
     lead: { text: 'THIS PAGE LOADED IN', short: 'LOADED IN' },
     tail: { text: 'MEASURED IN YOUR BROWSER', short: 'YOUR BROWSER' },
   },
-  avatarLabel: {
-    dark: `Animated illustration of ${SITE.name} waving`,
-    light: `Animated illustration of ${SITE.name} in sunglasses`,
-  },
+  avatarLabel: `Illustration of ${SITE.name} in a black cap, smiling`,
   chips: [
     { text: '<angular />', show: true, loop: 'float2', position: 'top-left' },
     { text: 'Lighthouse ', accent: '100', show: true, loop: 'float', position: 'mid-right' },
@@ -262,8 +259,7 @@ export const PROFILE: Profile = {
     title: '404',
     text: 'This page doesn’t exist. Let’s get you back.',
     cta: 'Back to home',
-    avatarDark: `Illustration of ${SITE.name}, head tilted, looking puzzled`,
-    avatarLight: `Illustration of ${SITE.name} in sunglasses, head tilted, looking puzzled`,
+    avatar: `Illustration of ${SITE.name} in a cap, head tilted, looking puzzled`,
   },
   // Utility board copy verbatim; the brackets stay until the owner confirms (reviewed: false).
   privacy: {

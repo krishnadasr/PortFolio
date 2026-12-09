@@ -110,7 +110,7 @@ export interface Profile {
   ctaPrimary: string;
   ctaSecondary: string;
   speedProof: { lead: Variant; tail: Variant };
-  avatarLabel: { dark: string; light: string };
+  avatarLabel: string;
   chips: HeroChip[];
   nav: NavItem[];
   /** `label`: accessible name of the strip (FR-46). */
@@ -285,7 +285,7 @@ export interface Profile {
   /** FR-44: the console greeting (self-written, reviewed: false). */
   greeting: { hello: string; stack: string; repo: string; available: string };
   /** Utility board (FR-22, FR-23). Privacy paragraphs take {form}, {analytics}, {email} from SITE. */
-  notFound: { title: string; text: string; cta: string; avatarDark: string; avatarLight: string };
+  notFound: { title: string; text: string; cta: string; avatar: string };
   privacy: {
     updated: string;
     title: string;

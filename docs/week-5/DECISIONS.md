@@ -84,8 +84,17 @@ Each entry: what, why, how to undo.
 
 ## Task 7 — Avatar likeness
 
-43. **Skipped:** `docs/avatar/LIKENESS.md` doesn't exist (no photo notes yet), so the avatar is unchanged and nothing goes on the re-baseline list. It stays on the Week 6 list (ROADMAP "Moved to Week 6").
+43. **Done after the PR opened** (2026-12-10), see #45. A code-drawn likeness was tried first; the owner said it didn't look like him and sent his own cartoon instead.
 
 ## Task 8 — Handover
 
 44. **The CI concurrency group now includes the event name** (`ci-<event>-<ref>`). With `cancel-in-progress` per branch, the push that carries this report would have cancelled the on-demand `full` run started just before it. Now pushes only cancel earlier push runs.
+
+## After the PR opened
+
+45. **The avatar is now the owner's own cartoon** (owner request, 2026-12-10), replacing the code-drawn board SVG (owner decision 2026-12-01). The owner then sent a second version without the sunglasses, which is the one used. I removed the image's gradient backdrop with a local script (flood fill from the edges, stopped by the figure's outline, largest shape kept) and put it on the board's amber halo; it ships as `public/img/avatar-480.webp` (21 KB) and `avatar-960.webp` (51 KB) with width/height set (no CLS), cropped about 1.3× tighter than the source so the face fills more of the card (owner request); the crop also drops the generator's corner mark. The original photo is not in the repo.
+    - **Kept, as transforms on the image** (rule 4): the 6 s float (paused off-screen, off under reduced motion), the head turn toward the active section, the 404 tilt (−8°), and a 3 % lift while a "Hire me" CTA is hovered or focused, in place of the drawn smile (FR-43; the image already smiles).
+    - **Gone with the drawing:** eyes following the cursor, blink, wave, and the light-mode sunglasses swap (FR-36 is superseded: the owner sent a version without glasses, used in both themes). `avatar.config.ts`, the eye maths and the unused `--av-*` colours are deleted; `lookSide` moved to `look.ts`.
+    - **API:** one `label` (alt text) instead of `labelDark`/`labelLight`, since there is one image. `PROFILE.avatarLabel` and `notFound.avatar` are single strings now (CONTENT-REVIEW).
+    - **Tests changed to the new design, none weakened:** the unit spec checks one sized image with alt text; the e2e hero, 404 and motion specs check the image, the halo per theme, the tilt and the lift instead of the removed drawn parts. The design-fidelity mask for the avatar card now covers all four Home boards. These browser specs run in Week 6.
+    - Undo: revert the commit; the drawn avatar returns.
