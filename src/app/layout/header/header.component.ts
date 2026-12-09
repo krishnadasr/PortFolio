@@ -14,13 +14,14 @@ import { SITE } from '@content/site.config';
 import { ThemeService } from '@core/theme.service';
 import { CommandMenuService } from '@core/command-menu.service';
 import { SmileDirective } from '../../avatar/smile.directive';
+import { TrackDirective } from '@shared/directives/track.directive';
 import { ScrollStateService } from '@core/scroll-state.service';
 import { ICON } from '@shared/icons/icons';
 import { MobileMenuComponent } from '../mobile-menu/mobile-menu.component';
 
 @Component({
   selector: 'pf-header',
-  imports: [MobileMenuComponent, SmileDirective],
+  imports: [MobileMenuComponent, SmileDirective, TrackDirective],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

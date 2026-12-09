@@ -12,6 +12,7 @@ export default defineConfig({
         'scripts/share-images.ts',
         'scripts/notes.ts',
         'functions/api/contact.ts',
+        'functions/api/event.ts',
         'scripts/owner.ts',
         'scripts/importer.ts',
       ],

@@ -4,3 +4,4 @@ Week 5 doesn't update any screenshot baseline (CLAUDE.md §2, owner decision 202
 
 | Week | Page / section | What changed | Why |
 |---|---|---|---|
+| 5 | `/privacy`, Analytics paragraph (all widths, both themes) | One added sentence about anonymous event counts | Task 2 (CONV-3): the policy must say that clicks are counted |

@@ -35,6 +35,14 @@ async function file(p) {
 
 createServer(async (req, res) => {
   const path = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
+  // Pages Function stand-in: functions/api/event.ts without its EVENTS binding (POST → 204).
+  if (path === '/api/event') {
+    res.writeHead(
+      req.method === 'POST' ? 204 : 405,
+      req.method === 'POST' ? {} : { allow: 'POST' },
+    );
+    return req.resume().on('end', () => res.end());
+  }
   const target = normalize(join(root, path));
   const found = target.startsWith(root)
     ? ((await file(target)) ?? (await file(`${target}.html`)))

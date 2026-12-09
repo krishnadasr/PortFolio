@@ -159,6 +159,9 @@ providers:
   # Cloudflare Turnstile SITE key (public). The always-pass test key stays until yours arrives.
   # The SECRET key never goes here: it is a Cloudflare Pages environment variable.
   turnstileSiteKey: 1x00000000000000000000AA
+  # Cloudflare Web Analytics token (Web Analytics → your site → "JS snippet": the "token" value).
+  # Cookie-free page views. Empty = no analytics beacon at all.
+  cloudflareAnalyticsToken: ''
 
 # ── Optional: proof ──────────────────────────────────────────────────────────────────────────
 

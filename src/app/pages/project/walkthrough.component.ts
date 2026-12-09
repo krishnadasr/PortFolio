@@ -11,6 +11,7 @@ import {
 import { PROFILE } from '@content/profile';
 import type { Project } from '@content/types';
 import { clock } from '@core/media';
+import { AnalyticsService } from '@core/analytics.service';
 
 /** The URL pill shows the live site's host, else the board's placeholder. */
 export function urlLabel(live: string | undefined): string {
@@ -86,8 +87,10 @@ export class WalkthroughComponent {
     return w ? `${this.copy.walkthrough} · ${clock(w.seconds)} · CC` : '';
   });
   private readonly injector = inject(Injector);
+  private readonly analytics = inject(AnalyticsService);
 
   protected play(): void {
+    this.analytics.track('walkthrough_play');
     this.playing.set(true);
   }
 

@@ -85,7 +85,16 @@ const schema = z.strictObject({
     (v) => /^(?!www\.)[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(v),
     'must be a bare domain like example.com (no https://, no www.)',
   ),
-  providers: z.strictObject({ form: text, analytics: text, turnstileSiteKey: text }),
+  providers: z.strictObject({
+    form: text,
+    analytics: text,
+    turnstileSiteKey: text,
+    cloudflareAnalyticsToken: z
+      .string()
+      .trim()
+      .regex(/^([0-9a-f]{32})?$/i, 'must be the 32-character token from Cloudflare Web Analytics')
+      .optional(),
+  }),
   testimonials: z
     .array(
       z.strictObject({
@@ -139,6 +148,7 @@ export function toOwner(y: OwnerYml): Owner {
       resumeUrl: `/${y.resume}`,
       turnstileSiteKey: y.providers.turnstileSiteKey,
       services: { form: y.providers.form, analytics: y.providers.analytics },
+      analyticsToken: y.providers.cloudflareAnalyticsToken,
     }),
     profile: {
       nameLines: y.nameLines,

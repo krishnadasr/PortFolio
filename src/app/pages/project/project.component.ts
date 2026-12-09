@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  untracked,
+} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
@@ -8,6 +15,7 @@ import { SITE } from '@content/site.config';
 import type { Project } from '@content/types';
 import { proofBadges, stackLine } from '@core/media';
 import { SeoService, absoluteUrl } from '@core/seo.service';
+import { AnalyticsService } from '@core/analytics.service';
 import { CtaBandComponent } from '@shared/cta-band/cta-band.component';
 import { GalleryComponent } from './gallery.component';
 import { WalkthroughComponent } from './walkthrough.component';
@@ -58,6 +66,11 @@ export class ProjectComponent {
   protected readonly next = computed(() => projectBySlug(this.project()?.next ?? ''));
 
   constructor() {
+    // One count per page shown (also when prev/next swaps the slug in place). Browser only.
+    const analytics = inject(AnalyticsService);
+    effect(() => {
+      if (this.project()) untracked(() => analytics.track('project_view'));
+    });
     const seo = inject(SeoService);
     const p = this.project();
     if (p)

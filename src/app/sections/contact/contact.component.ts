@@ -28,6 +28,8 @@ import { ClipboardService } from '@core/clipboard.service';
 import { replayStrandedEvents } from '@core/hydration-replay';
 import { formatLocalTime, msToNextMinute } from '@core/local-time';
 import { RevealDirective } from '@shared/directives/reveal.directive';
+import { TrackDirective } from '@shared/directives/track.directive';
+import { AnalyticsService } from '@core/analytics.service';
 import { pauseOffscreen } from '@shared/offscreen/offscreen';
 import { COPIED_MS } from '../recruiters/recruiters.component';
 
@@ -59,7 +61,7 @@ export function errorText(field: ContactField, errors: ContactErrors): string {
  */
 @Component({
   selector: 'pf-contact',
-  imports: [RevealDirective],
+  imports: [RevealDirective, TrackDirective],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -123,6 +125,7 @@ export class ContactComponent {
   private readonly doc = inject(DOCUMENT);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly clipboard = inject(ClipboardService);
+  private readonly analytics = inject(AnalyticsService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private token = '';
@@ -156,6 +159,7 @@ export class ContactComponent {
   }
 
   protected async copyEmail(): Promise<void> {
+    this.analytics.track('copy_email');
     const ok = await this.clipboard.copy(SITE.email);
     clearTimeout(this.copyTimer);
     this.copied.set(ok ? 'copied' : 'failed');
@@ -198,6 +202,7 @@ export class ContactComponent {
     }
     this.resetTurnstile();
     if (status === 200) {
+      this.analytics.track('contact_submit_success');
       this.state.set('sent');
       afterNextRender(() => this.okPanel()?.nativeElement.focus(), { injector: this.injector });
       return;
@@ -208,6 +213,7 @@ export class ContactComponent {
       this.focusFirstInvalid();
       return;
     }
+    this.analytics.track('contact_submit_error');
     this.state.set('error');
   }
 

@@ -8,6 +8,7 @@ import {
   inject,
 } from '@angular/core';
 import type { CommandMenuComponent } from '../layout/command-menu/command-menu.component';
+import { AnalyticsService } from './analytics.service';
 
 /** The menu chunk: never in the initial bundle (FR-39, rule 3). */
 export const loadCommandMenu = () =>
@@ -23,6 +24,7 @@ export class CommandMenuService {
   private readonly doc = inject(DOCUMENT);
   private readonly appRef = inject(ApplicationRef);
   private readonly injector = inject(EnvironmentInjector);
+  private readonly analytics = inject(AnalyticsService);
   private loading: Promise<typeof CommandMenuComponent> | undefined;
   private ref: ComponentRef<CommandMenuComponent> | undefined;
 
@@ -41,6 +43,7 @@ export class CommandMenuService {
   }
 
   async open(opener: Element | null = this.doc.activeElement): Promise<void> {
+    this.analytics.track('cmdk_open');
     const cmp = await this.load();
     if (!this.ref) {
       this.ref = createComponent(cmp, { environmentInjector: this.injector });

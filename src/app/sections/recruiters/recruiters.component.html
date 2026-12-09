@@ -9,7 +9,9 @@
         </div>
       }
     </dl>
-    <a class="rc__btn btn-p" [href]="site.resumeUrl" download>{{ copy.resume }}</a>
+    <a class="rc__btn btn-p" [href]="site.resumeUrl" download pfTrack="resume_download">{{
+      copy.resume
+    }}</a>
   </div>
 } @else {
   <section id="recruiters" class="rec" aria-labelledby="rec-title">
@@ -27,7 +29,9 @@
         }
       </dl>
       <div class="rec__actions">
-        <a class="rec__btn btn-p" [href]="site.resumeUrl" download>{{ copy.resume }}</a>
+        <a class="rec__btn btn-p" [href]="site.resumeUrl" download pfTrack="resume_download">{{
+          copy.resume
+        }}</a>
         <button type="button" class="rec__btn rec__copy glass" (click)="copyEmail()">
           {{ state() === 'copied' ? copy.copied : copy.copyEmail }}
         </button>

@@ -276,7 +276,8 @@ export const PROFILE: Profile = {
       },
       {
         heading: 'Analytics',
-        text: '[Cookie-free analytics by {analytics}; no personal profiles.]',
+        // Week 5 (CONV-3), reviewed: false: the event-count sentence (docs/CONTENT-REVIEW.md).
+        text: '[Cookie-free analytics by {analytics}; no personal profiles.] A few clicks (like “Hire me” or “Copy email”) are counted anonymously on this site’s own server: only the event name and the page, nothing about you.',
       },
       { heading: 'Contact', text: '{email}' },
     ],

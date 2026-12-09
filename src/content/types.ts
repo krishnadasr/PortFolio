@@ -402,6 +402,8 @@ export interface SiteConfig {
   turnstileSiteKey: string;
   /** Services the privacy policy names (FR-22): switching one updates the policy text. */
   services: { form: string; analytics: string };
+  /** Cloudflare Web Analytics beacon token (public). Absent → the beacon is not loaded. */
+  analyticsToken?: string;
 }
 
 /**
