@@ -16,6 +16,7 @@ export default defineConfig({
         'scripts/owner.ts',
         'scripts/importer.ts',
         'scripts/icons.ts',
+        'scripts/placeholders.ts',
       ],
       reporter: ['text-summary'],
       reportsDirectory: 'coverage/scripts',

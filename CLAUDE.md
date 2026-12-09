@@ -14,7 +14,7 @@ Current phase: **Develop** (6-week build, launch-ready at the end of Week 6).
 ## 1. Project rules (never break these)
 
 1. **Build exactly as designed.** Every section, piece of copy, animation, hover state and effect on the approved boards gets built. Nothing skipped, simplified or "improved". If something cannot be built as drawn, build the closest version, log it in `DECISIONS.md` with a screenshot comparison, and flag it in the weekly report.
-2. **One content source.** Profile, skills, services, facts and links live in `src/content/profile.ts`. Projects and notes are one Markdown file each. Components never hard-code copy that the content model owns.
+2. **One content source.** Profile, skills, services, facts and links live in `content/owner.yml` (generated into `src/generated/owner.ts`, re-exported by `src/content/profile.ts` and `site.config.ts`; week-5). Projects and notes are one Markdown file each. Components never hard-code copy that the content model owns.
 3. **Performance budget:** Lighthouse mobile ≥ 90 in all four categories on every page type; LCP < 2.0 s; CLS < 0.05; INP < 200 ms (TBT < 200 ms in lab); initial JS ≤ 150 KB gzipped.
 4. **Motion with restraint:** only `transform` and `opacity` animate; each transition ≤ 0.8 s; the hero sequence ≤ 1.2 s total; ambient loops (pulse 2.4 s, marquee 45 s, float) are allowed but pause off-screen; **everything stops under `prefers-reduced-motion`**. No scroll-jacking: Lenis runs only on fine pointers; touch keeps native scroll.
 5. **Accessible:** WCAG 2.2 AA in both themes, full keyboard use, visible focus, skip link, real `<button>`/`<a>`/`<label>`.
@@ -75,6 +75,8 @@ Before using an API, check the Angular 22 docs (angular.dev) — your memory may
 |---|---|
 | `npm start` | Dev server |
 | `npm run content` | Build content JSON, prerender routes and share images |
+| `npm run content:import` | Turns each `content/projects/_inbox/<folder>/` into a project (media encoded, `.md` written, folder moved to `_done/`) |
+| `npm run content:check` | Lists every placeholder left ("Blocks launch" / "Nice to have") and writes `docs/PLACEHOLDERS.md`; `-- --strict` exits 1 while anything blocks launch |
 | `npm run build` | `content` + production build + prerender |
 | `npm run serve:dist` | Serve the prerendered build on :4300 (what tests run against) |
 | `npm run lint` | ESLint + Stylelint + Prettier check |

@@ -64,3 +64,20 @@ Each entry: what, why, how to undo.
 36. **`docs/DEPLOY.md`** covers the Pages project (`npm run build`, output `dist/portfolio/browser`, `NODE_VERSION=24` from `.nvmrc`), preview deployments, the four secrets plus `CONTACT_FROM`, the `EVENTS` binding, Turnstile, the custom domain and HTTPS, `www` → apex as a Bulk Redirect, the WAF rule, a post-deploy check and rollback.
 37. **One WAF rule for both endpoints** (30 POSTs per 10 minutes per IP). The free plan allows a single rate-limiting rule, and the plan asks for both `/api/contact` and `/api/event` to be covered. The contact-only rule in `CONTACT-SETUP.md` (5 per 10 minutes) became a pointer to it. The paid-plan alternative (two rules) is in the doc. *Undo:* restore the old CONTACT-SETUP §3.
 38. **`docs/LAUNCH-CHECKLIST.md`** (first draft) links the generated `docs/PLACEHOLDERS.md` (Task 6) for the item-by-item content list instead of copying it, so it can't go stale. It has the accounts, search consoles, profile links, the HSTS preload decision and the Week 6 test gates.
+
+## Task 6 — Strict placeholder check
+
+39. **What counts, and where it goes.** "Blocks launch":
+    - every `[bracket]` value in `owner.yml`, plus `example.com` and `github.com/[…]` style links;
+    - Cloudflare's Turnstile **test** site key (it always passes, so it can't protect a live form);
+    - required `owner.yml` fields left empty;
+    - the resume file named in `owner.yml` missing from `public/`;
+    - each `placeholder: true` project (one line per file, not one per bracket);
+    - bracketed or fake values and the first bracketed body line in real projects and notes;
+    - `reviewed: false` on a project or note;
+    - bracketed board copy still in `src/content/profile.ts` (the privacy date and texts, the budget hint), by file line.
+
+    "Nice to have": the optional `owner.yml` fields left empty (WhatsApp, analytics token, video host, verification tokens, testimonials, logos, budgets). Unpublished drafts are skipped, because they never ship.
+40. **`docs/PLACEHOLDERS.md` has no timestamp**, so it only changes when the content does. Today: 51 block launch, 7 nice to have. `content:check` runs in `check:fast` (exit 0), after `content`. `--strict` is for Week 6 and launch.
+41. **`content:check` is separate from `STRICT_CONTENT=1`** (week-3), which only fails the content build on placeholder projects. Both stay. The new check is the broader one, and the launch checklist links its output.
+42. **CLAUDE.md §1 rule 2 and §4** now name `content/owner.yml` and the two new commands.

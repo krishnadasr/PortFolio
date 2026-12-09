@@ -23,8 +23,9 @@
     "prepare": "husky",
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.spec.json --noEmit && tsc -p tsconfig.tools.json",
     "test:smoke": "playwright test --config playwright.smoke.config.ts",
-    "check:fast": "npm run lint && npm run content && npm run typecheck && npm test && npm run build && npm run test:smoke",
-    "content:import": "tsx scripts/import-projects.ts"
+    "check:fast": "npm run lint && npm run content && npm run content:check && npm run typecheck && npm test && npm run build && npm run test:smoke",
+    "content:import": "tsx scripts/import-projects.ts",
+    "content:check": "tsx scripts/content-check.ts"
   },
   "private": true,
   "type": "module",
