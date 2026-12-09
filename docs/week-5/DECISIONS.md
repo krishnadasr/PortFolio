@@ -58,3 +58,9 @@ Each entry: what, why, how to undo.
 33. **Verification meta** (`owner.yml` `verification.google` → `google-site-verification`, `.bing` → `msvalidate.01`) is rendered by `SeoService` on every page, and only for the tokens that are set. Today none are set, so no tag ships.
 34. **RSS autodiscovery was already conditional:** the `<link rel="alternate">` is added only by the `/notes` pages (week-4 #13), and those routes exist only when a note is published. No change.
 35. **`postbuild` is idempotent:** `dist/_redirects` and `dist/_headers` are rebuilt from `public/` each run instead of appended to, so running postbuild twice no longer duplicates the slash redirects.
+
+## Task 5 — Deploy and launch docs
+
+36. **`docs/DEPLOY.md`** covers the Pages project (`npm run build`, output `dist/portfolio/browser`, `NODE_VERSION=24` from `.nvmrc`), preview deployments, the four secrets plus `CONTACT_FROM`, the `EVENTS` binding, Turnstile, the custom domain and HTTPS, `www` → apex as a Bulk Redirect, the WAF rule, a post-deploy check and rollback.
+37. **One WAF rule for both endpoints** (30 POSTs per 10 minutes per IP). The free plan allows a single rate-limiting rule, and the plan asks for both `/api/contact` and `/api/event` to be covered. The contact-only rule in `CONTACT-SETUP.md` (5 per 10 minutes) became a pointer to it. The paid-plan alternative (two rules) is in the doc. *Undo:* restore the old CONTACT-SETUP §3.
+38. **`docs/LAUNCH-CHECKLIST.md`** (first draft) links the generated `docs/PLACEHOLDERS.md` (Task 6) for the item-by-item content list instead of copying it, so it can't go stale. It has the accounts, search consoles, profile links, the HSTS preload decision and the Week 6 test gates.
