@@ -96,6 +96,10 @@ const schema = z.strictObject({
       .regex(/^([0-9a-f]{32})?$/i, 'must be the 32-character token from Cloudflare Web Analytics')
       .optional(),
   }),
+  verification: z
+    .strictObject({ google: optText, bing: optText })
+    .default({})
+    .transform((v) => pick(v)),
   testimonials: z
     .array(
       z.strictObject({
@@ -151,6 +155,7 @@ export function toOwner(y: OwnerYml): Owner {
       services: { form: y.providers.form, analytics: y.providers.analytics },
       analyticsToken: y.providers.cloudflareAnalyticsToken,
       videoHost: y.providers.videoHost,
+      verification: Object.keys(y.verification).length ? y.verification : undefined,
     }),
     profile: {
       nameLines: y.nameLines,

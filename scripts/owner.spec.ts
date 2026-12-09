@@ -82,6 +82,29 @@ describe('owner.yml', () => {
     expect(need(owner).profile.reply.short).toBe('replies in 12 h');
   });
 
+  it('optional providers and verification tokens', () => {
+    const set = yml
+      .replace("google: ''", 'google: abc123')
+      .replace("videoHost: ''", 'videoHost: https://videos.example.net')
+      .replace(
+        "cloudflareAnalyticsToken: ''",
+        'cloudflareAnalyticsToken: 0123456789abcdef0123456789abcdef',
+      );
+    const site = need(parseOwner(set).owner).site;
+    expect(site.verification).toEqual({ google: 'abc123' });
+    expect(site.videoHost).toBe('https://videos.example.net');
+    expect(site.analyticsToken).toBe('0123456789abcdef0123456789abcdef');
+    expect(
+      parseOwner(yml.replace("cloudflareAnalyticsToken: ''", 'cloudflareAnalyticsToken: nope'))
+        .errors,
+    ).toEqual([
+      'owner.yml: providers.cloudflareAnalyticsToken must be the 32-character token from Cloudflare Web Analytics',
+    ]);
+    const none = need(parseOwner(yml).owner).site;
+    expect(none).not.toHaveProperty('verification');
+    expect(none).not.toHaveProperty('videoHost');
+  });
+
   it('role-line markup', () => {
     expect(roleParts('a *b*{ c} d ==e==')).toEqual([
       { text: 'a ' },

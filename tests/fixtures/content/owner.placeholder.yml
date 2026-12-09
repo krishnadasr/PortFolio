@@ -166,6 +166,14 @@ providers:
   # it is added to the Content-Security-Policy. Empty = videos are served from this site.
   videoHost: ''
 
+# ── Optional: search engines ─────────────────────────────────────────────────────────────────
+
+# Ownership tokens from Google Search Console and Bing Webmaster Tools ("HTML tag" method: the
+# content="…" value only). Empty = no tag. You can also verify through DNS instead (docs/DEPLOY.md).
+verification:
+  google: ''
+  bing: ''
+
 # ── Optional: proof ──────────────────────────────────────────────────────────────────────────
 
 # Real testimonials only (the Kind words section stays hidden while this is empty).

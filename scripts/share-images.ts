@@ -161,7 +161,7 @@ const fontFile = (pkg: string, file: string) =>
   readFileSync(join('node_modules', '@fontsource', pkg, 'files', file));
 
 let fonts: Parameters<typeof satori>[1]['fonts'] | undefined;
-function loadFonts() {
+export function loadFonts() {
   fonts ??= [
     { name: 'Geist', data: fontFile('geist', 'geist-latin-400-normal.woff'), weight: 400 },
     { name: 'Geist', data: fontFile('geist', 'geist-latin-500-normal.woff'), weight: 500 },

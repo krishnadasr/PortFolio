@@ -406,6 +406,8 @@ export interface SiteConfig {
   analyticsToken?: string;
   /** Origin that hosts walkthrough videos, if not this site (added to CSP media-src). */
   videoHost?: string;
+  /** Search-engine ownership tokens (meta tags); absent → not rendered. */
+  verification?: { google?: string; bing?: string };
 }
 
 /**

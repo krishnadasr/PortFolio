@@ -15,6 +15,7 @@ const types = {
   '.xml': 'application/xml',
   '.txt': 'text/plain',
   '.ico': 'image/x-icon',
+  '.webmanifest': 'application/manifest+json',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',

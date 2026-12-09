@@ -30,9 +30,26 @@ export function routeOf(file: string): string {
   return `/${r}`.replace(/\/$/, '') || '/';
 }
 
-export function sitemap(origin: string, routes: string[]): string {
+/** The content files a route is built from (its sitemap `lastmod` is their latest git date). */
+export function routeSources(route: string): string[] {
+  const m = /^\/(work|notes)(?:\/([\w-]+))?$/.exec(route);
+  const dir = m?.[1] === 'work' ? 'content/projects' : 'content/notes';
+  if (m?.[2]) return [`${dir}/${m[2]}.md`];
+  if (m) return [dir];
+  return ['content/owner.yml', 'src/content/profile.ts'];
+}
+
+/** `lastmod`: an ISO date per route (YYYY-MM-DD). Routes without one are listed without it. */
+export function sitemap(
+  origin: string,
+  routes: string[],
+  lastmod: Record<string, string> = {},
+): string {
   const urls = routes
-    .map((r) => `  <url><loc>${origin}${r === '/' ? '/' : r}</loc></url>`)
+    .map((r) => {
+      const mod = lastmod[r] ? `<lastmod>${lastmod[r]}</lastmod>` : '';
+      return `  <url><loc>${origin}${r === '/' ? '/' : r}</loc>${mod}</url>`;
+    })
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }

@@ -21,6 +21,7 @@ const { SITE } = await import('../src/content/site.config');
 const { loadNotes, rss } = await import('./notes');
 const { checkMedia, loadProjects, placeholderProjects } = await import('./projects');
 const { writeShareImages } = await import('./share-images');
+const { writeIcons } = await import('./icons');
 
 const sets = [
   {
@@ -73,6 +74,8 @@ for (const set of sets) {
   );
 
   if (set.name === 'production') {
+    const icons = await writeIcons('public', SITE.name, PROFILE.monogram);
+    console.log(`content: ${icons.length} icon files + manifest → public/`);
     rmSync('public/og/notes', { recursive: true, force: true });
     rmSync('public/og/notes.png', { force: true });
     console.log(

@@ -15,6 +15,7 @@ export default defineConfig({
         'functions/api/event.ts',
         'scripts/owner.ts',
         'scripts/importer.ts',
+        'scripts/icons.ts',
       ],
       reporter: ['text-summary'],
       reportsDirectory: 'coverage/scripts',
