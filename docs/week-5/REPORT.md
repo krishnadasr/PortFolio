@@ -15,7 +15,7 @@ This week was **development only** (your decision, 2026-12-09). Each task passed
 | 4 | Favicon set from the monogram: SVG with a light/dark query, ICO, 32 px, apple-touch, and 192/512 maskable. `manifest.webmanifest`, `theme-color` per scheme, sitemap `lastmod` from git, and optional Google/Bing verification tags. | SEO |
 | 5 | `docs/DEPLOY.md` (Pages, env vars, bindings, Turnstile, domain, `www` → apex, WAF, rollback) and the first draft of `docs/LAUNCH-CHECKLIST.md`. | — |
 | 6 | **`npm run content:check`**: every placeholder, by file and field, grouped "Blocks launch" / "Nice to have". It writes `docs/PLACEHOLDERS.md`; `--strict` exits 1 while anything blocks. | — |
-| 7 | **Skipped:** there's no `docs/avatar/LIKENESS.md` yet. It stays on the Week 6 list. | — |
+| 7 | Avatar likeness from the owner's photo, added after the PR opened (`docs/avatar/LIKENESS.md`, DECISIONS #43). | — |
 
 ## 2. Fast-check results (last run, `63806f5` + docs)
 

@@ -57,20 +57,19 @@ for (const theme of THEMES) {
       await expect(page.locator('.proof')).toBeVisible();
     });
 
-    test('avatar: glasses + wave in dark, sunglasses and no wave in light', async ({ page }) => {
+    test("avatar: the owner's cartoon, loaded, in both themes", async ({ page }) => {
       await open(page);
-      const dark = page.locator('.av--dark');
-      const light = page.locator('.av--light');
-      if (theme === 'dark') {
-        await expect(dark).toBeVisible();
-        await expect(light).toBeHidden();
-        await expect(dark).toHaveAttribute('aria-label', /waving/);
-      } else {
-        await expect(light).toBeVisible();
-        await expect(dark).toBeHidden();
-        await expect(light.locator('.wave')).toHaveCount(0);
-        await expect(light).toHaveAttribute('aria-label', /sunglasses/);
-      }
+      const img = page.locator('.hero pf-avatar img');
+      await expect(img).toHaveCount(1);
+      await expect(img).toBeVisible();
+      await expect(img).toHaveAttribute('alt', /black cap/);
+      await expect
+        .poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth))
+        .toBeGreaterThan(0);
+      const halo = await page
+        .locator('.hero pf-avatar .halo')
+        .evaluate((h) => getComputedStyle(h).opacity);
+      expect(halo).toBe(theme === 'dark' ? '0.12' : '0.22');
     });
   });
 }

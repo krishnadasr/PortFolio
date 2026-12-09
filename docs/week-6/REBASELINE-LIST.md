@@ -5,3 +5,4 @@ Week 5 doesn't update any screenshot baseline (CLAUDE.md §2, owner decision 202
 | Week | Page / section | What changed | Why |
 |---|---|---|---|
 | 5 | `/privacy`, Analytics paragraph (all widths, both themes) | One added sentence about anonymous event counts | Task 2 (CONV-3): the policy must say that clicks are counted |
+| 5 | Avatar: hero (home, all widths, both themes) and `/404` | The owner's cartoon image replaces the drawn avatar (same card and halo) | Owner request 2026-12-10, week-5 DECISIONS #45 |

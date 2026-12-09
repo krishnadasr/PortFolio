@@ -63,15 +63,6 @@
 
   // Avatar palette (from the board SVG).
   --av-halo: #f5b544;
-  --av-shirt: #26262d;
-  --av-shirt-light: #f5b544;
-  --av-collar: #f5b544;
-  --av-collar-light: #1a1204;
-  --av-neck: #d9b38c;
-  --av-skin: #e7c4a0;
-  --av-hair: #17171c;
-  --av-mouth: #8a5a3c;
-  --av-glint: #fff;
 
   // How I work dim levels (upcoming / passed). The board's 0.4 / 0.75 fail WCAG AA for the muted
   // 16 px text; these are the lowest values that pass in each theme (DECISIONS week-2).

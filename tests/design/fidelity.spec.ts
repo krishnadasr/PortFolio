@@ -15,15 +15,18 @@ const REF_PNG = resolve('design/reference/png');
 const OUT = resolve('tests/.tmp/design-compare'); // outside test-results, which each run clears
 /**
  * Deviations already decided in CLAUDE.md §7 (and logged in docs/week-1/DECISIONS.md): the region is
- * blanked in both images before the pixel diff. FR-36 wins over the HomeMobile light board, which still
- * draws plain glasses; tests/e2e/hero.spec.ts asserts the sunglasses instead.
+ * blanked in both images before the pixel diff. The avatar card on every Home board: the owner's
+ * cartoon replaced the board's drawn avatar (owner decision 2026-12-10, week-5 DECISIONS #45);
+ * tests/e2e/hero.spec.ts checks the image instead.
  */
+const AVATAR_CARD = (ref: string) => ({ ref, site: '.hero__card', why: "avatar card (owner's cartoon)" });
+const DESKTOP_CARD = 'section:has(h1) div[style*="aspect-ratio: 1 / 1.05"]';
+const MOBILE_CARD = 'section:has(h1) > div[style*="aspect-ratio"]';
 const DECIDED_MASKS: Record<string, { ref: string; site: string; why: string }> = {
-  'HomeMobile.light.hero': {
-    ref: 'section:has(h1) > div[style*="aspect-ratio"]',
-    site: '.hero__card',
-    why: 'avatar card (FR-36)',
-  },
+  'Home.dark.hero': AVATAR_CARD(DESKTOP_CARD),
+  'Home.light.hero': AVATAR_CARD(DESKTOP_CARD),
+  'HomeMobile.dark.hero': AVATAR_CARD(MOBILE_CARD),
+  'HomeMobile.light.hero': AVATAR_CARD(MOBILE_CARD),
 };
 
 /**

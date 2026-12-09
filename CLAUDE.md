@@ -218,7 +218,7 @@ The boards are the final word on per-section sizes (for example About h2 = 52 px
   - Contact local time "11:28 PM" = live clock; tests freeze the clock at 23:28 in `Asia/Kolkata`.
   - Speed proof "0.6 s" = measured value; tests stub it to 600 ms.
 - **Known inconsistencies, already decided:**
-  - `HomeMobile` light board shows plain glasses; FR-36 wins: **sunglasses in light mode on every size**.
+  - `HomeMobile` light board shows plain glasses; FR-36 wins: **sunglasses in light mode on every size**. (Superseded 2026-12-10: the avatar is the owner's cartoon without glasses, see Avatar below.)
   - Hero rise: board keyframes use 0.9 s; the approved motion spec says 800 ms / 80 ms stagger → use 800 ms.
   - Theme default: style guide says "Dark = default"; FR-4 says follow the system. Use FR-4, falling back to dark.
   - Header "Search ⌘K" links to the command-menu board → it opens the ⌘K menu.
@@ -233,9 +233,9 @@ The boards are the final word on per-section sizes (for example About h2 = 52 px
   - Week 4 (DECISIONS week-4):
     - Contact: "I'm looking for" starts empty; the board's "A website" is a frozen state the design test selects. Light-theme `--error-text`/`--ok-text` are darker for AA. Inputs add the site-wide 2 px focus ring to the board's amber hairline and glow.
     - ⌘K: the size label shows the measured chunk size ("~5 KB"; the board says ~3 KB). Shortcuts are capital letters on an empty input only (WCAG 2.1.4). "Download resume" sits in LINKS.
-    - The avatar smile is an opacity crossfade between mouth paths, not a path morph (rule 4). The sunglasses crossfade 200 ms on theme change. The arm waves only on the desktop dark variant, as drawn.
+    - (Superseded 2026-12-10 by the owner's cartoon, see Avatar below.) The avatar smile was an opacity crossfade between mouth paths; the sunglasses crossfaded on theme change; the arm waved on the desktop dark variant.
     - Utility pages use the wireframe's hierarchy (404 h1 56, Privacy h1 40 / h2 20 / body 16, 640 px column) in Ink & Amber tokens. The privacy text is built from `SITE.services`.
-- **Avatar:** code-drawn SVG (owner decision, 2026-12-01) built from the board SVG, **not Rive**. Keep it in `src/app/avatar/` behind one component API (`state`, `theme`, `lookAt`) so a Rive file can replace it later. Week 1: static + CSS blink/wave/float exactly as the board. Week 4: eyes follow cursor, smile on Hire-me hover, looks toward the active section, wave on first load, sunglasses in light mode. Static SVG under reduced motion. It never blocks LCP.
+- **Avatar:** the owner's own cartoon image (owner decision, 2026-12-10; replaces the code-drawn board SVG of 2026-12-01), background removed, on the board's amber halo, one image for both themes (`public/img/avatar-480|960.webp`). Keep it in `src/app/avatar/` behind one component API (`state`, `theme`, `label`). Behaviours are transforms on the image: float loop, a small lift on Hire-me hover/focus (FR-43), looks toward the active section, the 404 tilt. Eye-follow, blink, wave and the light-mode sunglasses swap are gone with the drawing. Static under reduced motion. It never blocks LCP.
 
 ## 8. Content model
 

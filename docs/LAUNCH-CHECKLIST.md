@@ -16,7 +16,7 @@ The live list is **[`docs/PLACEHOLDERS.md`](PLACEHOLDERS.md)**. `npm run content
 | Remove the six placeholder projects | delete `content/projects/project-*.md` once the real ones are in | ☐ |
 | Testimonials and logos (real only, optional) | `content/owner.yml` | ☐ |
 | Notes (optional) | `content/notes/*.md`, `published: true` | ☐ |
-| Avatar likeness | from your photo (`docs/avatar/LIKENESS.md`) | ☐ |
+| Avatar likeness | from your photo (`docs/avatar/LIKENESS.md`) | ☑ |
 | Review every `reviewed: false` text | `docs/CONTENT-REVIEW.md` | ☐ |
 | Privacy page: form and analytics provider names, date | `owner.yml` `providers`, `PROFILE.privacy.updated` | ☐ |
 
